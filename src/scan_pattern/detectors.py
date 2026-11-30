@@ -215,11 +215,12 @@ def pattern_class(pid: str) -> str:
 
 def hits_summary(address: str, hits: list[ScanHit], ast_failed: bool = False) -> dict:
     by_pattern: dict[str, int] = {}
-    nodes_by_class: dict[str, set] = {}
+    by_class: dict[str, int] = {}
     for h in hits:
         key = str(h.pattern_id)
         by_pattern[key] = by_pattern.get(key, 0) + 1
-        nodes_by_class.setdefault(pattern_class(key), set()).add((h.file, h.src))
+        cls = pattern_class(key)
+        by_class[cls] = by_class.get(cls, 0) + 1
     return {
         "address": address,
         "ast_failed": ast_failed,
@@ -227,5 +228,5 @@ def hits_summary(address: str, hits: list[ScanHit], ast_failed: bool = False) ->
         "distinct_patterns": len({h.pattern_id for h in hits}),
         "by_pattern": dict(sorted(by_pattern.items(), key=lambda kv: _pid_key(kv[0]))),
         "hits": [h.to_dict() for h in hits],
-        "by_class": {c: len(s) for c, s in sorted(nodes_by_class.items())},
+        "by_class": dict(sorted(by_class.items())),
     }
