@@ -16,7 +16,8 @@ if __name__ == "__main__":
 
     total = len(results)
     success_count = sum(1 for r in results if r["success"])
-    failed = [r for r in results if not r["success"]]
+    infra_failed = [r for r in results if r["infra_failed"]]
+    failed = [r for r in results if not r["success"] and not r["infra_failed"]]
 
     # Collect all raw error messages across all failed contracts
     all_errors: list[str] = []
@@ -44,6 +45,7 @@ if __name__ == "__main__":
             "total": total,
             "success": success_count,
             "failed": len(failed),
+            "infra_failed": len(infra_failed),
             "total_error_messages": len(all_errors),
             "unique_error_messages": len(set(all_errors)),
         },
