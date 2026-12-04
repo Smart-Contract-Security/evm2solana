@@ -8,8 +8,8 @@ RESULTS_FILE = Path("logs/empirical/solang/solang_empirical_dataset.jsonl")
 ANALYSIS_FILE = Path("logs/empirical/solang/solang_compile_analysis.json")
 
 def normalize(message: str) -> str:
-    message = re.sub(r"'[^']*'", "'_'", message)
-    return re.sub(r"\d+", "N", message)
+    message = re.sub(r"'[^']*'", "'<*>'", message)
+    return re.sub(r"\d+", "<*>", message)
 
 def distribution(counts: list[int]) -> dict:
     counts = sorted(counts)
