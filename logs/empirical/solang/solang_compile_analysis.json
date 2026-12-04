@@ -5,7 +5,8 @@
     "failed": 1434,
     "infra_failed": 58,
     "total_error_messages": 390727,
-    "unique_error_messages": 6245
+    "unique_error_messages": 6245,
+    "normalized_error_messages": 112
   },
   "top_errors_by_occurrence": [
     {
@@ -217,5 +218,14 @@
     "max": 449,
     "mean": 27.4,
     "stdev": 35.6
+  },
+  "normalized_errors_per_contract": {
+    "min": 1,
+    "Q1": 5.0,
+    "Q2": 8.0,
+    "Q3": 14.0,
+    "max": 34,
+    "mean": 9.6,
+    "stdev": 5.8
   }
 }

@@ -1,4 +1,5 @@
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from statistics import median, mean, stdev, quantiles
@@ -6,6 +7,22 @@ from statistics import median, mean, stdev, quantiles
 RESULTS_FILE = Path("logs/empirical/solang/solang_empirical_dataset.jsonl")
 ANALYSIS_FILE = Path("logs/empirical/solang/solang_compile_analysis.json")
 
+def normalize(message: str) -> str:
+    message = re.sub(r"'[^']*'", "'_'", message)
+    return re.sub(r"\d+", "N", message)
+
+def distribution(counts: list[int]) -> dict:
+    counts = sorted(counts)
+    q1, q2, q3 = quantiles(counts, n=4)
+    return {
+        "min": counts[0],
+        "Q1": q1,
+        "Q2": q2,
+        "Q3": q3,
+        "max": counts[-1],
+        "mean": round(mean(counts), 1),
+        "stdev": round(stdev(counts), 1),
+    }
 
 if __name__ == "__main__":
     results = []
@@ -26,19 +43,9 @@ if __name__ == "__main__":
 
     top_errors = Counter(all_errors).most_common(50)
 
-    # Unique error types per failed contract: descriptive statistics
-    unique_counts = sorted(len(set(r.get("errors", []))) for r in failed)
-    q1, q2, q3 = quantiles(unique_counts, n=4)
-
-    error_distribution = {
-        "min": unique_counts[0],
-        "Q1": q1,
-        "Q2": q2,
-        "Q3": q3,
-        "max": unique_counts[-1],
-        "mean": round(mean(unique_counts), 1),
-        "stdev": round(stdev(unique_counts), 1),
-    }
+    # Distinct error types per failed contract, by raw and by normalized message
+    error_distribution = distribution([len(set(r["errors"])) for r in failed])
+    normalized_distribution = distribution([len({normalize(m) for m in r["errors"]}) for r in failed])
 
     report = {
         "summary": {
@@ -48,11 +55,13 @@ if __name__ == "__main__":
             "infra_failed": len(infra_failed),
             "total_error_messages": len(all_errors),
             "unique_error_messages": len(set(all_errors)),
+            "normalized_error_messages": len({normalize(m) for m in all_errors}),
         },
         "top_errors_by_occurrence": [
             {"message": msg, "count": cnt} for msg, cnt in top_errors
         ],
         "unique_errors_per_contract": error_distribution,
+        "normalized_errors_per_contract": normalized_distribution,
     }
 
     ANALYSIS_FILE.parent.mkdir(parents=True, exist_ok=True)
