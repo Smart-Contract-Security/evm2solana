@@ -1,6 +1,7 @@
 {
   "total": 1521,
   "success": 29,
-  "failed": 1492,
+  "failed": 1434,
+  "infra_failed": 58,
   "solang_version": "solang version v0.3.4"
 }

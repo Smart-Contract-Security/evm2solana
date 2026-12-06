@@ -2,9 +2,11 @@
   "summary": {
     "total": 1521,
     "success": 29,
-    "failed": 1492,
-    "total_error_messages": 390782,
-    "unique_error_messages": 6247
+    "failed": 1434,
+    "infra_failed": 58,
+    "total_error_messages": 390727,
+    "unique_error_messages": 6245,
+    "normalized_error_messages": 112
   },
   "top_errors_by_occurrence": [
     {
@@ -73,7 +75,7 @@
     },
     {
       "message": "Solana Cross Program Invocation (CPI) cannot transfer native value. See https://solang.readthedocs.io/en/latest/language/functions.html#value_transfer",
-      "count": 2138
+      "count": 2139
     },
     {
       "message": "'Context' not found",
@@ -212,9 +214,18 @@
     "min": 1,
     "Q1": 6.0,
     "Q2": 12.0,
-    "Q3": 35.75,
+    "Q3": 37.0,
     "max": 449,
-    "mean": 26.4,
-    "stdev": 35.3
+    "mean": 27.4,
+    "stdev": 35.6
+  },
+  "normalized_errors_per_contract": {
+    "min": 1,
+    "Q1": 5.0,
+    "Q2": 8.0,
+    "Q3": 14.0,
+    "max": 34,
+    "mean": 9.6,
+    "stdev": 5.8
   }
 }

@@ -30,6 +30,7 @@ def compile_project(contract_dir_path: Path) -> dict:
         "success": False,
         "error_count": 0,
         "errors": [],
+        "infra_failed": False,
     }
    
     try:
@@ -40,6 +41,7 @@ def compile_project(contract_dir_path: Path) -> dict:
     sol_files = [str(f.relative_to(contract_dir_path)) for f in contract_dir_path.rglob("*.sol")]
     if not sol_files:
         result_dict["errors"] = ["no .sol files"]
+        result_dict["infra_failed"] = True
         return result_dict
 
     cmd = (["solang", "compile", "--target", "solana", "--standard-json"]
@@ -50,15 +52,18 @@ def compile_project(contract_dir_path: Path) -> dict:
         process = subprocess.run(cmd, capture_output=True, text=True, timeout=120, cwd=cdir)
     except FileNotFoundError:
         result_dict["errors"] = ["solang binary not found"]
+        result_dict["infra_failed"] = True
         return result_dict
     except subprocess.TimeoutExpired:
         result_dict["errors"] = ["time out"]
+        result_dict["infra_failed"] = True
         return result_dict
 
     try:
         run_output = json.loads(process.stdout)
     except (json.JSONDecodeError, TypeError):
         result_dict["errors"] = [process.stderr[:500] if process.stderr else ""]
+        result_dict["infra_failed"] = True
         return result_dict
 
     errors: list[str] = []
@@ -76,7 +81,7 @@ def compile_project(contract_dir_path: Path) -> dict:
 
 if __name__ == "__main__":
     contract_dirs = [
-        d for d in EMPIRICAL_DATASET_PATH.iterdir()
+        d for d in sorted(EMPIRICAL_DATASET_PATH.iterdir())
         if d.is_dir() and (d / "metadata.json").exists()
     ]
 
@@ -91,12 +96,14 @@ if __name__ == "__main__":
             
     total = len(results)
     success_count = sum(1 for r in results if r["success"])
+    infra_failed_count = sum(1 for r in results if r["infra_failed"])
 
     solang_version = subprocess.run(["solang", "--version"], capture_output=True, text=True).stdout.strip()
     summary = {
         "total": total,
         "success": success_count,
-        "failed": total - success_count,
+        "failed": total - success_count - infra_failed_count,
+        "infra_failed": infra_failed_count,
         "solang_version": solang_version,
     }
 
