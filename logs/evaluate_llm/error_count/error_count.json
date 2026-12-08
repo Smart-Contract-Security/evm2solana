@@ -1,4 +1,16 @@
 {
+  "excluded_projects": [
+    "0x0793d9064fd0767ea332f98cd1c796989a786f9d",
+    "0x1f318eae8b8e5a5a16030955c7b9e5785df17123",
+    "0x485db97610542bb9fac0a950863efa368e319994",
+    "0x79a254e91ae128b88d0a691de534d7b162cac721",
+    "0x7f23e1c32119db13ab37a35b8baf8e7ee353072b",
+    "0xb3ae9ac0922057a09464af5d6bc912de4debc771",
+    "0xcdccf9078540448009d432f87141a76b1c02b774",
+    "0xdfab3d67edbb8593393b8f378da446ccb0883e71",
+    "0xedd94d0f561e83304fb06ffb6a9fe2affaa3be26"
+  ],
+  "common_projects": 91,
   "cases": {
     "dataset": {
       "overall": {
@@ -6,8 +18,8 @@
         "success": 0,
         "infra_failed": 2,
         "failed": 98,
-        "total_errors": 31822,
-        "unique_errors": 1015
+        "total_errors": 19025,
+        "unique_errors": 885
       },
       "per_tier": {
         "L1": {
@@ -15,7 +27,7 @@
           "success": 0,
           "infra_failed": 2,
           "failed": 23,
-          "total_errors": 265,
+          "total_errors": 240,
           "unique_errors": 24
         },
         "L2": {
@@ -31,16 +43,16 @@
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 3074,
-          "unique_errors": 252
+          "total_errors": 2965,
+          "unique_errors": 251
         },
         "L4": {
           "total": 25,
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 27913,
-          "unique_errors": 843
+          "total_errors": 15250,
+          "unique_errors": 697
         }
       }
     },
@@ -50,8 +62,8 @@
         "success": 0,
         "infra_failed": 1,
         "failed": 99,
-        "total_errors": 23253,
-        "unique_errors": 993
+        "total_errors": 14087,
+        "unique_errors": 845
       },
       "per_tier": {
         "L1": {
@@ -59,8 +71,8 @@
           "success": 0,
           "infra_failed": 1,
           "failed": 24,
-          "total_errors": 373,
-          "unique_errors": 37
+          "total_errors": 225,
+          "unique_errors": 26
         },
         "L2": {
           "total": 25,
@@ -75,16 +87,16 @@
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 2395,
-          "unique_errors": 219
+          "total_errors": 2316,
+          "unique_errors": 215
         },
         "L4": {
           "total": 25,
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 19974,
-          "unique_errors": 844
+          "total_errors": 11035,
+          "unique_errors": 694
         }
       }
     },
@@ -94,8 +106,8 @@
         "success": 1,
         "infra_failed": 1,
         "failed": 98,
-        "total_errors": 4407,
-        "unique_errors": 477
+        "total_errors": 2832,
+        "unique_errors": 387
       },
       "per_tier": {
         "L1": {
@@ -103,8 +115,8 @@
           "success": 1,
           "infra_failed": 1,
           "failed": 23,
-          "total_errors": 135,
-          "unique_errors": 24
+          "total_errors": 78,
+          "unique_errors": 16
         },
         "L2": {
           "total": 25,
@@ -119,16 +131,16 @@
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 635,
-          "unique_errors": 92
+          "total_errors": 610,
+          "unique_errors": 91
         },
         "L4": {
           "total": 25,
           "success": 0,
           "infra_failed": 0,
           "failed": 25,
-          "total_errors": 3358,
-          "unique_errors": 399
+          "total_errors": 1865,
+          "unique_errors": 305
         }
       }
     },
