@@ -38,11 +38,16 @@ LLM_PROVIDERS = {
         "api_key": os.environ.get("DEEPSEEK_API_KEY"),
         "thinking": {"thinking": {"type": "enabled"}} if LLM_THINKING else {"thinking": {"type": "disabled"}},
     },
+    "qwen1": {
+        "model": "qwen3.8-max-0902",
+        "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+        "api_key": os.environ.get("QWEN_API_KEY"),
+        "thinking": {"enable_thinking": LLM_THINKING},
+    },
 }
 
 # used LLM
-ACTIVE = "deepseek"
-
+ACTIVE = "qwen1"
 
 RUN_NAME = f"llm_study_{MODE}"
 DATASET_DIR = Path("dataset")
