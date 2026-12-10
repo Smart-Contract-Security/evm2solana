@@ -1,0 +1,534 @@
+pragma solidity 0.8.15;
+
+@program_id("DevveTreasury1111111111111111111111111111111")
+contract DevveTreasury {
+
+    address private _owner;
+    bool private _initialized;
+    bool private _initializing;
+
+    uint256 private constant _NOT_ENTERED = 1;
+    uint256 private constant _ENTERED = 2;
+    uint256 private _status;
+
+    string private constant SIGNING_DOMAIN = "DevvE_LAUNCHPAD";
+    string private constant SIGNATURE_VERSION = "1";
+
+    bytes32 private _CACHED_DOMAIN_SEPARATOR;
+    uint256 private _CACHED_CHAIN_ID;
+    address private _CACHED_THIS;
+    bytes32 private _HASHED_NAME;
+    bytes32 private _HASHED_VERSION;
+    bytes32 private _TYPE_HASH;
+
+    struct Whitelist {
+        address userAddress;
+        uint timestamp;
+        uint projectId;
+        uint amount;
+        uint platformFee;
+        bool inETH;
+        bytes signature;
+    }
+
+    address public designatedSigner;
+    event randomFunction(uint randomNumber, uint validFrom, uint validTo, address _forWhichItIsValid);
+    mapping (uint => mapping (address => uint)) public investorInvestedAmountPerProjectInETH;
+    mapping (uint => mapping (address => uint)) public investorInvestedAmountPerProjectInUSDT;
+    mapping (uint => uint) public projectTotalCollectedInETH;
+    mapping (uint => uint) public projectTotalCollectedInUSDT;
+    mapping (uint => uint) public projectCollectedInUSDT;
+    mapping (uint => mapping (bool => bool)) internal onlyOncePerProject;
+    mapping (uint => mapping (bool => uint)) public fundsWithdrawn;
+    mapping (address => mapping (uint => bool)) internal nonceStore;
+    mapping (address => mapping (uint => bool)) public isRefundedInETH;
+    mapping (address => mapping (uint => bool)) public isRefundedInUSDT;
+    mapping (address => mapping (uint => uint)) internal whichCurreny;
+    mapping (uint => mapping (uint => address[])) public projectUsersInETH;
+    mapping (uint => mapping (uint => address[])) public projectUsersInUSDT;
+    mapping (uint => uint) internal projectIdToSlotsInETH;
+    mapping (uint => uint) internal projectIdToSlotsInUSDT;
+    mapping(address=>mapping(uint=>bool)) public refundAmountInUSDT;
+    mapping(address=>mapping(uint=>bool)) public refundAmountInETH;
+    mapping(address=>bool) public isOwner;
+    uint256 public refundAmunt = 0;
+    mapping (uint => address[]) internal projectUsers;
+    mapping(uint=>mapping(uint=>bool)) public PlatformFee;
+
+    IERC20Upgradeable public usdt;
+    event Deposit(address sender,address receiver , uint amount,uint projectid);
+    event DesignatedSigner(address sender);
+    event Owner(address sender);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    modifier initializer() {
+        require(_initializing ? false : !_initialized, "Initializable: contract is already initialized");
+        bool isTopLevelCall = !_initializing;
+        if (isTopLevelCall) {
+            _initializing = true;
+            _initialized = true;
+        }
+        _;
+        if (isTopLevelCall) {
+            _initializing = false;
+        }
+    }
+
+    modifier onlyInitializing() {
+        require(_initializing, "Initializable: contract is not initializing");
+        _;
+    }
+
+    modifier onlyOwner() {
+        require(owner() == msg.sender, "Ownable: caller is not the owner");
+        _;
+    }
+
+    modifier nonReentrant() {
+        require(_status != _ENTERED, "ReentrancyGuard: reentrant call");
+        _status = _ENTERED;
+        _;
+        _status = _NOT_ENTERED;
+    }
+
+    modifier onlyOnce(uint projectId, bool inETH) {
+        require(!onlyOncePerProject[projectId][inETH], 'Already Claimed');
+        _;
+    }
+
+    constructor() {
+        _owner = msg.sender;
+        designatedSigner = msg.sender;
+        isOwner[msg.sender] = true;
+        _status = _NOT_ENTERED;
+
+        bytes32 hashedName = keccak256(bytes(SIGNING_DOMAIN));
+        bytes32 hashedVersion = keccak256(bytes(SIGNATURE_VERSION));
+        bytes32 typeHash = keccak256(
+            "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
+        );
+        _HASHED_NAME = hashedName;
+        _HASHED_VERSION = hashedVersion;
+        _CACHED_CHAIN_ID = block.chainid;
+        _CACHED_THIS = address(this);
+        _TYPE_HASH = typeHash;
+        _CACHED_DOMAIN_SEPARATOR = _buildDomainSeparator(typeHash, hashedName, hashedVersion);
+    }
+
+    function initialize(address _address) external initializer {
+        usdt = IERC20Upgradeable(_address);
+        __Ownable_init();
+        __ReentrancyGuard_init();
+    }
+
+    function __Ownable_init() internal onlyInitializing {
+        __Ownable_init_unchained();
+    }
+
+    function __Ownable_init_unchained() internal onlyInitializing {
+        _transferOwnership(msg.sender);
+    }
+
+    function __ReentrancyGuard_init() internal onlyInitializing {
+        __ReentrancyGuard_init_unchained();
+    }
+
+    function __ReentrancyGuard_init_unchained() internal onlyInitializing {
+        _status = _NOT_ENTERED;
+    }
+
+    function owner() public view virtual returns (address) {
+        return _owner;
+    }
+
+    function renounceOwnership() public virtual onlyOwner {
+        _transferOwnership(address(0));
+    }
+
+    function transferOwnership(address newOwner) public virtual onlyOwner {
+        require(newOwner != address(0), "Ownable: new owner is the zero address");
+        _transferOwnership(newOwner);
+    }
+
+    function _transferOwnership(address newOwner) internal virtual {
+        address oldOwner = _owner;
+        _owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
+
+    function setUSDTAddress(address _usdt) external onlyOwner {
+        usdt = IERC20Upgradeable(_usdt);
+    }
+
+    function setDesignatedSigner(address _signer) external onlyOwner {
+        require(_signer != address(0), "validate Address");
+        designatedSigner = _signer;
+        emit DesignatedSigner(_signer);
+    }
+
+    function setOwners(address _address, bool _setStatus) external onlyOwner {
+        require(_address != address(0), "validate Address");
+        isOwner[_address] = _setStatus;
+        emit Owner(_address);
+    }
+
+    function getSigner(Whitelist memory whitelist) public view returns(address) {
+        return _verify(whitelist);
+    }
+
+    function _hash(Whitelist memory whitelist) internal view returns (bytes32) {
+        return _hashTypedDataV4(keccak256(abi.encode(
+                keccak256("Whitelist(address userAddress,uint256 timestamp,uint256 projectId,uint256 amount,uint256 platformFee,bool inETH)"),
+                whitelist.userAddress,
+                whitelist.timestamp,
+                whitelist.projectId,
+                whitelist.amount,
+                whitelist.platformFee,
+                whitelist.inETH
+            )));
+    }
+
+    function _verify(Whitelist memory whitelist) internal view returns (address) {
+        bytes32 digest = _hash(whitelist);
+        return ECDSA.recover(digest, whitelist.signature);
+    }
+
+    function _domainSeparatorV4() internal view returns (bytes32) {
+        if (address(this) == _CACHED_THIS && block.chainid == _CACHED_CHAIN_ID) {
+            return _CACHED_DOMAIN_SEPARATOR;
+        } else {
+            return _buildDomainSeparator(_TYPE_HASH, _HASHED_NAME, _HASHED_VERSION);
+        }
+    }
+
+    function _buildDomainSeparator(
+        bytes32 typeHash,
+        bytes32 nameHash,
+        bytes32 versionHash
+    ) private view returns (bytes32) {
+        return keccak256(abi.encode(typeHash, nameHash, versionHash, block.chainid, address(this)));
+    }
+
+    function _hashTypedDataV4(bytes32 structHash) internal view virtual returns (bytes32) {
+        return ECDSA.toTypedDataHash(_domainSeparatorV4(), structHash);
+    }
+
+    function investInProjects(Whitelist memory users) external payable nonReentrant {
+        require(getSigner(users) == designatedSigner, '!Signer');
+        require(users.userAddress == msg.sender, '!User');
+        require(!nonceStore[users.userAddress][users.timestamp], '!Nonce Used');
+        nonceStore[users.userAddress][users.timestamp] = true;
+        if (!users.inETH) {
+            require(whichCurreny[msg.sender][users.projectId] != 2, '!Allowed');
+            if (whichCurreny[msg.sender][users.projectId] == 0)
+                whichCurreny[msg.sender][users.projectId] = 1;
+            uint _amountToWithdraw = (users.amount * 10**6 / 100);
+            safeTransferFrom(usdt, msg.sender, address(this), _amountToWithdraw);
+            investorInvestedAmountPerProjectInUSDT[users.projectId][msg.sender] += _amountToWithdraw;
+            projectTotalCollectedInUSDT[users.projectId] += _amountToWithdraw;
+            projectCollectedInUSDT[users.projectId] += _amountToWithdraw;
+            if (projectUsersInUSDT[users.projectId][projectIdToSlotsInUSDT[users.projectId]].length > 200) {
+                projectIdToSlotsInUSDT[users.projectId] += 1;
+            }
+            projectUsersInUSDT[users.projectId][projectIdToSlotsInUSDT[users.projectId]].push(msg.sender);
+            emit Deposit(msg.sender, address(this), _amountToWithdraw, users.projectId);
+        } else {
+            investorInvestedAmountPerProjectInETH[users.projectId][msg.sender] += msg.value;
+            projectTotalCollectedInETH[users.projectId] += msg.value;
+            if (projectUsersInETH[users.projectId][projectIdToSlotsInETH[users.projectId]].length > 200) {
+                projectIdToSlotsInETH[users.projectId] += 1;
+            }
+            projectUsersInETH[users.projectId][projectIdToSlotsInETH[users.projectId]].push(msg.sender);
+            emit Deposit(msg.sender, address(this), msg.value, users.projectId);
+        }
+        projectUsers[users.projectId].push(msg.sender);
+    }
+
+    function withdrawAdminShare(uint projectId, bool inETH, Whitelist memory users) external onlyOnce(projectId, inETH) {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        require(getSigner(users) == designatedSigner, '!Signer');
+        require(users.userAddress == msg.sender, '!User');
+        require(!nonceStore[users.userAddress][users.timestamp], '!Nonce Used');
+        nonceStore[users.userAddress][users.timestamp] = true;
+        if (!inETH) {
+            uint amountToWithdraw = projectCollectedInUSDT[projectId];
+            amountToWithdraw = (amountToWithdraw * (users.platformFee)) / 100;
+            onlyOncePerProject[projectId][inETH] = true;
+            safeTransfer(usdt, msg.sender, amountToWithdraw);
+        } else {
+            uint amountToWithdraw = projectTotalCollectedInETH[projectId];
+            amountToWithdraw = (amountToWithdraw * (users.platformFee)) / 100;
+            onlyOncePerProject[projectId][inETH] = true;
+            payable(msg.sender).transfer(amountToWithdraw);
+        }
+    }
+
+    function settleProjectOwnerFunds(Whitelist memory users) external nonReentrant {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        require(getSigner(users) == designatedSigner, 'Invalid Signer');
+        require(!nonceStore[users.userAddress][users.timestamp], '!Nonce Used');
+        nonceStore[users.userAddress][users.timestamp] = true;
+        uint _amountToWithdraw = users.amount;
+        if (!users.inETH) {
+            fundsWithdrawn[users.projectId][users.inETH] += _amountToWithdraw;
+            uint deducedAmount = projectCollectedInUSDT[users.projectId] - (projectCollectedInUSDT[users.projectId] * (users.platformFee)) / 100;
+            require(deducedAmount >= fundsWithdrawn[users.projectId][users.inETH], "check deducedAmount");
+            projectCollectedInUSDT[users.projectId] -= _amountToWithdraw;
+            safeTransfer(usdt, users.userAddress, _amountToWithdraw);
+        } else {
+            fundsWithdrawn[users.projectId][users.inETH] += _amountToWithdraw;
+            uint deducedAmount = projectTotalCollectedInETH[users.projectId] - (projectTotalCollectedInETH[users.projectId] * (users.platformFee)) / 100;
+            require(deducedAmount >= fundsWithdrawn[users.projectId][users.inETH], "check deducedAmount");
+            projectTotalCollectedInETH[users.projectId] -= _amountToWithdraw;
+            payable(users.userAddress).transfer(_amountToWithdraw);
+        }
+    }
+
+    function refund(Whitelist memory users) external payable nonReentrant {
+        require(getSigner(users) == designatedSigner, 'Invalid Signer');
+        require(msg.sender == users.userAddress, "not a user");
+        require(!nonceStore[users.userAddress][users.timestamp], '!Nonce Used');
+        nonceStore[users.userAddress][users.timestamp] = true;
+        uint amount = (users.amount * 10**6 / 100);
+        if (whichCurreny[users.userAddress][users.projectId] == 1) {
+            require(!refundAmountInUSDT[users.userAddress][users.projectId], "!Refund completed");
+            require(investorInvestedAmountPerProjectInUSDT[users.projectId][users.userAddress] >= amount, "Invalid Amount to retrieve");
+            investorInvestedAmountPerProjectInUSDT[users.projectId][users.userAddress] -= amount;
+            projectCollectedInUSDT[users.projectId] -= amount;
+            refundAmountInUSDT[users.userAddress][users.projectId] = true;
+            safeTransfer(usdt, users.userAddress, amount);
+        } else {
+            require(!refundAmountInETH[users.userAddress][users.projectId], "!Refund completed");
+            require(investorInvestedAmountPerProjectInETH[users.projectId][users.userAddress] >= amount, 'Invalid Amount to retrieve');
+            investorInvestedAmountPerProjectInETH[users.projectId][users.userAddress] -= amount;
+            projectTotalCollectedInETH[users.projectId] -= amount;
+            refundAmountInETH[users.userAddress][users.projectId] = true;
+            payable(users.userAddress).transfer(amount);
+        }
+    }
+
+    function withdrawAllFundsOfAProject(uint projectID) external {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        uint _usdtAmount = projectCollectedInUSDT[projectID];
+        uint _ethAmount = projectTotalCollectedInETH[projectID];
+        require(_usdtAmount > 0 || _ethAmount > 0, '!Funds');
+        safeTransfer(usdt, msg.sender, _usdtAmount);
+        projectTotalCollectedInETH[projectID] -= _ethAmount;
+        projectCollectedInUSDT[projectID] -= _usdtAmount;
+        payable(msg.sender).transfer(_ethAmount);
+    }
+
+    function setplatformFee(uint projectId, uint _platformFee) external view {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        PlatformFee[projectId][_platformFee];
+        Whitelist memory users;
+        users.projectId = projectId;
+        users.platformFee = _platformFee;
+    }
+
+    function refundFromAdminInETH(uint projectId, uint slotId) external {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        uint numberOfUsers = projectUsersInETH[projectId][slotId].length;
+        for (uint i = 0; i < numberOfUsers; i++) {
+            address user = projectUsersInETH[projectId][slotId][i];
+            require(!isRefundedInETH[user][projectId], 'Already refunded');
+            isRefundedInETH[user][projectId] = true;
+            projectTotalCollectedInETH[projectId] -= investorInvestedAmountPerProjectInETH[projectId][user];
+            investorInvestedAmountPerProjectInETH[projectId][user] -= investorInvestedAmountPerProjectInETH[projectId][user];
+            payable(user).transfer(investorInvestedAmountPerProjectInETH[projectId][user]);
+        }
+    }
+
+    function refundFromAdminInUSDT(uint projectId, uint slotId) external {
+        require(msg.sender == owner() || isOwner[msg.sender], "!Owner");
+        uint numberOfUsers = projectUsersInUSDT[projectId][slotId].length;
+        for (uint i = 0; i < numberOfUsers; i++) {
+            address user = projectUsersInUSDT[projectId][slotId][i];
+            require(!isRefundedInUSDT[user][projectId], 'Already refunded');
+            isRefundedInUSDT[user][projectId] = true;
+            refundAmunt += investorInvestedAmountPerProjectInUSDT[projectId][user];
+            projectCollectedInUSDT[projectId] -= investorInvestedAmountPerProjectInUSDT[projectId][user];
+            investorInvestedAmountPerProjectInUSDT[projectId][user] -= investorInvestedAmountPerProjectInUSDT[projectId][user];
+            safeTransfer(usdt, user, investorInvestedAmountPerProjectInUSDT[projectId][user]);
+        }
+    }
+
+    function totalInvestorsInProject(uint projectId, uint slotId) external view returns(uint, uint) {
+        uint inETH = projectUsersInETH[projectId][slotId].length;
+        uint inUSDT = projectUsersInUSDT[projectId][slotId].length;
+        return (inETH, inUSDT);
+    }
+
+    function safeTransfer(IERC20Upgradeable token, address to, uint256 value) internal {
+        (bool success, bytes memory returndata) = address(token).call(abi.encodeWithSelector(token.transfer.selector, to, value));
+        require(success, "SafeERC20: low-level call failed");
+        if (returndata.length > 0) {
+            require(abi.decode(returndata, (bool)), "SafeERC20: ERC20 operation did not succeed");
+        }
+    }
+
+    function safeTransferFrom(IERC20Upgradeable token, address from, address to, uint256 value) internal {
+        (bool success, bytes memory returndata) = address(token).call(abi.encodeWithSelector(token.transferFrom.selector, from, to, value));
+        require(success, "SafeERC20: low-level call failed");
+        if (returndata.length > 0) {
+            require(abi.decode(returndata, (bool)), "SafeERC20: ERC20 operation did not succeed");
+        }
+    }
+}
+
+interface IERC20Upgradeable {
+    function totalSupply() external view returns (uint256);
+    function balanceOf(address account) external view returns (uint256);
+    function transfer(address to, uint256 amount) external returns (bool);
+    function allowance(address owner, address spender) external view returns (uint256);
+    function approve(address spender, uint256 amount) external returns (bool);
+    function transferFrom(address from, address to, uint256 amount) external returns (bool);
+}
+
+library Strings {
+    bytes16 private constant _HEX_SYMBOLS = "0123456789abcdef";
+
+    function toString(uint256 value) internal pure returns (string memory) {
+        if (value == 0) {
+            return "0";
+        }
+        uint256 temp = value;
+        uint256 digits;
+        while (temp != 0) {
+            digits++;
+            temp /= 10;
+        }
+        bytes memory buffer = new bytes(digits);
+        while (value != 0) {
+            digits -= 1;
+            buffer[digits] = bytes1(uint8(48 + uint256(value % 10)));
+            value /= 10;
+        }
+        return string(buffer);
+    }
+
+    function toHexString(uint256 value) internal pure returns (string memory) {
+        if (value == 0) {
+            return "0x00";
+        }
+        uint256 temp = value;
+        uint256 length = 0;
+        while (temp != 0) {
+            length++;
+            temp >>= 8;
+        }
+        return toHexString(value, length);
+    }
+
+    function toHexString(uint256 value, uint256 length) internal pure returns (string memory) {
+        bytes memory buffer = new bytes(2 * length + 2);
+        buffer[0] = "0";
+        buffer[1] = "x";
+        for (uint256 i = 2 * length + 1; i > 1; --i) {
+            buffer[i] = _HEX_SYMBOLS[value & 0xf];
+            value >>= 4;
+        }
+        require(value == 0, "Strings: hex length insufficient");
+        return string(buffer);
+    }
+}
+
+library ECDSA {
+    enum RecoverError {
+        NoError,
+        InvalidSignature,
+        InvalidSignatureLength,
+        InvalidSignatureS,
+        InvalidSignatureV
+    }
+
+    function _throwError(RecoverError error) private pure {
+        if (error == RecoverError.NoError) {
+            return;
+        } else if (error == RecoverError.InvalidSignature) {
+            revert("ECDSA: invalid signature");
+        } else if (error == RecoverError.InvalidSignatureLength) {
+            revert("ECDSA: invalid signature length");
+        } else if (error == RecoverError.InvalidSignatureS) {
+            revert("ECDSA: invalid signature 's' value");
+        } else if (error == RecoverError.InvalidSignatureV) {
+            revert("ECDSA: invalid signature 'v' value");
+        }
+    }
+
+    function tryRecover(bytes32 hash, bytes memory signature) internal pure returns (address, RecoverError) {
+        if (signature.length == 65) {
+            bytes32 r;
+            bytes32 s;
+            uint8 v;
+            assembly {
+                r := mload(add(signature, 0x20))
+                s := mload(add(signature, 0x40))
+                v := byte(0, mload(add(signature, 0x60)))
+            }
+            return tryRecover(hash, v, r, s);
+        } else if (signature.length == 64) {
+            bytes32 r;
+            bytes32 vs;
+            assembly {
+                r := mload(add(signature, 0x20))
+                vs := mload(add(signature, 0x40))
+            }
+            return tryRecover(hash, r, vs);
+        } else {
+            return (address(0), RecoverError.InvalidSignatureLength);
+        }
+    }
+
+    function recover(bytes32 hash, bytes memory signature) internal pure returns (address) {
+        (address recovered, RecoverError error) = tryRecover(hash, signature);
+        _throwError(error);
+        return recovered;
+    }
+
+    function tryRecover(bytes32 hash, bytes32 r, bytes32 vs) internal pure returns (address, RecoverError) {
+        bytes32 s = vs & bytes32(0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff);
+        uint8 v = uint8((uint256(vs) >> 255) + 27);
+        return tryRecover(hash, v, r, s);
+    }
+
+    function recover(bytes32 hash, bytes32 r, bytes32 vs) internal pure returns (address) {
+        (address recovered, RecoverError error) = tryRecover(hash, r, vs);
+        _throwError(error);
+        return recovered;
+    }
+
+    function tryRecover(bytes32 hash, uint8 v, bytes32 r, bytes32 s) internal pure returns (address, RecoverError) {
+        if (uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) {
+            return (address(0), RecoverError.InvalidSignatureS);
+        }
+        if (v != 27 && v != 28) {
+            return (address(0), RecoverError.InvalidSignatureV);
+        }
+        address signer = ecrecover(hash, v, r, s);
+        if (signer == address(0)) {
+            return (address(0), RecoverError.InvalidSignature);
+        }
+        return (signer, RecoverError.NoError);
+    }
+
+    function recover(bytes32 hash, uint8 v, bytes32 r, bytes32 s) internal pure returns (address) {
+        (address recovered, RecoverError error) = tryRecover(hash, v, r, s);
+        _throwError(error);
+        return recovered;
+    }
+
+    function toEthSignedMessageHash(bytes32 hash) internal pure returns (bytes32) {
+        return keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", hash));
+    }
+
+    function toEthSignedMessageHash(bytes memory s) internal pure returns (bytes32) {
+        return keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n", Strings.toString(s.length), s));
+    }
+
+    function toTypedDataHash(bytes32 domainSeparator, bytes32 structHash) internal pure returns (bytes32) {
+        return keccak256(abi.encodePacked("\x19\x01", domainSeparator, structHash));
+    }
+}
