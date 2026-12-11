@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.23;
+
+interface IERC4626 {
+    function asset() external view returns (address assetTokenAddress);
+    function totalAssets() external view returns (uint256 totalManagedAssets);
+    function convertToShares(uint256 assets) external view returns (uint256 shares);
+    function convertToAssets(uint256 shares) external view returns (uint256 assets);
+    function maxDeposit(address receiver) external view returns (uint256 maxAssets);
+    function previewDeposit(uint256 assets) external view returns (uint256 shares);
+    function deposit(uint256 assets, address receiver) external returns (uint256 shares);
+    function maxMint(address receiver) external view returns (uint256 maxShares);
+    function previewMint(uint256 shares) external view returns (uint256 assets);
+    function mint(uint256 shares, address receiver) external returns (uint256 assets);
+    function maxWithdraw(address owner) external view returns (uint256 maxAssets);
+    function previewWithdraw(uint256 assets) external view returns (uint256 shares);
+    function withdraw(uint256 assets, address receiver, address owner) external returns (uint256 shares);
+    function maxRedeem(address owner) external view returns (uint256 maxShares);
+    function previewRedeem(uint256 shares) external view returns (uint256 assets);
+    function redeem(uint256 shares, address receiver, address owner) external returns (uint256 assets);
+}
+
+interface IERC20 {
+    function totalSupply() external view returns (uint256);
+    function balanceOf(address account) external view returns (uint256);
+    function transfer(address to, uint256 value) external returns (bool);
+    function allowance(address owner, address spender) external view returns (uint256);
+    function approve(address spender, uint256 value) external returns (bool);
+    function transferFrom(address from, address to, uint256 value) external returns (bool);
+    function decimals() external view returns (uint8);
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+}
+
+interface ILiquidityProviderARM is IERC20 {
+    function previewDeposit(uint256 assets) external returns (uint256 shares);
+    function deposit(uint256 assets) external returns (uint256 shares);
+    function deposit(uint256 assets, address liquidityProvider) external returns (uint256 shares);
+
+    function previewRedeem(uint256 shares) external returns (uint256 assets);
+    function requestRedeem(uint256 shares) external returns (uint256 requestId, uint256 assets);
+    function claimRedeem(uint256 requestId) external returns (uint256 assets);
+
+    function totalAssets() external returns (uint256 assets);
+    function convertToShares(uint256 assets) external returns (uint256 shares);
+    function convertToAssets(uint256 shares) external returns (uint256 assets);
+    function lastTotalAssets() external returns (uint256 assets);
+}
+
+interface ICapManager {
+    function postDepositHook(address liquidityProvider, uint256 assets) external;
+}
+
+interface LegacyAMM {
+    function transferToken(address tokenOut, address to, uint256 amount) external;
+}
+
+interface IOriginVault {
+    function mint(address _asset, uint256 _amount, uint256 _minimumOusdAmount) external;
+
+    function redeem(uint256 _amount, uint256 _minimumUnitAmount) external;
+
+    function requestWithdrawal(uint256 amount) external returns (uint256 requestId, uint256 queued);
+
+    function claimWithdrawal(uint256 requestId) external returns (uint256 amount);
+
+    function claimWithdrawals(uint256[] memory requestIds)
+        external
+        returns (uint256[] memory amounts, uint256 totalAmount);
+
+    function addWithdrawalQueueLiquidity() external;
+
+    function setMaxSupplyDiff(uint256 _maxSupplyDiff) external;
+
+    function governor() external view returns (address);
+
+    function dripper() external view returns (address);
+
+    function withdrawalQueueMetadata()
+        external
+        view
+        returns (uint128 queued, uint128 claimable, uint128 claimed, uint128 nextWithdrawalIndex);
+
+    function withdrawalRequests(uint256 requestId)
+        external
+        view
+        returns (address withdrawer, bool claimed, uint40 timestamp, uint128 amount, uint128 queued);
+
+    function withdrawalClaimDelay() external view returns (uint256);
+}
+
+interface IGovernance {
+    enum ProposalState {
+        Pending,
+        Active,
+        Canceled,
+        Defeated,
+        Succeeded,
+        Queued,
+        Expired,
+        Executed
+    }
+
+    function state(uint256 proposalId) external view returns (ProposalState);
+
+    function proposalSnapshot(uint256 proposalId) external view returns (uint256);
+
+    function proposalDeadline(uint256 proposalId) external view returns (uint256);
+
+    function proposalEta(uint256 proposalId) external view returns (uint256);
+
+    function votingDelay() external view returns (uint256);
+
+    function castVote(uint256 proposalId, uint8 support) external returns (uint256 balance);
+
+    function queue(uint256 proposalId) external;
+
+    function execute(uint256 proposalId) external;
+}
+
+interface IWETH is IERC20 {
+    event Deposit(address indexed dst, uint256 wad);
+    event Withdrawal(address indexed src, uint256 wad);
+
+    function deposit() external payable;
+    function withdraw(uint256 wad) external;
+}
+
+interface ISTETH is IERC20 {
+    event Submitted(address indexed sender, uint256 amount, address referral);
+
+    function submit(address _referral) external payable returns (uint256);
+}
+
+interface IStETHWithdrawal {
+    event WithdrawalRequested(
+        uint256 indexed requestId,
+        address indexed requestor,
+        address indexed owner,
+        uint256 amountOfStETH,
+        uint256 amountOfShares
+    );
+    event WithdrawalsFinalized(
+        uint256 indexed from, uint256 indexed to, uint256 amountOfETHLocked, uint256 sharesToBurn, uint256 timestamp
+    );
+    event WithdrawalClaimed(
+        uint256 indexed requestId, address indexed owner, address indexed receiver, uint256 amountOfETH
+    );
+
+    struct WithdrawalRequestStatus {
+        uint256 amountOfStETH;
+        uint256 amountOfShares;
+        address owner;
+        uint256 timestamp;
+        bool isFinalized;
+        bool isClaimed;
+    }
+
+    function transferFrom(address _from, address _to, uint256 _requestId) external;
+    function ownerOf(uint256 _requestId) external returns (address);
+    function requestWithdrawals(uint256[] calldata _amounts, address _owner)
+        external
+        returns (uint256[] memory requestIds);
+    function getLastCheckpointIndex() external view returns (uint256);
+    function findCheckpointHints(uint256[] calldata _requestIds, uint256 _firstIndex, uint256 _lastIndex)
+        external
+        view
+        returns (uint256[] memory hintIds);
+    function claimWithdrawals(uint256[] calldata _requestIds, uint256[] calldata _hints) external;
+    function getWithdrawalStatus(uint256[] calldata _requestIds)
+        external
+        view
+        returns (WithdrawalRequestStatus[] memory statuses);
+    function getWithdrawalRequests(address _owner) external view returns (uint256[] memory requestsIds);
+    function getLastRequestId() external view returns (uint256);
+}
+
+interface IOracle {
+    function price(address asset) external view returns (uint256 price);
+}
+
+interface IHarvestable {
+    function collectRewards() external returns (address[] memory tokens, uint256[] memory rewards);
+}
+
+interface IMagpieRouter {
+    function swapWithMagpieSignature(bytes calldata) external payable returns (uint256 amountOut);
+}
+
+library DistributionTypes {
+    struct IncentivesProgramCreationInput {
+        string name;
+        address rewardToken;
+        uint104 emissionPerSecond;
+        uint40 distributionEnd;
+    }
+}
+
+library IDistributionManager {
+    struct AccruedRewards {
+        uint256 amount;
+        bytes32 programId;
+        address rewardToken;
+    }
+}
+
+interface SiloIncentivesControllerGaugeLike {
+    function claimRewards(address _to) external returns (IDistributionManager.AccruedRewards[] memory accruedRewards);
+    function createIncentivesProgram(DistributionTypes.IncentivesProgramCreationInput memory _incentivesProgramInput)
+        external;
+    function getAllProgramsNames() external view returns (string[] memory programsNames);
+    function getRewardsBalance(address _user, string memory _programName)
+        external
+        view
+        returns (uint256 unclaimedRewards);
+    function incentivesPrograms(bytes32)
+        external
+        view
+        returns (
+            uint256 index,
+            address rewardToken,
+            uint104 emissionPerSecond,
+            uint40 lastUpdateTimestamp,
+            uint40 distributionEnd
+        );
+    function owner() external view returns (address);
+}
+
+interface IEETHWithdrawal {
+    function requestWithdraw(address receipient, uint256 amount) external returns (uint256 requestId);
+}
+
+interface IEETHWithdrawalNFT {
+    function finalizeRequests(uint256 requestId) external;
+    function claimWithdraw(uint256 requestId) external;
+    function batchClaimWithdraw(uint256[] calldata requestIds) external;
+}
+
+interface IEETHRedemptionManager {
+    function redeemEEth(uint256 amount, address receiver) external;
+    function redeemWeEth(uint256 amount, address receiver) external;
+    function canRedeem(uint256 amount) external view returns (bool);
+}
+
+interface IDistributor {
+    function claim(
+        address[] calldata users,
+        address[] calldata tokens,
+        uint256[] calldata amounts,
+        bytes32[][] calldata proofs
+    ) external;
+}
+
+struct UserCooldown {
+    uint104 cooldownEnd;
+    uint152 underlyingAmount;
+}
+
+interface IStakedUSDe is IERC4626 {
+    error ExcessiveRedeemAmount();
+    error ExcessiveWithdrawAmount();
+
+    function cooldownAssets(uint256 assets) external returns (uint256 shares);
+
+    function cooldownShares(uint256 shares) external returns (uint256 assets);
+
+    function unstake(address receiver) external;
+
+    function cooldowns(address receiver) external view returns (UserCooldown memory);
+
+    function getUnvestedAmount() external view returns (uint256);
+
+    function lastDistributionTimestamp() external view returns (uint256);
+
+    function transferInRewards(uint256 amount) external;
+}

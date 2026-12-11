@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.17;
+
+interface ICreatorToken {
+    event TransferValidatorUpdated(address oldValidator, address newValidator);
+}
+
+/**
+ * @title  ERC721TransferValidator
+ * @notice Functionality to use a transfer validator.
+ */
+abstract contract ERC721TransferValidator is ICreatorToken {
+    /// @dev Store the transfer validator. The null address means no transfer validator is set.
+    address internal _transferValidator;
+
+    /// @notice Returns the currently active transfer validator.
+    ///         The null address means no transfer validator is set.
+    function getTransferValidator() external view returns (address) {
+        return _transferValidator;
+    }
+
+    /// @notice Set the transfer validator.
+    ///         The external method that uses this must include access control.
+    function _setTransferValidator(address newValidator) internal {
+        address oldValidator = _transferValidator;
+        require(oldValidator != newValidator, "SameTransferValidator");
+        _transferValidator = newValidator;
+        emit TransferValidatorUpdated(oldValidator, newValidator);
+    }
+}
