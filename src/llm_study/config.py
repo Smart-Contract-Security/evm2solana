@@ -10,7 +10,7 @@ COMPILE_TIMEOUT: int = 120
 TIERS = ["L1", "L2", "L3", "L4"]
 
 # pure_llm / feedback / knowledge_feedback
-MODE: str = "feedback"
+MODE: str = "knowledge_feedback"
 
 if MODE == "pure_llm":
     FEEDBACK_ROUNDS: int = 0

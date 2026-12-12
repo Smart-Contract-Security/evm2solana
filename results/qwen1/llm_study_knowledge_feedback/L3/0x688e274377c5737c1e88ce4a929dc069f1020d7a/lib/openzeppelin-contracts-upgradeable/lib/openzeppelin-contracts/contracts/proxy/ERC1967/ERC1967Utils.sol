@@ -1,0 +1,51 @@
+contract ERC1967Utils {
+    bytes32 internal constant IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+    bytes32 internal constant ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
+    bytes32 internal constant BEACON_SLOT = 0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50;
+
+    event Upgraded(address indexed implementation);
+    event AdminChanged(address previousAdmin, address newAdmin);
+    event BeaconUpgraded(address indexed beacon);
+
+    function getImplementation() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setImplementation(address newImplementation) private {
+        require(newImplementation != address(0));
+    }
+
+    function upgradeToAndCall(address newImplementation, bytes memory data) internal {
+        _setImplementation(newImplementation);
+        emit Upgraded(newImplementation);
+    }
+
+    function getAdmin() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setAdmin(address newAdmin) private {
+        require(newAdmin != address(0));
+    }
+
+    function changeAdmin(address newAdmin) internal {
+        emit AdminChanged(getAdmin(), newAdmin);
+        _setAdmin(newAdmin);
+    }
+
+    function getBeacon() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setBeacon(address newBeacon) private {
+        require(newBeacon != address(0));
+    }
+
+    function upgradeBeaconToAndCall(address newBeacon, bytes memory data) internal {
+        _setBeacon(newBeacon);
+        emit BeaconUpgraded(newBeacon);
+    }
+
+    function _checkNonPayable() private {
+    }
+}
