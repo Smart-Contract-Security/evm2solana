@@ -10,7 +10,7 @@ COMPILE_TIMEOUT: int = 120
 TIERS = ["L1", "L2", "L3", "L4"]
 
 # pure_llm / feedback / knowledge_feedback
-MODE: str = "knowledge_feedback"
+MODE: str = "pure_llm"
 
 if MODE == "pure_llm":
     FEEDBACK_ROUNDS: int = 0
@@ -44,7 +44,7 @@ LLM_PROVIDERS = {
         "api_key": os.environ.get("QWEN_API_KEY"),
         "thinking": {"enable_thinking": LLM_THINKING},
     },
-    "deepseek_flash1": {
+    "deepseek_flash2": {
         "model": "deepseek-v4-flash-0731",
         "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
         "api_key": os.environ.get("QWEN_API_KEY"),
@@ -53,7 +53,7 @@ LLM_PROVIDERS = {
 }
 
 # used LLM
-ACTIVE = "deepseek_flash1"
+ACTIVE = "deepseek_flash2"
 
 RUN_NAME = f"llm_study_{MODE}"
 DATASET_DIR = Path("dataset")
