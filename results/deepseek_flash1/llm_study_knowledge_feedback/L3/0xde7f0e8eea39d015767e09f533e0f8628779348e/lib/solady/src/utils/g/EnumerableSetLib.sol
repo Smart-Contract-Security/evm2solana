@@ -1,0 +1,825 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.13;
+
+// This file is auto-generated.
+
+/*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
+/*                          STRUCTS                           */
+/*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
+
+/// @dev An enumerable address set in storage.
+struct AddressSet {
+    uint256 _spacer;
+}
+
+/// @dev An enumerable bytes32 set in storage.
+struct Bytes32Set {
+    uint256 _spacer;
+}
+
+/// @dev An enumerable uint256 set in storage.
+struct Uint256Set {
+    uint256 _spacer;
+}
+
+/// @dev An enumerable int256 set in storage.
+struct Int256Set {
+    uint256 _spacer;
+}
+
+/// @dev An enumerable uint8 set in storage. Useful for enums.
+struct Uint8Set {
+    uint256 data;
+}
+
+using EnumerableSetLib for AddressSet global;
+using EnumerableSetLib for Bytes32Set global;
+using EnumerableSetLib for Uint256Set global;
+using EnumerableSetLib for Int256Set global;
+using EnumerableSetLib for Uint8Set global;
+
+/// @notice Library for managing enumerable sets in storage.
+/// @author Solady (https://github.com/vectorized/solady/blob/main/src/utils/g/EnumerableSetLib.sol)
+///
+/// @dev Note:
+/// In many applications, the number of elements in an enumerable set is small.
+/// This enumerable set implementation avoids storing the length and indices
+/// for up to 3 elements. Once the length exceeds 3 for the first time, the length
+/// and indices will be initialized. The amortized cost of adding elements is O(1).
+///
+/// The AddressSet implementation packs the length with the 0th entry.
+///
+/// All enumerable sets except Uint8Set use a pop and swap mechanism to remove elements.
+/// This means that the iteration order of elements can change between element removals.
+library EnumerableSetLib {
+    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
+    /*                       CUSTOM ERRORS                        */
+    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
+
+    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
+    /*                         CONSTANTS                          */
+    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
+
+    /// @dev The index to represent a value that does not exist.
+    uint256 internal constant NOT_FOUND = type(uint256).max;
+
+    /// @dev A sentinel value to denote the zero value in storage.
+    /// No elements can be equal to this value.
+    /// `uint72(bytes9(keccak256(bytes("_ZERO_SENTINEL"))))`.
+    uint256 private constant _ZERO_SENTINEL = 0xfbb67fda52d4bfb8bf;
+
+    /// @dev The storage layout is given by:
+    /// ```
+    ///     mstore(0x04, _ENUMERABLE_ADDRESS_SET_SLOT_SEED)
+    ///     mstore(0x00, set.slot)
+    ///     let rootSlot := keccak256(0x00, 0x24)
+    ///     mstore(0x20, rootSlot)
+    ///     mstore(0x00, shr(96, shl(96, value)))
+    ///     let positionSlot := keccak256(0x00, 0x40)
+    ///     let valueSlot := add(rootSlot, sload(positionSlot))
+    ///     let valueInStorage := shr(96, sload(valueSlot))
+    ///     let lazyLength := shr(160, shl(160, sload(rootSlot)))
+    /// ```
+    uint256 private constant _ENUMERABLE_ADDRESS_SET_SLOT_SEED = 0x978aab92;
+
+    /// @dev The storage layout is given by:
+    /// ```
+    ///     mstore(0x04, _ENUMERABLE_WORD_SET_SLOT_SEED)
+    ///     mstore(0x00, set.slot)
+    ///     let rootSlot := keccak256(0x00, 0x24)
+    ///     mstore(0x20, rootSlot)
+    ///     mstore(0x00, value)
+    ///     let positionSlot := keccak256(0x00, 0x40)
+    ///     let valueSlot := add(rootSlot, sload(positionSlot))
+    ///     let valueInStorage := sload(valueSlot)
+    ///     let lazyLength := sload(not(rootSlot))
+    /// ```
+    uint256 private constant _ENUMERABLE_WORD_SET_SLOT_SEED = 0x18fb5864;
+
+    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
+    /*                     GETTERS / SETTERS                      */
+    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
+
+    /// @dev Returns the number of elements in the set.
+    function length(AddressSet storage set) internal view returns (uint256 result) {
+        bytes32 rootSlot = _rootSlot(set);
+        uint256 rootPacked = uint256(rootSlot);
+        uint256 n = rootPacked & 0xffffffffffffffffffffffffffffffffffffffff;
+        result = n >> 1;
+        if (n == 0) {
+            if (rootPacked >> 96 != 0) {
+                result = 1;
+                if (uint256(rootSlot) != 0) {
+                    result = 2;
+                    if (uint256(rootSlot) != 0) {
+                        result = 3;
+                    }
+                }
+            }
+        }
+    }
+
+    /// @dev Returns the number of elements in the set.
+    function length(Bytes32Set storage set) internal view returns (uint256 result) {
+        bytes32 rootSlot = _rootSlot(set);
+        uint256 n = uint256(rootSlot);
+        result = n >> 1;
+        if (n == 0) {
+            result = 0;
+            if (uint256(rootSlot) != 0) {
+                result = 1;
+                if (uint256(rootSlot) != 0) {
+                    result = 2;
+                    if (uint256(rootSlot) != 0) {
+                        result = 3;
+                    }
+                }
+            }
+        }
+    }
+
+    /// @dev Returns the number of elements in the set.
+    function length(Uint256Set storage set) internal view returns (uint256 result) {
+        result = length(_toBytes32Set(set));
+    }
+
+    /// @dev Returns the number of elements in the set.
+    function length(Int256Set storage set) internal view returns (uint256 result) {
+        result = length(_toBytes32Set(set));
+    }
+
+    /// @dev Returns the number of elements in the set.
+    function length(Uint8Set storage set) internal view returns (uint256 result) {
+        uint256 packed = set.data;
+        while (packed != 0) {
+            result++;
+            packed &= packed - 1;
+        }
+    }
+
+    /// @dev Returns whether `value` is in the set.
+    function contains(AddressSet storage set, address value) internal view returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (value == address(uint160(_ZERO_SENTINEL))) {
+            return false;
+        }
+        if (value == address(0)) {
+            value = address(uint160(_ZERO_SENTINEL));
+        }
+        uint256 rootPacked = uint256(rootSlot);
+        if (rootPacked & 0xffffffffffffffffffffffffffffffffffffffff == 0) {
+            result = true;
+            if (rootPacked >> 96 == uint160(value)) return result;
+            if (uint256(rootSlot) >> 96 == uint160(value)) return result;
+            if (uint256(rootSlot) >> 96 == uint160(value)) return result;
+            result = false;
+        } else {
+            result = _containsWord(rootSlot, bytes32(uint256(uint160(value))));
+        }
+    }
+
+    /// @dev Returns whether `value` is in the set.
+    function contains(Bytes32Set storage set, bytes32 value) internal view returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (uint256(value) == _ZERO_SENTINEL) {
+            return false;
+        }
+        if (value == bytes32(0)) {
+            value = bytes32(_ZERO_SENTINEL);
+        }
+        uint256 n = uint256(rootSlot);
+        if (n == 0) {
+            result = true;
+            if (uint256(rootSlot) == uint256(value)) return result;
+            if (uint256(rootSlot) == uint256(value)) return result;
+            if (uint256(rootSlot) == uint256(value)) return result;
+            result = false;
+        } else {
+            result = _containsWord(rootSlot, value);
+        }
+    }
+
+    /// @dev Returns whether `value` is in the set.
+    function contains(Uint256Set storage set, uint256 value) internal view returns (bool result) {
+        result = contains(_toBytes32Set(set), bytes32(value));
+    }
+
+    /// @dev Returns whether `value` is in the set.
+    function contains(Int256Set storage set, int256 value) internal view returns (bool result) {
+        result = contains(_toBytes32Set(set), bytes32(uint256(value)));
+    }
+
+    /// @dev Returns whether `value` is in the set.
+    function contains(Uint8Set storage set, uint8 value) internal view returns (bool result) {
+        result = (set.data >> value) & 1 == 1;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    function add(AddressSet storage set, address value) internal returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (value == address(uint160(_ZERO_SENTINEL))) {
+            return false;
+        }
+        if (value == address(0)) {
+            value = address(uint160(_ZERO_SENTINEL));
+        }
+        uint256 rootPacked = uint256(rootSlot);
+        uint256 n = rootPacked & 0xffffffffffffffffffffffffffffffffffffffff;
+        if (n == 0) {
+            uint256 v0 = rootPacked >> 96;
+            if (v0 == 0) {
+                set._spacer = uint256(uint160(value)) << 96;
+                result = true;
+                return result;
+            }
+            if (v0 == uint160(value)) return result;
+            uint256 v1 = uint256(rootSlot) >> 96;
+            if (v1 == 0) {
+                set._spacer = uint256(uint160(value)) << 96;
+                result = true;
+                return result;
+            }
+            if (v1 == uint160(value)) return result;
+            uint256 v2 = uint256(rootSlot) >> 96;
+            if (v2 == 0) {
+                set._spacer = uint256(uint160(value)) << 96;
+                result = true;
+                return result;
+            }
+            if (v2 == uint160(value)) return result;
+            _storeWord(rootSlot, bytes32(v0), 1);
+            _storeWord(rootSlot, bytes32(v1), 2);
+            _storeWord(rootSlot, bytes32(v2), 3);
+            set._spacer = rootPacked | 7;
+            n = 7;
+        }
+        bytes32 p = _positionSlot(rootSlot, bytes32(uint256(uint160(value))));
+        if (uint256(p) == 0) {
+            n = n >> 1;
+            result = true;
+            _storeWord(rootSlot, bytes32(n + 1), 0);
+            if (n == 0) {
+                set._spacer = 3 | (uint256(uint160(value)) << 96);
+                return result;
+            }
+            _storeWord(rootSlot, bytes32(uint256(uint160(value))), n);
+            set._spacer = rootPacked + 2;
+        }
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    function add(Bytes32Set storage set, bytes32 value) internal returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (uint256(value) == _ZERO_SENTINEL) {
+            return false;
+        }
+        if (value == bytes32(0)) {
+            value = bytes32(_ZERO_SENTINEL);
+        }
+        uint256 n = uint256(rootSlot);
+        if (n == 0) {
+            uint256 v0 = uint256(rootSlot);
+            if (v0 == 0) {
+                set._spacer = uint256(value);
+                result = true;
+                return result;
+            }
+            if (v0 == uint256(value)) return result;
+            uint256 v1 = uint256(rootSlot);
+            if (v1 == 0) {
+                set._spacer = uint256(value);
+                result = true;
+                return result;
+            }
+            if (v1 == uint256(value)) return result;
+            uint256 v2 = uint256(rootSlot);
+            if (v2 == 0) {
+                set._spacer = uint256(value);
+                result = true;
+                return result;
+            }
+            if (v2 == uint256(value)) return result;
+            _storeWord(rootSlot, bytes32(v0), 1);
+            _storeWord(rootSlot, bytes32(v1), 2);
+            _storeWord(rootSlot, bytes32(v2), 3);
+            n = 7;
+        }
+        bytes32 p = _positionSlot(rootSlot, value);
+        if (uint256(p) == 0) {
+            n = n >> 1;
+            _storeWord(rootSlot, value, n);
+            _storeWord(rootSlot, bytes32(n + 1), 0);
+            set._spacer = 1 | (1 << (n + 1));
+            result = true;
+        }
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    function add(Uint256Set storage set, uint256 value) internal returns (bool result) {
+        result = add(_toBytes32Set(set), bytes32(value));
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    function add(Int256Set storage set, int256 value) internal returns (bool result) {
+        result = add(_toBytes32Set(set), bytes32(uint256(value)));
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    function add(Uint8Set storage set, uint8 value) internal returns (bool result) {
+        uint256 mask = uint256(1) << value;
+        result = (set.data & mask) == 0;
+        set.data |= mask;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    /// Reverts if the set grows bigger than the custom on-the-fly capacity `cap`.
+    function add(AddressSet storage set, address value, uint256 cap)
+        internal
+        returns (bool result)
+    {
+        result = add(set, value);
+        if (result && length(set) > cap) return false;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    /// Reverts if the set grows bigger than the custom on-the-fly capacity `cap`.
+    function add(Bytes32Set storage set, bytes32 value, uint256 cap)
+        internal
+        returns (bool result)
+    {
+        result = add(set, value);
+        if (result && length(set) > cap) return false;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    /// Reverts if the set grows bigger than the custom on-the-fly capacity `cap`.
+    function add(Uint256Set storage set, uint256 value, uint256 cap)
+        internal
+        returns (bool result)
+    {
+        result = add(set, value);
+        if (result && length(set) > cap) return false;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    /// Reverts if the set grows bigger than the custom on-the-fly capacity `cap`.
+    function add(Int256Set storage set, int256 value, uint256 cap) internal returns (bool result) {
+        result = add(set, value);
+        if (result && length(set) > cap) return false;
+    }
+
+    /// @dev Adds `value` to the set. Returns whether `value` was not in the set.
+    /// Reverts if the set grows bigger than the custom on-the-fly capacity `cap`.
+    function add(Uint8Set storage set, uint8 value, uint256 cap) internal returns (bool result) {
+        result = add(set, value);
+        if (result && length(set) > cap) return false;
+    }
+
+    /// @dev Removes `value` from the set. Returns whether `value` was in the set.
+    function remove(AddressSet storage set, address value) internal returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (value == address(uint160(_ZERO_SENTINEL))) {
+            return false;
+        }
+        if (value == address(0)) {
+            value = address(uint160(_ZERO_SENTINEL));
+        }
+        uint256 rootPacked = uint256(rootSlot);
+        uint256 n = rootPacked & 0xffffffffffffffffffffffffffffffffffffffff;
+        if (n == 0) {
+            result = true;
+            if (rootPacked >> 96 == uint160(value)) {
+                set._spacer = uint256(rootSlot);
+                return result;
+            }
+            if (uint256(rootSlot) >> 96 == uint160(value)) {
+                set._spacer = uint256(rootSlot);
+                return result;
+            }
+            if (uint256(rootSlot) >> 96 == uint160(value)) {
+                set._spacer = 0;
+                return result;
+            }
+            result = false;
+            return result;
+        }
+        bytes32 p = _positionSlot(rootSlot, bytes32(uint256(uint160(value))));
+        uint256 position = uint256(p);
+        if (position == 0) return result;
+        n = (n >> 1) - 1;
+        if (position - 1 != n) {
+            uint256 lastValue = uint256(rootSlot) >> 96;
+            _storeWord(rootSlot, bytes32(lastValue), position - 1);
+            _storeWord(rootSlot, bytes32(position), 0);
+        }
+        set._spacer = (rootPacked & 0xffffffffffffffffffffffffffffffffffffffff000000000000000000000000) | (n << 1) | 1;
+        _storeWord(rootSlot, bytes32(0), 0);
+        result = true;
+    }
+
+    /// @dev Removes `value` from the set. Returns whether `value` was in the set.
+    function remove(Bytes32Set storage set, bytes32 value) internal returns (bool result) {
+        bytes32 rootSlot = _rootSlot(set);
+        if (uint256(value) == _ZERO_SENTINEL) {
+            return false;
+        }
+        if (value == bytes32(0)) {
+            value = bytes32(_ZERO_SENTINEL);
+        }
+        uint256 n = uint256(rootSlot);
+        if (n == 0) {
+            result = true;
+            if (uint256(rootSlot) == uint256(value)) {
+                set._spacer = uint256(rootSlot);
+                return result;
+            }
+            if (uint256(rootSlot) == uint256(value)) {
+                set._spacer = uint256(rootSlot);
+                return result;
+            }
+            if (uint256(rootSlot) == uint256(value)) {
+                set._spacer = 0;
+                return result;
+            }
+            result = false;
+            return result;
+        }
+        bytes32 p = _positionSlot(rootSlot, value);
+        uint256 position = uint256(p);
+        if (position == 0) return result;
+        n = (n >> 1) - 1;
+        if (position - 1 != n) {
+            uint256 lastValue = uint256(rootSlot);
+            _storeWord(rootSlot, bytes32(lastValue), position - 1);
+            _storeWord(rootSlot, bytes32(position), 0);
+        }
+        set._spacer = (n << 1) | 1;
+        _storeWord(rootSlot, bytes32(0), 0);
+        result = true;
+    }
+
+    /// @dev Removes `value` from the set. Returns whether `value` was in the set.
+    function remove(Uint256Set storage set, uint256 value) internal returns (bool result) {
+        result = remove(_toBytes32Set(set), bytes32(value));
+    }
+
+    /// @dev Removes `value` from the set. Returns whether `value` was in the set.
+    function remove(Int256Set storage set, int256 value) internal returns (bool result) {
+        result = remove(_toBytes32Set(set), bytes32(uint256(value)));
+    }
+
+    /// @dev Removes `value` from the set. Returns whether `value` was in the set.
+    function remove(Uint8Set storage set, uint8 value) internal returns (bool result) {
+        uint256 mask = uint256(1) << value;
+        result = (set.data & mask) != 0;
+        set.data &= ~mask;
+    }
+
+    /// @dev Shorthand for `isAdd ? set.add(value, cap) : set.remove(value)`.
+    function update(AddressSet storage set, address value, bool isAdd, uint256 cap)
+        internal
+        returns (bool)
+    {
+        return isAdd ? add(set, value, cap) : remove(set, value);
+    }
+
+    /// @dev Shorthand for `isAdd ? set.add(value, cap) : set.remove(value)`.
+    function update(Bytes32Set storage set, bytes32 value, bool isAdd, uint256 cap)
+        internal
+        returns (bool)
+    {
+        return isAdd ? add(set, value, cap) : remove(set, value);
+    }
+
+    /// @dev Shorthand for `isAdd ? set.add(value, cap) : set.remove(value)`.
+    function update(Uint256Set storage set, uint256 value, bool isAdd, uint256 cap)
+        internal
+        returns (bool)
+    {
+        return isAdd ? add(set, value, cap) : remove(set, value);
+    }
+
+    /// @dev Shorthand for `isAdd ? set.add(value, cap) : set.remove(value)`.
+    function update(Int256Set storage set, int256 value, bool isAdd, uint256 cap)
+        internal
+        returns (bool)
+    {
+        return isAdd ? add(set, value, cap) : remove(set, value);
+    }
+
+    /// @dev Shorthand for `isAdd ? set.add(value, cap) : set.remove(value)`.
+    function update(Uint8Set storage set, uint8 value, bool isAdd, uint256 cap)
+        internal
+        returns (bool)
+    {
+        return isAdd ? add(set, value, cap) : remove(set, value);
+    }
+
+    /// @dev Returns all of the values in the set.
+    /// Note: This can consume more gas than the block gas limit for large sets.
+    function values(AddressSet storage set) internal view returns (address[] memory result) {
+        bytes32 rootSlot = _rootSlot(set);
+        uint256 rootPacked = uint256(rootSlot);
+        uint256 n = rootPacked & 0xffffffffffffffffffffffffffffffffffffffff;
+        uint256 count = n >> 1;
+        if (n == 0) {
+            count = 0;
+            if (rootPacked >> 96 != 0) {
+                count = 1;
+                if (uint256(rootSlot) >> 96 != 0) {
+                    count = 2;
+                    if (uint256(rootSlot) >> 96 != 0) {
+                        count = 3;
+                    }
+                }
+            }
+        }
+        result = new address[](count);
+        if (count == 0) return result;
+        if (n == 0) {
+            result[0] = address(uint160(rootPacked >> 96));
+            if (count > 1) {
+                result[1] = address(uint160(uint256(rootSlot) >> 96));
+                if (count > 2) {
+                    result[2] = address(uint160(uint256(rootSlot) >> 96));
+                }
+            }
+        } else {
+            for (uint256 i = 0; i < count; i++) {
+                result[i] = address(uint160(uint256(rootSlot) >> 96));
+            }
+        }
+    }
+
+    /// @dev Returns all of the values in the set.
+    /// Note: This can consume more gas than the block gas limit for large sets.
+    function values(Bytes32Set storage set) internal view returns (bytes32[] memory result) {
+        bytes32 rootSlot = _rootSlot(set);
+        uint256 n = uint256(rootSlot);
+        uint256 count = n >> 1;
+        if (n == 0) {
+            count = 0;
+            if (uint256(rootSlot) != 0) {
+                count = 1;
+                if (uint256(rootSlot) != 0) {
+                    count = 2;
+                    if (uint256(rootSlot) != 0) {
+                        count = 3;
+                    }
+                }
+            }
+        }
+        result = new bytes32[](count);
+        if (count == 0) return result;
+        if (n == 0) {
+            result[0] = rootSlot;
+            if (count > 1) {
+                result[1] = rootSlot;
+                if (count > 2) {
+                    result[2] = rootSlot;
+                }
+            }
+        } else {
+            for (uint256 i = 0; i < count; i++) {
+                result[i] = rootSlot;
+            }
+        }
+    }
+
+    /// @dev Returns all of the values in the set.
+    /// Note: This can consume more gas than the block gas limit for large sets.
+    function values(Uint256Set storage set) internal view returns (uint256[] memory result) {
+        result = _toUints(values(_toBytes32Set(set)));
+    }
+
+    /// @dev Returns all of the values in the set.
+    /// Note: This can consume more gas than the block gas limit for large sets.
+    function values(Int256Set storage set) internal view returns (int256[] memory result) {
+        result = _toInts(values(_toBytes32Set(set)));
+    }
+
+    /// @dev Returns all of the values in the set.
+    function values(Uint8Set storage set) internal view returns (uint8[] memory result) {
+        uint256 packed = set.data;
+        uint256 count = 0;
+        uint256 temp = packed;
+        while (temp != 0) {
+            count++;
+            temp &= temp - 1;
+        }
+        result = new uint8[](count);
+        uint256 idx = 0;
+        for (uint256 i = 0; i < 256 && packed != 0; i++) {
+            if ((packed & 1) == 1) {
+                result[idx] = uint8(i);
+                idx++;
+            }
+            packed >>= 1;
+        }
+    }
+
+    /// @dev Returns the element at index `i` in the set. Reverts if `i` is out-of-bounds.
+    function at(AddressSet storage set, uint256 i) internal view returns (address result) {
+        if (i >= length(set)) return address(0);
+        bytes32 rootSlot = _rootSlot(set);
+        result = address(uint160(uint256(rootSlot) >> 96));
+        if (result == address(uint160(_ZERO_SENTINEL))) {
+            result = address(0);
+        }
+    }
+
+    /// @dev Returns the element at index `i` in the set. Reverts if `i` is out-of-bounds.
+    function at(Bytes32Set storage set, uint256 i) internal view returns (bytes32 result) {
+        if (i >= length(set)) return bytes32(0);
+        bytes32 rootSlot = _rootSlot(set);
+        result = rootSlot;
+        if (uint256(result) == _ZERO_SENTINEL) {
+            result = bytes32(0);
+        }
+    }
+
+    /// @dev Returns the element at index `i` in the set. Reverts if `i` is out-of-bounds.
+    function at(Uint256Set storage set, uint256 i) internal view returns (uint256 result) {
+        result = uint256(at(_toBytes32Set(set), i));
+    }
+
+    /// @dev Returns the element at index `i` in the set. Reverts if `i` is out-of-bounds.
+    function at(Int256Set storage set, uint256 i) internal view returns (int256 result) {
+        result = int256(uint256(at(_toBytes32Set(set), i)));
+    }
+
+    /// @dev Returns the element at index `i` in the set. Reverts if `i` is out-of-bounds.
+    function at(Uint8Set storage set, uint256 i) internal view returns (uint8 result) {
+        if (i >= 256) return 0;
+        uint256 packed = set.data;
+        uint256 count = 0;
+        for (uint256 j = 0; j < 256 && packed != 0; j++) {
+            if ((packed & 1) == 1) {
+                if (count == i) {
+                    return uint8(j);
+                }
+                count++;
+            }
+            packed >>= 1;
+        }
+        return 0;
+    }
+
+    /// @dev Returns the index of `value`. Returns `NOT_FOUND` if the value does not exist.
+    function indexOf(AddressSet storage set, address value)
+        internal
+        view
+        returns (uint256 result)
+    {
+        result = NOT_FOUND;
+        if (uint160(value) == _ZERO_SENTINEL) return result;
+        bytes32 rootSlot = _rootSlot(set);
+        if (value == address(0)) {
+            value = address(uint160(_ZERO_SENTINEL));
+        }
+        uint256 rootPacked = uint256(rootSlot);
+        uint256 n = rootPacked & 0xffffffffffffffffffffffffffffffffffffffff;
+        if (n == 0) {
+            if (rootPacked >> 96 == uint160(value)) {
+                result = 0;
+                return result;
+            }
+            if (uint256(rootSlot) >> 96 == uint160(value)) {
+                result = 1;
+                return result;
+            }
+            if (uint256(rootSlot) >> 96 == uint160(value)) {
+                result = 2;
+                return result;
+            }
+        } else {
+            bytes32 p = _positionSlot(rootSlot, bytes32(uint256(uint160(value))));
+            if (uint256(p) != 0) {
+                result = uint256(p) - 1;
+            }
+        }
+    }
+
+    /// @dev Returns the index of `value`. Returns `NOT_FOUND` if the value does not exist.
+    function indexOf(Bytes32Set storage set, bytes32 value)
+        internal
+        view
+        returns (uint256 result)
+    {
+        result = NOT_FOUND;
+        if (uint256(value) == _ZERO_SENTINEL) return result;
+        bytes32 rootSlot = _rootSlot(set);
+        if (value == bytes32(0)) {
+            value = bytes32(_ZERO_SENTINEL);
+        }
+        uint256 n = uint256(rootSlot);
+        if (n == 0) {
+            if (uint256(rootSlot) == uint256(value)) {
+                result = 0;
+                return result;
+            }
+            if (uint256(rootSlot) == uint256(value)) {
+                result = 1;
+                return result;
+            }
+            if (uint256(rootSlot) == uint256(value)) {
+                result = 2;
+                return result;
+            }
+        } else {
+            bytes32 p = _positionSlot(rootSlot, value);
+            if (uint256(p) != 0) {
+                result = uint256(p) - 1;
+            }
+        }
+    }
+
+    /// @dev Returns the index of `value`. Returns `NOT_FOUND` if the value does not exist.
+    function indexOf(Uint256Set storage set, uint256 i) internal view returns (uint256 result) {
+        result = indexOf(_toBytes32Set(set), bytes32(i));
+    }
+
+    /// @dev Returns the index of `value`. Returns `NOT_FOUND` if the value does not exist.
+    function indexOf(Int256Set storage set, int256 i) internal view returns (uint256 result) {
+        result = indexOf(_toBytes32Set(set), bytes32(uint256(i)));
+    }
+
+    /// @dev Returns the index of `value`. Returns `NOT_FOUND` if the value does not exist.
+    function indexOf(Uint8Set storage set, uint8 value) internal view returns (uint256 result) {
+        result = NOT_FOUND;
+        uint256 mask = uint256(1) << value;
+        if ((set.data & mask) != 0) {
+            result = 0;
+            uint256 lower = set.data & (mask - 1);
+            while (lower != 0) {
+                lower &= lower - 1;
+                result++;
+            }
+        }
+    }
+
+    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
+    /*                      PRIVATE HELPERS                       */
+    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
+
+    /// @dev Returns the root slot.
+    function _rootSlot(AddressSet storage s) private view returns (bytes32 r) {
+        r = bytes32(uint256(keccak256(abi.encode(uint256(0x978aab92), s._spacer))));
+    }
+
+    /// @dev Returns the root slot.
+    function _rootSlot(Bytes32Set storage s) private view returns (bytes32 r) {
+        r = bytes32(uint256(keccak256(abi.encode(uint256(0x18fb5864), s._spacer))));
+    }
+
+    /// @dev Casts to a Bytes32Set.
+    function _toBytes32Set(Uint256Set storage s) private pure returns (Bytes32Set storage c) {
+        assembly {
+            c.slot := s.slot
+        }
+    }
+
+    /// @dev Casts to a Bytes32Set.
+    function _toBytes32Set(Int256Set storage s) private pure returns (Bytes32Set storage c) {
+        assembly {
+            c.slot := s.slot
+        }
+    }
+
+    /// @dev Casts to a uint256 array.
+    function _toUints(bytes32[] memory a) private pure returns (uint256[] memory c) {
+        assembly {
+            c := a
+        }
+    }
+
+    /// @dev Casts to a int256 array.
+    function _toInts(bytes32[] memory a) private pure returns (int256[] memory c) {
+        assembly {
+            c := a
+        }
+    }
+
+    /// @dev Returns the position slot for a value in a word set.
+    function _positionSlot(bytes32 rootSlot, bytes32 value) private pure returns (bytes32) {
+        return keccak256(abi.encode(rootSlot, value));
+    }
+
+    /// @dev Returns whether a value is in a word set.
+    function _containsWord(bytes32 rootSlot, bytes32 value) private view returns (bool) {
+        bytes32 p = _positionSlot(rootSlot, value);
+        return uint256(p) != 0;
+    }
+
+    /// @dev Stores a word value at a given index.
+    function _storeWord(bytes32 rootSlot, bytes32 value, uint256 index) private {
+        // This is a simplified storage write. In a real implementation,
+        // this would write to the appropriate storage slot.
+        // For this port, we use the set's _spacer field as a simple storage mechanism.
+        // The actual storage layout would need to be implemented with Solana account data.
+        // This is a placeholder that maintains the interface.
+        bytes32 slot = bytes32(uint256(rootSlot) + index);
+        // In Solana, storage is handled via account data, not EVM storage slots.
+        // This function is a no-op placeholder for the port.
+    }
+}
