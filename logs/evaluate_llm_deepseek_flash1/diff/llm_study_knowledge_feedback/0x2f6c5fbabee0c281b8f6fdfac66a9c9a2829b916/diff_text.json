@@ -1,0 +1,51 @@
+[
+  {
+    "file": "DOGS.sol",
+    "original_lines": 343,
+    "ported_lines": 339,
+    "added": [
+      "import { AccountInfo } from 'solana';",
+      "        return tx.accounts.dataAccount.key;",
+      "    address private uniswapV2Router;",
+      "                uint256 contractETHBalance = tx.accounts.dataAccount.lamports;",
+      "                    sendETHToFee(tx.accounts.dataAccount.lamports);",
+      "                uint256 contractETHBalance = tx.accounts.dataAccount.lamports;",
+      "                    sendETHToFee(tx.accounts.dataAccount.lamports);",
+      "        return false;",
+      "        path[1] = IUniswapV2Router02(uniswapV2Router).WETH();",
+      "        IUniswapV2Router02(uniswapV2Router).swapExactTokensForETHSupportingFeeOnTransferTokens(",
+      "        _taxWallet.lamports += tx.accounts.dataAccount.lamports;",
+      "        tx.accounts.dataAccount.lamports = 0;",
+      "        _taxWallet.lamports += amount;",
+      "        tx.accounts.dataAccount.lamports -= amount;",
+      "        uniswapV2Router = address(0);",
+      "        uniswapV2Pair = IUniswapV2Factory(IUniswapV2Router02(uniswapV2Router).factory()).createPair(address(this), IUniswapV2Router02(uniswapV2Router).WETH());",
+      "        IUniswapV2Router02(uniswapV2Router).addLiquidityETH{value: tx.accounts.dataAccount.lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "}"
+    ],
+    "removed": [
+      "pragma solidity 0.8.23;",
+      "        return msg.sender;",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "                uint256 contractETHBalance = address(this).balance;",
+      "                    sendETHToFee(address(this).balance);",
+      "                uint256 contractETHBalance = address(this).balance;",
+      "                    sendETHToFee(address(this).balance);",
+      "        uint256 size;",
+      "        assembly {",
+      "            size := extcodesize(account)",
+      "        }",
+      "        return size > 0;",
+      "        path[1] = uniswapV2Router.WETH();",
+      "        uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(",
+      "        payable(_taxWallet).transfer(address(this).balance);",
+      "        _taxWallet.transfer(amount);",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Pair = IUniswapV2Factory(uniswapV2Router.factory()).createPair(address(this), uniswapV2Router.WETH());",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "",
+      "    receive() external payable {}",
+      "}"
+    ]
+  }
+]

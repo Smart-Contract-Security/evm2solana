@@ -1,0 +1,81 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 98,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != msg.sender) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return address(this);"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "contracts/core/MerchantRegistry.sol",
+    "original_lines": 68,
+    "ported_lines": 82,
+    "added": [
+      "import \"solana\";",
+      "contract MerchantRegistry {",
+      "    address private _owner;",
+      "",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == _owner, \"not owner\");",
+      "        _;",
+      "    }",
+      "    constructor() {",
+      "        _owner = msg.sender;",
+      "    }",
+      "",
+      "    function owner() public view returns (address) {",
+      "        return _owner;",
+      "    }",
+      "",
+      "    function transferOwnership(address newOwner) public onlyOwner {",
+      "        require(newOwner != address(0), \"zero address\");",
+      "        _owner = newOwner;",
+      "    }",
+      "        require(settlementWallet != address(0), \"zero address\");",
+      "        require(_merchants[merchantId].registeredAt == 0, \"already registered\");",
+      "        require(newWallet != address(0), \"zero address\");",
+      "        require(m.registeredAt != 0, \"not registered\");",
+      "        require(_merchants[merchantId].registeredAt != 0, \"not registered\");",
+      "        require(_merchants[merchantId].registeredAt != 0, \"not registered\");"
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract MerchantRegistry is Ownable {",
+      "    error MerchantAlreadyRegistered(bytes32 merchantId);",
+      "    error MerchantNotFound(bytes32 merchantId);",
+      "    error ZeroAddress();",
+      "    constructor() Ownable(msg.sender) {}",
+      "        if (settlementWallet == address(0)) revert ZeroAddress();",
+      "        if (_merchants[merchantId].registeredAt != 0) revert MerchantAlreadyRegistered(merchantId);",
+      "        if (newWallet == address(0)) revert ZeroAddress();",
+      "        if (m.registeredAt == 0) revert MerchantNotFound(merchantId);",
+      "        if (_merchants[merchantId].registeredAt == 0) revert MerchantNotFound(merchantId);",
+      "        if (_merchants[merchantId].registeredAt == 0) revert MerchantNotFound(merchantId);"
+    ]
+  }
+]

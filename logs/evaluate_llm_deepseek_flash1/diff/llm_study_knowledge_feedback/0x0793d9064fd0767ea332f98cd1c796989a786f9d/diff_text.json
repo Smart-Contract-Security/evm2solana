@@ -1,0 +1,73 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 86,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert();",
+      "        if (owner() != tx.accounts.signer.key) {",
+      "            revert();",
+      "            revert();"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "",
+      "    /**",
+      "     * @dev The caller account is not authorized to perform an operation.",
+      "     */",
+      "    error OwnableUnauthorizedAccount(address account);",
+      "",
+      "    /**",
+      "     * @dev The owner is not a valid owner account. (eg. `address(0)`)",
+      "     */",
+      "    error OwnableInvalidOwner(address owner);",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return tx.accounts.signer.key;"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "src/BackendSignerRegistry.sol",
+    "original_lines": 25,
+    "ported_lines": 33,
+    "added": [
+      "import \"solana\";",
+      "contract BackendSignerRegistry {",
+      "    address public owner;",
+      "    modifier onlyOwner() {",
+      "        require(tx.accounts.signer.key == owner);",
+      "        _;",
+      "    }",
+      "",
+      "    constructor(address initialSigner, address initialOwner) {",
+      "        require(initialSigner != address(0));",
+      "        require(initialOwner != address(0));",
+      "        owner = initialOwner;",
+      "        require(newSigner != address(0));"
+    ],
+    "removed": [
+      "import {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract BackendSignerRegistry is Ownable {",
+      "    constructor(address initialSigner, address initialOwner) Ownable(initialOwner) {",
+      "        require(initialSigner != address(0), \"zero signer\");",
+      "        require(newSigner != address(0), \"zero signer\");"
+    ]
+  }
+]

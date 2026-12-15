@@ -1,0 +1,38 @@
+[
+  {
+    "file": "src/ChainConfig.sol",
+    "original_lines": 22,
+    "ported_lines": 22,
+    "added": [
+      "    address internal constant ETHEREUM_POOL_MANAGER = address(0x000000000004444c5dc75cB358380D2e3dE08A90);",
+      "    address internal constant BASE_POOL_MANAGER = address(0x498581fF718922c3f8e6A244956aF099B2652b2b);"
+    ],
+    "removed": [
+      "    address internal constant ETHEREUM_POOL_MANAGER = 0x000000000004444c5dc75cB358380D2e3dE08A90;",
+      "    address internal constant BASE_POOL_MANAGER = 0x498581fF718922c3f8e6A244956aF099B2652b2b;"
+    ]
+  },
+  {
+    "file": "src/DaemonRenderer.sol",
+    "original_lines": 155,
+    "ported_lines": 155,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonToken.sol",
+    "original_lines": 385,
+    "ported_lines": 386,
+    "added": [
+      "    error UnsupportedChain(uint256 chainId);"
+    ],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonWrapper.sol",
+    "original_lines": 163,
+    "ported_lines": 163,
+    "added": [],
+    "removed": []
+  }
+]

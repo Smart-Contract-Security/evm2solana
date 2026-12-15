@@ -1,0 +1,25 @@
+[
+  {
+    "file": "MEMEVERSE.sol",
+    "original_lines": 385,
+    "ported_lines": 375,
+    "added": [
+      "    string private constant _name = \"MEMEVERSE\";",
+      "    string private constant _symbol = \"SUPERMEMES\";"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Website:  https://memeverse.pro",
+      "Twitter:  https://x.com/MemeVerseETH",
+      "Telegram: https://t.me/MemeVerseEth",
+      "",
+      "",
+      "",
+      "*/",
+      "",
+      "    string private constant _name = unicode\"MEMEVERSE\";",
+      "    string private constant _symbol = unicode\"SUPERMEMES\";"
+    ]
+  }
+]

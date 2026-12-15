@@ -1,0 +1,97 @@
+[
+  {
+    "file": "contracts/DreamverseAirdrop.sol",
+    "original_lines": 74,
+    "ported_lines": 75,
+    "added": [
+      "// SPDX-License-Identifier: MIT"
+    ],
+    "removed": []
+  },
+  {
+    "file": "contracts/VerifySignature.sol",
+    "original_lines": 65,
+    "ported_lines": 61,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      "",
+      "    function getEthSignedMessageHash(bytes32 _messageHash) public pure returns (bytes32) {",
+      "",
+      "    function splitSignature(bytes memory sig) public pure returns (bytes32 r, bytes32 s, uint8 v) {",
+      "            // First 32 bytes stores the length of the signature",
+      "            // add(sig, 32) = pointer of sig + 32",
+      "            // effectively, skips first 32 bytes of signature",
+      "            // mload(p) loads next 32 bytes starting at the memory address p into memory",
+      "            // first 32 bytes, after the length prefix",
+      "            // second 32 bytes",
+      "            // final byte (first byte of the next 32 bytes)"
+    ],
+    "removed": [
+      "    function getEthSignedMessageHash(bytes32 _messageHash) public pure returns (bytes32)",
+      "    {",
+      "    function splitSignature(bytes memory sig) public pure returns (bytes32 r, bytes32 s, uint8 v)",
+      "    {",
+      "        /*",
+      "        First 32 bytes stores the length of the signature",
+      "        add(sig, 32) = pointer of sig + 32",
+      "        effectively, skips first 32 bytes of signature",
+      "",
+      "        mload(p) loads next 32 bytes starting at the memory address p into memory",
+      "        */",
+      "",
+      "        // first 32 bytes, after the length prefix",
+      "        // second 32 bytes",
+      "        // final byte (first byte of the next 32 bytes)",
+      ""
+    ]
+  },
+  {
+    "file": "openzeppelin-contracts/GSN/Context.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/access/AccessControl.sol",
+    "original_lines": 217,
+    "ported_lines": 217,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/math/SafeMath.sol",
+    "original_lines": 78,
+    "ported_lines": 78,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/token/ERC20/IERC20.sol",
+    "original_lines": 77,
+    "ported_lines": 77,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/utils/Address.sol",
+    "original_lines": 189,
+    "ported_lines": 189,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/utils/EnumerableSet.sol",
+    "original_lines": 297,
+    "ported_lines": 297,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 62,
+    "ported_lines": 62,
+    "added": [],
+    "removed": []
+  }
+]

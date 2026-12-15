@@ -1,0 +1,63 @@
+[
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 156,
+    "added": [
+      "        r.value = address(0);",
+      "        // Solang: storage slots are not directly addressable; use a mapping-based approach",
+      "        // This is a placeholder that will be overridden by the actual storage layout",
+      "        // In Solang, storage is accessed via account data, not arbitrary slots",
+      "        // The slot parameter is ignored for compatibility",
+      "        assembly {",
+      "        r.value = false;",
+      "        assembly {",
+      "        r.value = bytes32(0);",
+      "        assembly {",
+      "        r.value = 0;",
+      "        assembly {",
+      "        r.value = 0;",
+      "        assembly {",
+      "        r.value = \"\";",
+      "        assembly {",
+      "        r.value = store;",
+      "        assembly {",
+      "        r.value = \"\";",
+      "        assembly {",
+      "        r.value = store;",
+      "        assembly {"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {"
+    ]
+  },
+  {
+    "file": "DBCBondingCurve.sol",
+    "original_lines": 170,
+    "ported_lines": 170,
+    "added": [],
+    "removed": []
+  }
+]

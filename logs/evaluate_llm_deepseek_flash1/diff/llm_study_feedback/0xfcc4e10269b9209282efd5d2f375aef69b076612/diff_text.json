@@ -1,0 +1,31 @@
+[
+  {
+    "file": "unisdev/UnisHookForge.sol",
+    "original_lines": 69,
+    "ported_lines": 77,
+    "added": [
+      "        revert(\"MineFailed\");",
+      "        bytes memory creationCode = new bytes(creationCodeWithArgs.length);",
+      "        for (uint256 i = 0; i < creationCodeWithArgs.length; i++) {",
+      "            creationCode[i] = creationCodeWithArgs[i];",
+      "        // On Solana, CREATE2 is not supported. Instead, we simulate the",
+      "        // deployment by deriving a deterministic address from the salt and",
+      "        // the creation code hash. The actual hook logic would be deployed",
+      "        // as a separate Solana program, and this address serves as a",
+      "        // placeholder for the program ID.",
+      "        bytes32 codeHash = keccak256(creationCode);",
+      "        hook = address(uint160(uint256(keccak256(abi.encodePacked(",
+      "            bytes1(0xff), address(this), salt, codeHash",
+      "        )))));",
+      "        if (hook == address(0)) revert(\"CreateFailed\");"
+    ],
+    "removed": [
+      "        revert MineFailed();",
+      "        assembly {",
+      "            let p := mload(0x40)",
+      "            calldatacopy(p, creationCodeWithArgs.offset, creationCodeWithArgs.length)",
+      "            hook := create2(0, p, creationCodeWithArgs.length, salt)",
+      "        if (hook == address(0)) revert CreateFailed();"
+    ]
+  }
+]

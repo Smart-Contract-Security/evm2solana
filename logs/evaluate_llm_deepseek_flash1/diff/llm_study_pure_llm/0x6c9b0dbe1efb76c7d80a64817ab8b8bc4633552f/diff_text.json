@@ -1,0 +1,27 @@
+[
+  {
+    "file": "QUBY.sol",
+    "original_lines": 305,
+    "ported_lines": 293,
+    "added": [
+      "    string private constant _name = \"Quby\";",
+      "    string private constant _symbol = \"QUBY\";"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Website:  https://quby.live",
+      "Twitter:  https://x.com/qubyeth",
+      "Telegram: https://t.me/qubyethportal",
+      "",
+      "*/",
+      "",
+      "",
+      "",
+      "    string private constant _name = unicode\"Quby\";",
+      "    string private constant _symbol = unicode\"QUBY\";",
+      "",
+      ""
+    ]
+  }
+]

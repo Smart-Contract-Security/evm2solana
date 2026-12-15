@@ -1,0 +1,31 @@
+[
+  {
+    "file": "src/interfaces/AggregatorV3Interface.sol",
+    "original_lines": 22,
+    "ported_lines": 19,
+    "added": [
+      "    function version() external view returns (uint64);",
+      "    function getRoundData(uint64 _roundId)",
+      "        returns (uint64 roundId, int64 answer, uint64 startedAt, uint64 updatedAt, uint64 answeredInRound);",
+      "        returns (uint64 roundId, int64 answer, uint64 startedAt, uint64 updatedAt, uint64 answeredInRound);"
+    ],
+    "removed": [
+      "pragma solidity >=0.5.0;",
+      "/// @dev From",
+      "/// https://github.com/smartcontractkit/chainlink/blob/master/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+      "    function version() external view returns (uint256);",
+      "    function getRoundData(uint80 _roundId)",
+      "        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);",
+      "        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);"
+    ]
+  },
+  {
+    "file": "src/oracles/TwoBaseFeeds.sol",
+    "original_lines": 37,
+    "ported_lines": 36,
+    "added": [],
+    "removed": [
+      "pragma solidity ^0.8.13;"
+    ]
+  }
+]

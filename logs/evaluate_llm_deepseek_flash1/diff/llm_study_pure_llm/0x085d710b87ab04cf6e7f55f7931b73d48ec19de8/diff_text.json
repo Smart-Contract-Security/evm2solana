@@ -1,0 +1,116 @@
+[
+  {
+    "file": "@openzeppelin/contracts/utils/Address.sol",
+    "original_lines": 244,
+    "ported_lines": 244,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "original_lines": 95,
+    "ported_lines": 95,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "original_lines": 166,
+    "ported_lines": 166,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "original_lines": 244,
+    "ported_lines": 244,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "original_lines": 37,
+    "ported_lines": 37,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/Mailbox.sol",
+    "original_lines": 441,
+    "ported_lines": 441,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/PackageVersioned.sol",
+    "original_lines": 11,
+    "ported_lines": 11,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IInterchainSecurityModule.sol",
+    "original_lines": 46,
+    "ported_lines": 46,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IMailbox.sol",
+    "original_lines": 109,
+    "ported_lines": 109,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IMessageRecipient.sol",
+    "original_lines": 10,
+    "ported_lines": 11,
+    "added": [
+      "pragma abicoder v2;"
+    ],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/hooks/IPostDispatchHook.sol",
+    "original_lines": 69,
+    "ported_lines": 69,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/isms/TrustedRelayerIsm.sol",
+    "original_lines": 37,
+    "ported_lines": 37,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libs/Indexed.sol",
+    "original_lines": 10,
+    "ported_lines": 10,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libs/Message.sol",
+    "original_lines": 153,
+    "ported_lines": 153,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libs/TypeCasts.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/upgrade/Versioned.sol",
+    "original_lines": 10,
+    "ported_lines": 10,
+    "added": [],
+    "removed": []
+  }
+]

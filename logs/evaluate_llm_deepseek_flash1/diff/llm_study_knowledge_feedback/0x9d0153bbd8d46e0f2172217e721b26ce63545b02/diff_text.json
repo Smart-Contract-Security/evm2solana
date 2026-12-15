@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 44,
+    "ported_lines": 47,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      "",
+      "import \"solana\";",
+      "    constructor(@Payer address payer, @Seed(\"Token\") address account) {",
+      "        balances[tx.accounts.dataAccount.key] = totalSupply;",
+      "    function balanceOf(address owner) public view returns(uint) {",
+      "        require(balanceOf(tx.accounts.dataAccount.key) >= value, 'balance too low');",
+      "        balances[tx.accounts.dataAccount.key] -= value;",
+      "        emit Transfer(tx.accounts.dataAccount.key, to, value);",
+      "        require(allowance[from][tx.accounts.dataAccount.key] >= value, 'allowance too low');",
+      "        allowance[tx.accounts.dataAccount.key][spender] = value;",
+      "        emit Approval(tx.accounts.dataAccount.key, spender, value);"
+    ],
+    "removed": [
+      "    constructor() {",
+      "        balances[msg.sender] = totalSupply;",
+      "    function balanceOf(address owner) public returns(uint) {",
+      "        require(balanceOf(msg.sender) >= value, 'balance too low');",
+      "        balances[msg.sender] -= value;",
+      "       emit Transfer(msg.sender, to, value);",
+      "        require(allowance[from][msg.sender] >= value, 'allowance too low');",
+      "        allowance[msg.sender][spender] = value;",
+      "        emit Approval(msg.sender, spender, value);"
+    ]
+  }
+]

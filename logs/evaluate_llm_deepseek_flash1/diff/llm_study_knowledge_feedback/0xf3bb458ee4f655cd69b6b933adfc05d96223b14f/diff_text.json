@@ -1,0 +1,35 @@
+[
+  {
+    "file": "CutiesStaking.sol",
+    "original_lines": 235,
+    "ported_lines": 237,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        require(msg.sender == owner);",
+      "        require(newOwner != address(0));",
+      "        require(!paused);",
+      "        require(collection != address(0));",
+      "        require(cfg.enabled);",
+      "        require(tokenIds.length > 0);",
+      "        require(tokenIds.length > 0);",
+      "            require(s.owner == msg.sender);",
+      "            require(uint256(s.stakedAt) + LOCK_PERIOD <= block.timestamp);",
+      "        require(stakes[collection][tokenId].owner == address(0));",
+      "        require(idx1 != 0);"
+    ],
+    "removed": [
+      "        require(msg.sender == owner, \"not owner\");",
+      "        require(newOwner != address(0), \"zero owner\");",
+      "        require(!paused, \"paused\");",
+      "        require(collection != address(0), \"zero collection\");",
+      "        require(cfg.enabled, \"collection disabled\");",
+      "        require(tokenIds.length > 0, \"empty\");",
+      "        require(tokenIds.length > 0, \"empty\");",
+      "            require(s.owner == msg.sender, \"not staker\");",
+      "            require(uint256(s.stakedAt) + LOCK_PERIOD <= block.timestamp, \"still locked\");",
+      "        require(stakes[collection][tokenId].owner == address(0), \"is staked\");",
+      "        require(idx1 != 0, \"not in list\");"
+    ]
+  }
+]

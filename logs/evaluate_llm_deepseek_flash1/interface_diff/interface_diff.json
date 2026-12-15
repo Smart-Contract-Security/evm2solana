@@ -1,0 +1,88 @@
+{
+  "projects": 3,
+  "compared": 3,
+  "divergent": 2,
+  "blocked": {},
+  "divergences_by_kind": {
+    "NO SIGNER": 3,
+    "ARITY": 2
+  },
+  "projects_by_kind": {
+    "NO SIGNER": 1,
+    "ARITY": 1
+  },
+  "per_project": [
+    {
+      "tier": "L1",
+      "address": "0x02216b215de59bf949ff68bbbe0a5649863c2767",
+      "status": "COMPARED",
+      "contract": "MandaliaStorage",
+      "evm_functions": 6,
+      "solana_instructions": 7,
+      "divergent": true,
+      "divergence_counts": {
+        "NO SIGNER": 3
+      },
+      "divergences": [
+        {
+          "kind": "NO SIGNER",
+          "function": "incrementTransferCount(uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "init(address)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setSeed(uint256,bytes32)",
+          "accounts": [
+            "dataAccount"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "L1",
+      "address": "0x135638a9a20fd20fc9a48e646e25c3e585df4cee",
+      "status": "COMPARED",
+      "contract": "DiamondLoupeFacet",
+      "evm_functions": 4,
+      "solana_instructions": 5,
+      "divergent": false,
+      "divergence_counts": {},
+      "divergences": []
+    },
+    {
+      "tier": "L1",
+      "address": "0xfcc4e10269b9209282efd5d2f375aef69b076612",
+      "status": "COMPARED",
+      "contract": "UnisHookForge",
+      "evm_functions": 6,
+      "solana_instructions": 7,
+      "divergent": true,
+      "divergence_counts": {
+        "ARITY": 2
+      },
+      "divergences": [
+        {
+          "kind": "ARITY",
+          "function": "castWithSalt(bytes32,bytes)",
+          "evm": 2,
+          "solana": 5
+        },
+        {
+          "kind": "ARITY",
+          "function": "mineCast(bytes,bytes32,uint256)",
+          "evm": 3,
+          "solana": 6
+        }
+      ]
+    }
+  ]
+}

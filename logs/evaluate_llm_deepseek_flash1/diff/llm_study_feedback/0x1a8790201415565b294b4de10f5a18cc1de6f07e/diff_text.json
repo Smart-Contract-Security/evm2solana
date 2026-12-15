@@ -1,0 +1,29 @@
+[
+  {
+    "file": "EVMBridgeSubscription.sol",
+    "original_lines": 50,
+    "ported_lines": 52,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        owner = tx.solana.program_address;",
+      "        require(tx.solana.program_address == owner, \"Not owner\");",
+      "        require(tokenAddress != address(0), \"Invalid token\");",
+      "        require(fromUser != address(0), \"Invalid from\");",
+      "        require(toBridgeC != address(0), \"Invalid bridge\");",
+      "        require(amount > 0, \"Invalid amount\");",
+      "        require(success, \"Transfer failed\");",
+      "        require(newOwner != address(0), \"Invalid owner\");"
+    ],
+    "removed": [
+      "        owner = msg.sender;",
+      "        require(msg.sender == owner, \"Not the contract owner\");",
+      "        require(tokenAddress != address(0), \"Invalid token address\");",
+      "        require(fromUser != address(0), \"Invalid user address\");",
+      "        require(toBridgeC != address(0), \"Invalid bridge address\");",
+      "        require(amount > 0, \"Amount must be greater than 0\");",
+      "        require(success, \"Token transfer failed\");",
+      "        require(newOwner != address(0), \"Invalid new owner\");"
+    ]
+  }
+]

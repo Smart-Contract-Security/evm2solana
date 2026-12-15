@@ -1,0 +1,461 @@
+[
+  {
+    "file": "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [
+      "// solhint-disable-next-line interface-starts-with-interface"
+    ],
+    "removed": [
+      "// solhint-disable-next-line interface-starts-with-i"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/access/IAccessControl.sol",
+    "original_lines": 98,
+    "ported_lines": 98,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC1967.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "original_lines": 177,
+    "ported_lines": 177,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+    "original_lines": 16,
+    "ported_lines": 16,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Address.sol",
+    "original_lines": 150,
+    "ported_lines": 150,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Errors.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 150,
+    "added": [
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        assembly {",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        assembly {"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "original_lines": 233,
+    "ported_lines": 232,
+    "added": [],
+    "removed": [
+      ""
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "original_lines": 238,
+    "ported_lines": 96,
+    "added": [],
+    "removed": [
+      "/**",
+      " * @dev This is a base contract to aid in writing upgradeable contracts, or any kind of contract that will be deployed",
+      " * behind a proxy. Since proxied contracts do not make use of a constructor, it's common to move constructor logic to an",
+      " * external initializer function, usually called `initialize`. It then becomes necessary to protect this initializer",
+      " * function so it can only be called once. The {initializer} modifier provided by this contract will have this effect.",
+      " *",
+      " * The initialization functions use a version number. Once a version number is used, it is consumed and cannot be",
+      " * reused. This mechanism prevents re-execution of each \"step\" but allows the creation of new initialization steps in",
+      " * case an upgrade adds a module that needs to be initialized.",
+      " *",
+      " * For example:",
+      " *",
+      " * [.hljs-theme-light.nopadding]",
+      " * ```solidity",
+      " * contract MyToken is ERC20Upgradeable {",
+      " *     function initialize() initializer public {",
+      " *         __ERC20_init(\"MyToken\", \"MTK\");",
+      " *     }",
+      " * }",
+      " *",
+      " * contract MyTokenV2 is MyToken, ERC20PermitUpgradeable {",
+      " *     function initializeV2() reinitializer(2) public {",
+      " *         __ERC20Permit_init(\"MyToken\");",
+      " *     }",
+      " * }",
+      " * ```",
+      " *",
+      " * TIP: To avoid leaving the proxy in an uninitialized state, the initializer function should be called as early as",
+      " * possible by providing the encoded function call as the `_data` argument to {ERC1967Proxy-constructor}.",
+      " *",
+      " * CAUTION: When used with inheritance, manual care must be taken to not invoke a parent initializer twice, or to ensure",
+      " * that all initializers are idempotent. This is not verified automatically as constructors are by Solidity.",
+      " *",
+      " * [CAUTION]",
+      " * ====",
+      " * Avoid leaving a contract uninitialized.",
+      " *",
+      " * An uninitialized contract can be taken over by an attacker. This applies to both a proxy and its implementation",
+      " * contract, which may impact the proxy. To prevent the implementation contract from being used, you should invoke",
+      " * the {_disableInitializers} function in the constructor to automatically lock it when it is deployed:",
+      " *",
+      " * [.hljs-theme-light.nopadding]",
+      " * ```",
+      " * /// @custom:oz-upgrades-unsafe-allow constructor",
+      " * constructor() {",
+      " *     _disableInitializers();",
+      " * }",
+      " * ```",
+      " * ====",
+      " */",
+      "    /**",
+      "     * @dev Storage of the initializable contract.",
+      "     *",
+      "     * It's implemented on a custom ERC-7201 namespace to reduce the risk of storage collisions",
+      "     * when using with upgradeable contracts.",
+      "     *",
+      "     * @custom:storage-location erc7201:openzeppelin.storage.Initializable",
+      "     */",
+      "        /**",
+      "         * @dev Indicates that the contract has been initialized.",
+      "         */",
+      "        /**",
+      "         * @dev Indicates that the contract is in the process of being initialized.",
+      "         */",
+      "    // keccak256(abi.encode(uint256(keccak256(\"openzeppelin.storage.Initializable\")) - 1)) & ~bytes32(uint256(0xff))",
+      "    /**",
+      "     * @dev The contract is already initialized.",
+      "     */",
+      "",
+      "    /**",
+      "     * @dev The contract is not initializing.",
+      "     */",
+      "    /**",
+      "     * @dev Triggered when the contract has been initialized or reinitialized.",
+      "     */",
+      "    /**",
+      "     * @dev A modifier that defines a protected initializer function that can be invoked at most once. In its scope,",
+      "     * `onlyInitializing` functions can be used to initialize parent contracts.",
+      "     *",
+      "     * Similar to `reinitializer(1)`, except that in the context of a constructor an `initializer` may be invoked any",
+      "     * number of times. This behavior in the constructor can be useful during testing and is not expected to be used in",
+      "     * production.",
+      "     *",
+      "     * Emits an {Initialized} event.",
+      "     */",
+      "        // solhint-disable-next-line var-name-mixedcase",
+      "        // Cache values to avoid duplicated sloads",
+      "        // Allowed calls:",
+      "        // - initialSetup: the contract is not in the initializing state and no previous version was",
+      "        //                 initialized",
+      "        // - construction: the contract is initialized at version 1 (no reinitialization) and the",
+      "        //                 current contract is just being deployed",
+      "    /**",
+      "     * @dev A modifier that defines a protected reinitializer function that can be invoked at most once, and only if the",
+      "     * contract hasn't been initialized to a greater version before. In its scope, `onlyInitializing` functions can be",
+      "     * used to initialize parent contracts.",
+      "     *",
+      "     * A reinitializer may be used after the original initialization step. This is essential to configure modules that",
+      "     * are added through upgrades and that require initialization.",
+      "     *",
+      "     * When `version` is 1, this modifier is similar to `initializer`, except that functions marked with `reinitializer`",
+      "     * cannot be nested. If one is invoked in the context of another, execution will revert.",
+      "     *",
+      "     * Note that versions can jump in increments greater than 1; this implies that if multiple reinitializers coexist in",
+      "     * a contract, executing them in the right order is up to the developer or operator.",
+      "     *",
+      "     * WARNING: Setting the version to 2**64 - 1 will prevent any future reinitialization.",
+      "     *",
+      "     * Emits an {Initialized} event.",
+      "     */",
+      "        // solhint-disable-next-line var-name-mixedcase",
+      "    /**",
+      "     * @dev Modifier to protect an initialization function so that it can only be invoked by functions with the",
+      "     * {initializer} and {reinitializer} modifiers, directly or indirectly.",
+      "     */",
+      "    /**",
+      "     * @dev Reverts if the contract is not in an initializing state. See {onlyInitializing}.",
+      "     */",
+      "    /**",
+      "     * @dev Locks the contract, preventing any future reinitialization. This cannot be part of an initializer call.",
+      "     * Calling this in the constructor of a contract will prevent that contract from being initialized or reinitialized",
+      "     * to any version. It is recommended to use this to lock implementation contracts that are designed to be called",
+      "     * through proxies.",
+      "     *",
+      "     * Emits an {Initialized} event the first time it is successfully executed.",
+      "     */",
+      "        // solhint-disable-next-line var-name-mixedcase",
+      "    /**",
+      "     * @dev Returns the highest version that has been initialized. See {reinitializer}.",
+      "     */",
+      "    /**",
+      "     * @dev Returns `true` if the contract is currently initializing. See {onlyInitializing}.",
+      "     */",
+      "    /**",
+      "     * @dev Pointer to storage slot. Allows integrators to override it with a custom storage location.",
+      "     *",
+      "     * NOTE: Consider following the ERC-7201 formula to derive storage locations.",
+      "     */",
+      "    /**",
+      "     * @dev Returns a pointer to the storage namespace.",
+      "     */",
+      "    // solhint-disable-next-line var-name-mixedcase"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "original_lines": 152,
+    "ported_lines": 152,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol",
+    "original_lines": 33,
+    "ported_lines": 33,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/TermPriceConsumerV3.sol",
+    "original_lines": 347,
+    "ported_lines": 347,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermAuctionBidLockerEvents.sol",
+    "original_lines": 44,
+    "ported_lines": 44,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermAuctionEvents.sol",
+    "original_lines": 68,
+    "ported_lines": 68,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermAuctionOfferLockerEvents.sol",
+    "original_lines": 37,
+    "ported_lines": 37,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermEventEmitter.sol",
+    "original_lines": 675,
+    "ported_lines": 675,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermEventEmitterEvents.sol",
+    "original_lines": 17,
+    "ported_lines": 17,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermIntentEvents.sol",
+    "original_lines": 122,
+    "ported_lines": 122,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermPriceOracle.sol",
+    "original_lines": 15,
+    "ported_lines": 15,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermPriceOracleErrors.sol",
+    "original_lines": 13,
+    "ported_lines": 13,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermPriceOracleEvents.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermRepoCollateralManagerEvents.sol",
+    "original_lines": 82,
+    "ported_lines": 82,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermRepoLockerEvents.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermRepoRolloverManagerEvents.sol",
+    "original_lines": 55,
+    "ported_lines": 55,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermRepoServicerEvents.sol",
+    "original_lines": 160,
+    "ported_lines": 160,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ITermRepoTokenEvents.sol",
+    "original_lines": 31,
+    "ported_lines": 31,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/lib/Collateral.sol",
+    "original_lines": 10,
+    "ported_lines": 10,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/lib/ExponentialNoError.sol",
+    "original_lines": 229,
+    "ported_lines": 229,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/lib/TermAuctionBid.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/lib/TermPriceFeedConfig.sol",
+    "original_lines": 12,
+    "ported_lines": 18,
+    "added": [
+      "interface AggregatorV3Interface {",
+      "    function decimals() external view returns (uint8);",
+      "    function description() external view returns (string memory);",
+      "    function version() external view returns (uint256);",
+      "    function getRoundData(uint80 _roundId) external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);",
+      "    function latestRoundData() external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);",
+      "}"
+    ],
+    "removed": [
+      "import {AggregatorV3Interface} from \"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol\";"
+    ]
+  },
+  {
+    "file": "contracts/lib/Versionable.sol",
+    "original_lines": 13,
+    "ported_lines": 13,
+    "added": [],
+    "removed": []
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "src/ChainConfig.sol",
+    "original_lines": 22,
+    "ported_lines": 22,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonRenderer.sol",
+    "original_lines": 155,
+    "ported_lines": 155,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonToken.sol",
+    "original_lines": 385,
+    "ported_lines": 385,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonWrapper.sol",
+    "original_lines": 163,
+    "ported_lines": 163,
+    "added": [],
+    "removed": []
+  }
+]

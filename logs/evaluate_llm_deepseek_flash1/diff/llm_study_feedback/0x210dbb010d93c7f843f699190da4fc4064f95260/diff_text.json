@@ -1,0 +1,25 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 52,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        address sender = tx.accounts.signer.key;",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        key.user = sender;",
+      "        emit SessionKeyAdded(sender, sessionKey, expiry);",
+      "        address sender = tx.accounts.signer.key;",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        emit SessionKeyRevoked(sender, key.sessionKey);"
+    ],
+    "removed": [
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        key.user = msg.sender;",
+      "        emit SessionKeyAdded(msg.sender, sessionKey, expiry);",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        emit SessionKeyRevoked(msg.sender, key.sessionKey);"
+    ]
+  }
+]

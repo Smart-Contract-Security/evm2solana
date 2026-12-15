@@ -1,0 +1,158 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [
+      "import \"solana\";",
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != tx.signer) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/access/Ownable2Step.sol",
+    "original_lines": 67,
+    "ported_lines": 67,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/security/ReentrancyGuard.sol",
+    "original_lines": 77,
+    "ported_lines": 77,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "original_lines": 135,
+    "ported_lines": 135,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return address(this);"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "staking.sol",
+    "original_lines": 250,
+    "ported_lines": 272,
+    "added": [
+      "",
+      "contract SecureNFTStaking is ReentrancyGuard, IERC721Receiver {",
+      "    address public owner;",
+      "    address public pendingOwner;",
+      "    address public nftCollection;",
+      "    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);",
+      "    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);",
+      "        require(isPaused, \"Contract is not paused\");",
+      "        require(!isPaused, \"Contract is paused\");",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == owner, \"Not owner\");",
+      "        _;",
+      "    }",
+      "",
+      "    constructor(address _nftCollection) payable {",
+      "        require(_nftCollection != address(0), \"Invalid NFT collection\");",
+      "        nftCollection = _nftCollection;",
+      "        owner = msg.sender;",
+      "        return bytes4(keccak256(\"onERC721Received(address,address,uint256,bytes)\"));",
+      "    }",
+      "",
+      "    function transferOwnership(address newOwner) external onlyOwner {",
+      "        require(newOwner != address(0), \"Invalid new owner\");",
+      "        pendingOwner = newOwner;",
+      "        emit OwnershipTransferStarted(owner, newOwner);",
+      "    }",
+      "",
+      "    function acceptOwnership() external {",
+      "        require(msg.sender == pendingOwner, \"Not pending owner\");",
+      "        emit OwnershipTransferred(owner, pendingOwner);",
+      "        owner = pendingOwner;",
+      "        pendingOwner = address(0);",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch limit exceeded\");",
+      "        if (_attemptStake(user, tokenId)) {",
+      "        } else {",
+      "    function _attemptStake(address user, uint256 tokenId) internal returns (bool) {",
+      "        require(nftCollection != address(0), \"Invalid NFT collection\");",
+      "        require(IERC721(nftCollection).ownerOf(tokenId) == user, \"Not token owner\");",
+      "            IERC721(nftCollection).getApproved(tokenId) == address(this) ||",
+      "                IERC721(nftCollection).isApprovedForAll(user, address(this)),",
+      "        IERC721(nftCollection).safeTransferFrom(user, address(this), tokenId);",
+      "        return true;",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch limit exceeded\");",
+      "                IERC721(nftCollection).ownerOf(tokenId) == address(this)",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch limit exceeded\");",
+      "                IERC721(nftCollection).safeTransferFrom(address(this), user, tokenId);",
+      "        require(stakedBy[tokenId] == address(0), \"Already staked\");",
+      "        require(userTokens[index] == tokenId, \"Invalid token index\");",
+      "        require(to != address(0), \"Invalid recipient\");",
+      "            IERC721(nftCollection).ownerOf(tokenId) == address(this),",
+      "        IERC721(nftCollection).safeTransferFrom(address(this), to, tokenId);"
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/access/Ownable2Step.sol\";",
+      "",
+      "contract SecureNFTStaking is ReentrancyGuard, IERC721Receiver, Ownable2Step {",
+      "    IERC721 public immutable nftCollection;",
+      "        require(isPaused, \"Contract not paused\");",
+      "        require(!isPaused, \"Contract paused\");",
+      "    constructor(address _nftCollection) payable Ownable(msg.sender) {",
+      "        require(_nftCollection != address(0), \"Invalid collection address\");",
+      "        require(_nftCollection.code.length > 0, \"Non-contract collection\");",
+      "        nftCollection = IERC721(_nftCollection);",
+      "        return this.onERC721Received.selector;",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch too large\");",
+      "        try this._attemptStake(user, tokenId) {",
+      "        } catch {",
+      "    function _attemptStake(address user, uint256 tokenId) external {",
+      "        require(msg.sender == address(this), \"Unauthorized\");",
+      "        require(nftCollection.ownerOf(tokenId) == user, \"Not token owner\");",
+      "            nftCollection.getApproved(tokenId) == address(this) ||",
+      "                nftCollection.isApprovedForAll(user, address(this)),",
+      "        nftCollection.safeTransferFrom(user, address(this), tokenId);",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch too large\");",
+      "                nftCollection.ownerOf(tokenId) == address(this)",
+      "        require(tokenIds.length <= MAX_BATCH_LIMIT, \"Batch too large\");",
+      "                nftCollection.safeTransferFrom(address(this), user, tokenId);",
+      "        require(stakedBy[tokenId] == address(0), \"Token already staked\");",
+      "        require(userTokens[index] == tokenId, \"Index corruption\");",
+      "        require(to != address(0), \"Invalid address\");",
+      "            nftCollection.ownerOf(tokenId) == address(this),",
+      "        nftCollection.safeTransferFrom(address(this), to, tokenId);"
+    ]
+  }
+]

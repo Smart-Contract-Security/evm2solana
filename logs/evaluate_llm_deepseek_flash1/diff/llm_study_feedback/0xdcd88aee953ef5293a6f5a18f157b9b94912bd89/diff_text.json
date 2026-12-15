@@ -1,0 +1,177 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 98,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != msg.sender) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+    "original_lines": 135,
+    "ported_lines": 135,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return tx.accounts[0].key;"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+    "original_lines": 112,
+    "ported_lines": 96,
+    "added": [
+      "abstract contract Pausable {",
+      "        require(!paused(), \"Pausable: paused\");",
+      "        require(paused(), \"Pausable: not paused\");",
+      "        emit Paused(msg.sender);",
+      "        emit Unpaused(msg.sender);"
+    ],
+    "removed": [
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Pausable is Context {",
+      "",
+      "    /**",
+      "     * @dev The operation failed because the contract is paused.",
+      "     */",
+      "    error EnforcedPause();",
+      "",
+      "    /**",
+      "     * @dev The operation failed because the contract is not paused.",
+      "     */",
+      "    error ExpectedPause();",
+      "        if (paused()) {",
+      "            revert EnforcedPause();",
+      "        }",
+      "        if (!paused()) {",
+      "            revert ExpectedPause();",
+      "        }",
+      "        emit Paused(_msgSender());",
+      "        emit Unpaused(_msgSender());"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 87,
+    "ported_lines": 80,
+    "added": [
+      "        require(_status != ENTERED, \"ReentrancyGuard: reentrant call\");"
+    ],
+    "removed": [
+      "    /**",
+      "     * @dev Unauthorized reentrant call.",
+      "     */",
+      "    error ReentrancyGuardReentrantCall();",
+      "",
+      "        if (_status == ENTERED) {",
+      "            revert ReentrancyGuardReentrantCall();",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/EvntBurner.sol",
+    "original_lines": 669,
+    "ported_lines": 724,
+    "added": [
+      "contract EvntBurner {",
+      "    address public constant DEAD_ADDRESS = address(0xdead);",
+      "    // ─── State for Ownable/Pausable/ReentrancyGuard (manual port) ────────",
+      "",
+      "    address private _owner;",
+      "    bool private _paused;",
+      "    uint256 private _entered;",
+      "",
+      "    constructor(address initialOwner) {",
+      "        _owner = initialOwner;",
+      "        _paused = false;",
+      "        _entered = 0;",
+      "    }",
+      "",
+      "    // ─── Ownable (manual port) ───────────────────────────────────────────",
+      "",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == _owner, \"Ownable: caller is not the owner\");",
+      "        _;",
+      "    }",
+      "",
+      "    function owner() external view returns (address) {",
+      "        return _owner;",
+      "    }",
+      "",
+      "    function transferOwnership(address newOwner) external onlyOwner {",
+      "        require(newOwner != address(0), \"Ownable: new owner is the zero address\");",
+      "        _owner = newOwner;",
+      "    }",
+      "",
+      "    // ─── Pausable (manual port) ──────────────────────────────────────────",
+      "",
+      "    modifier whenNotPaused() {",
+      "        require(!_paused, \"Pausable: paused\");",
+      "        _;",
+      "    }",
+      "",
+      "    modifier whenPaused() {",
+      "        require(_paused, \"Pausable: not paused\");",
+      "        _;",
+      "    }",
+      "",
+      "    function paused() external view returns (bool) {",
+      "        return _paused;",
+      "    }",
+      "",
+      "    function _pause() internal whenNotPaused {",
+      "        _paused = true;",
+      "    }",
+      "",
+      "    function _unpause() internal whenPaused {",
+      "        _paused = false;",
+      "    }",
+      "",
+      "    // ─── ReentrancyGuard (manual port) ───────────────────────────────────",
+      "",
+      "    modifier nonReentrant() {",
+      "        require(_entered == 0, \"ReentrancyGuard: reentrant call\");",
+      "        _entered = 1;",
+      "        _;",
+      "        _entered = 0;"
+    ],
+    "removed": [
+      "import {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "import {Pausable} from \"@openzeppelin/contracts/utils/Pausable.sol\";",
+      "import {ReentrancyGuard} from \"@openzeppelin/contracts/utils/ReentrancyGuard.sol\";",
+      "contract EvntBurner is Ownable, Pausable, ReentrancyGuard {",
+      "    address public constant DEAD_ADDRESS = 0x000000000000000000000000000000000000dEaD;",
+      "    constructor(address initialOwner) Ownable(initialOwner) {"
+    ]
+  }
+]

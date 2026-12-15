@@ -1,0 +1,160 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "original_lines": 177,
+    "ported_lines": 177,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+    "original_lines": 16,
+    "ported_lines": 16,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+    "original_lines": 148,
+    "ported_lines": 148,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 167,
+    "ported_lines": 167,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/LowLevelCall.sol",
+    "original_lines": 127,
+    "ported_lines": 127,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 158,
+    "added": [
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s;",
+      "        assembly {",
+      "            s := store.slot",
+      "        }",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s = slot;",
+      "        assembly {",
+      "            r.slot := s",
+      "        bytes32 s;",
+      "        assembly {",
+      "            s := store.slot",
+      "        }",
+      "        assembly {",
+      "            r.slot := s"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot"
+    ]
+  },
+  {
+    "file": "src/base/CoreAccess.sol",
+    "original_lines": 55,
+    "ported_lines": 55,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IRebalanceManager.sol",
+    "original_lines": 56,
+    "ported_lines": 56,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IVaultAuthority.sol",
+    "original_lines": 14,
+    "ported_lines": 14,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/Types.sol",
+    "original_lines": 74,
+    "ported_lines": 74,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/libraries/Roles.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/modules/RebalanceManager.sol",
+    "original_lines": 264,
+    "ported_lines": 264,
+    "added": [],
+    "removed": []
+  }
+]

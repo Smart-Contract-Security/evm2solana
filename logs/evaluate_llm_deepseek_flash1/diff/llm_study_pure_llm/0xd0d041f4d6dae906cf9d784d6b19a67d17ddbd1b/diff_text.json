@@ -1,0 +1,28 @@
+[
+  {
+    "file": "popo.sol",
+    "original_lines": 355,
+    "ported_lines": 342,
+    "added": [
+      "    string private constant _name = \"POPO\";",
+      "    string private constant _symbol = \"Popo\";"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Popo - 0xd0d0",
+      "",
+      "https://popocoin.lol",
+      "",
+      "https://t.me/mrpopoeth",
+      "",
+      "https://x.com/mrpopoeth",
+      "",
+      "*/",
+      "",
+      "",
+      "    string private constant _name = unicode\"POPO\";",
+      "    string private constant _symbol = unicode\"Popo\";"
+    ]
+  }
+]

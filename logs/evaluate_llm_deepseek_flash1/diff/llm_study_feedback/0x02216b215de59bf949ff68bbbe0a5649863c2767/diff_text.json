@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/MandaliaStorage.sol",
+    "original_lines": 45,
+    "ported_lines": 42,
+    "added": [
+      "        require(nft == address(0));",
+      "        require(tx.origin == nft);"
+    ],
+    "removed": [
+      "    error NotNFT();",
+      "    error AlreadyInitialized();",
+      "",
+      "        if (nft != address(0)) revert AlreadyInitialized();",
+      "        if (msg.sender != nft) revert NotNFT();"
+    ]
+  }
+]

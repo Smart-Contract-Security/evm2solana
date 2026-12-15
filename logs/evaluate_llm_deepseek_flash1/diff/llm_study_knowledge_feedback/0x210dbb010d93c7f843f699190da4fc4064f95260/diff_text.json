@@ -1,0 +1,40 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 51,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        uint64 expiry;",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint64 expiry);",
+      "    function addSessionKey(address signer, address sessionKey, uint64 expiry) public {",
+      "        SessionKey storage key = sessionKeys[signer];",
+      "        key.user = signer;",
+      "        emit SessionKeyAdded(signer, sessionKey, expiry);",
+      "    function revokeSessionKey(address signer) public {",
+      "        SessionKey storage key = sessionKeys[signer];",
+      "        emit SessionKeyRevoked(signer, key.sessionKey);",
+      "    function isSessionKeyActive(address user, address clockAccount) public view returns (bool) {",
+      "        AccountInfo clockInfo = AccountInfo(clockAccount);",
+      "        uint64 currentTime = clockInfo.clock.unixTimestamp;",
+      "        return key.isActive && currentTime <= key.expiry;",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint64, bool) {"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.0;",
+      "        uint256 expiry;",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint256 expiry);",
+      "    function addSessionKey(address sessionKey, uint256 expiry) public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        key.user = msg.sender;",
+      "        emit SessionKeyAdded(msg.sender, sessionKey, expiry);",
+      "    function revokeSessionKey() public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        emit SessionKeyRevoked(msg.sender, key.sessionKey);",
+      "    function isSessionKeyActive(address user) public view returns (bool) {",
+      "        return key.isActive && block.timestamp <= key.expiry;",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint256, bool) {"
+    ]
+  }
+]

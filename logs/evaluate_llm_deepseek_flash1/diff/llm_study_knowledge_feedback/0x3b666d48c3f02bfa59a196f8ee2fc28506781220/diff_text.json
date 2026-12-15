@@ -1,0 +1,13 @@
+[
+  {
+    "file": "MetaCraftVNode.sol",
+    "original_lines": 3273,
+    "ported_lines": 3273,
+    "added": [
+      " * `onlyOwner`, which can be applied to functions to restrict their use to"
+    ],
+    "removed": [
+      " * `onlyOwner`, which can be applied to your functions to restrict their use to"
+    ]
+  }
+]
