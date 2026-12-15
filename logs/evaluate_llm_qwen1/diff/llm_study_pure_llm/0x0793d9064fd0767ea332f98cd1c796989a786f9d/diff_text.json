@@ -1,0 +1,103 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 56,
+    "added": [
+      "abstract contract Context {",
+      "    function _msgSender() internal view virtual returns (address) {",
+      "        return msg.sender;",
+      "    }",
+      "}"
+    ],
+    "removed": [
+      "// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)",
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "/**",
+      " * @dev Contract module which provides a basic access control mechanism, where",
+      " * there is an account (an owner) that can be granted exclusive access to",
+      " * specific functions.",
+      " *",
+      " * The initial owner is set to the address provided by the deployer. This can",
+      " * later be changed with {transferOwnership}.",
+      " *",
+      " * This module is used through inheritance. It will make available the modifier",
+      " * `onlyOwner`, which can be applied to your functions to restrict their use to",
+      " * the owner.",
+      " */",
+      "    /**",
+      "     * @dev The caller account is not authorized to perform an operation.",
+      "     */",
+      "",
+      "    /**",
+      "     * @dev The owner is not a valid owner account. (eg. `address(0)`)",
+      "     */",
+      "    /**",
+      "     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.",
+      "     */",
+      "    /**",
+      "     * @dev Throws if called by any account other than the owner.",
+      "     */",
+      "    /**",
+      "     * @dev Returns the address of the current owner.",
+      "     */",
+      "    /**",
+      "     * @dev Throws if the sender is not the owner.",
+      "     */",
+      "    /**",
+      "     * @dev Leaves the contract without owner. It will not be possible to call",
+      "     * `onlyOwner` functions. Can only be called by the current owner.",
+      "     *",
+      "     * NOTE: Renouncing ownership will leave the contract without an owner,",
+      "     * thereby disabling any functionality that is only available to the owner.",
+      "     */",
+      "    /**",
+      "     * @dev Transfers ownership of the contract to a new account (`newOwner`).",
+      "     * Can only be called by the current owner.",
+      "     */",
+      "    /**",
+      "     * @dev Transfers ownership of the contract to a new account (`newOwner`).",
+      "     * Internal function without access restriction.",
+      "     */"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "    function _msgData() internal view virtual returns (bytes memory) {"
+    ],
+    "removed": [
+      "    function _msgData() internal view virtual returns (bytes calldata) {"
+    ]
+  },
+  {
+    "file": "src/BackendSignerRegistry.sol",
+    "original_lines": 25,
+    "ported_lines": 35,
+    "added": [
+      "@program_id(\"BackendSignerRegistry1111111111111111111111111\")",
+      "contract BackendSignerRegistry {",
+      "    address public owner;",
+      "    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == owner, \"not owner\");",
+      "        _;",
+      "    }",
+      "",
+      "    @payer(payer)",
+      "    constructor(address initialSigner, address initialOwner) {",
+      "        require(initialOwner != address(0), \"zero owner\");",
+      "        owner = initialOwner;",
+      "        emit OwnershipTransferred(address(0), initialOwner);"
+    ],
+    "removed": [
+      "",
+      "import {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract BackendSignerRegistry is Ownable {",
+      "    constructor(address initialSigner, address initialOwner) Ownable(initialOwner) {"
+    ]
+  }
+]

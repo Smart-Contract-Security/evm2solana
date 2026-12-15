@@ -1,0 +1,27 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 52,
+    "added": [
+      "@program_id(\"SessionKeyManager111111111111111111111111111\")",
+      "        uint64 expiry;",
+      "",
+      "    @payer(payer)",
+      "    constructor() {}",
+      "",
+      "",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint64 expiry);",
+      "    function addSessionKey(address sessionKey, uint64 expiry) public {",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint64, bool) {"
+    ],
+    "removed": [
+      "        uint256 expiry;",
+      "    ",
+      "    ",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint256 expiry);",
+      "    function addSessionKey(address sessionKey, uint256 expiry) public {",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint256, bool) {"
+    ]
+  }
+]

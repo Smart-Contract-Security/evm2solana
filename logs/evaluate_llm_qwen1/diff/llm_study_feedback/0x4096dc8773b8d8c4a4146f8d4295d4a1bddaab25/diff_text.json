@@ -1,0 +1,26 @@
+[
+  {
+    "file": "OneBalanceResourceLockManager.sol",
+    "original_lines": 56,
+    "ported_lines": 57,
+    "added": [
+      "@program_id(\"11111111111111111111111111111111\")",
+      "        bytes32 lockId = keccak256(abi.encodePacked(tx.accounts[0].key, amount, conditions, expiry, block.timestamp));",
+      "        newLock.owner = tx.accounts[0].key;",
+      "        emit ResourceLockCreated(tx.accounts[0].key, lockId, amount, conditions, expiry);",
+      "        require(lock.owner == tx.accounts[0].key);",
+      "        require(!lock.fulfilled);",
+      "        require(block.timestamp <= lock.expiry);",
+      "        require(validateProof(proof));"
+    ],
+    "removed": [
+      "        bytes32 lockId = keccak256(abi.encodePacked(msg.sender, amount, conditions, expiry, block.timestamp));",
+      "        newLock.owner = msg.sender;",
+      "        emit ResourceLockCreated(msg.sender, lockId, amount, conditions, expiry);",
+      "        require(lock.owner == msg.sender, \"Only the owner can fulfill the lock\");",
+      "        require(!lock.fulfilled, \"Lock already fulfilled\");",
+      "        require(block.timestamp <= lock.expiry, \"Lock expired\");",
+      "        require(validateProof(proof), \"Invalid proof\");"
+    ]
+  }
+]

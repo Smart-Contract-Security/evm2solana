@@ -1,0 +1,23 @@
+[
+  {
+    "file": "unisdev/UnisHookForge.sol",
+    "original_lines": 69,
+    "ported_lines": 71,
+    "added": [
+      "@program_id(\"UnisHookForge11111111111111111111111111111111\")",
+      "        hook = address(new UnisHookDeployed{salt: salt}(creationCodeWithArgs));",
+      "",
+      "@program_id(\"UnisHookDeployed111111111111111111111111111111\")",
+      "contract UnisHookDeployed {",
+      "    constructor(bytes memory) {}",
+      "}"
+    ],
+    "removed": [
+      "        assembly {",
+      "            let p := mload(0x40)",
+      "            calldatacopy(p, creationCodeWithArgs.offset, creationCodeWithArgs.length)",
+      "            hook := create2(0, p, creationCodeWithArgs.length, salt)",
+      "        }"
+    ]
+  }
+]

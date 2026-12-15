@@ -1,0 +1,186 @@
+{
+  "version": "0.0.1",
+  "name": "UnisHookForge",
+  "instructions": [
+    {
+      "name": "new",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "TARGET_FLAGS",
+      "accounts": [],
+      "args": [],
+      "returns": "u64"
+    },
+    {
+      "name": "FLAG_MASK",
+      "accounts": [],
+      "args": [],
+      "returns": "u64"
+    },
+    {
+      "name": "mineCast",
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        },
+        {
+          "name": "dataAccount",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creationcodewithargs",
+          "type": "bytes"
+        },
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "maxiterations",
+          "type": "u64"
+        }
+      ],
+      "returns": {
+        "defined": "mineCast_returns"
+      }
+    },
+    {
+      "name": "castWithSalt",
+      "accounts": [],
+      "args": [
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "creationcodewithargs",
+          "type": "bytes"
+        }
+      ],
+      "returns": "publicKey"
+    },
+    {
+      "name": "predictAddress",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "codehash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ],
+      "returns": "publicKey"
+    },
+    {
+      "name": "flagsOk",
+      "accounts": [],
+      "args": [
+        {
+          "name": "addr",
+          "type": "publicKey"
+        }
+      ],
+      "returns": "bool"
+    }
+  ],
+  "types": [
+    {
+      "name": "mineCast_returns",
+      "docs": [
+        "Data structure to hold the multiple returns of function mineCast"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "hook",
+            "type": "publicKey"
+          },
+          {
+            "name": "salt",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "HookForged",
+      "fields": [
+        {
+          "name": "hook",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          },
+          "index": false
+        }
+      ]
+    }
+  ]
+}

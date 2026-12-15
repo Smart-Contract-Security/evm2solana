@@ -1,0 +1,53 @@
+[
+  {
+    "file": "contracts/Tweet.sol",
+    "original_lines": 439,
+    "ported_lines": 405,
+    "added": [
+      "@program_id(\"TweetBKP1111111111111111111111111111111111\")",
+      "    constructor () {",
+      "        // No-op on Solana as native ETH transfers are not supported",
+      "        uniswapV2Router.addLiquidityETH(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp); "
+    ],
+    "removed": [
+      "",
+      "        payable(owner()).transfer(address(this).balance);",
+      "    constructor () payable {",
+      "                uint256 contractETHBalance = address(this).balance;",
+      "                if (contractETHBalance > 0) {",
+      "                    sendETHToFee(address(this).balance);",
+      "                }",
+      "        _taxWallet.transfer(amount);",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp); ",
+      "    receive() external payable {}",
+      "",
+      "        uint256 ethBalance=address(this).balance;",
+      "        if(ethBalance>0){",
+      "          sendETHToFee(ethBalance);",
+      "        }",
+      "    require(address(this).balance > 0, \"Token: no ETH to clear\");",
+      "    payable(msg.sender).transfer(address(this).balance);",
+      "    // 1)",
+      "    //uint256 public TXCounter;",
+      "    //function incrementTXCounter() public {",
+      "    //    TXCounter++;",
+      "    //}",
+      "",
+      "    // 2)",
+      "    // 3)",
+      "    // 4) Store the caller’s address",
+      "    // 5) Clearentry for the caller",
+      "    // 6) Toggle a boolean flag back and forth",
+      "    // 7) Record the last block number seen",
+      "    //uint256 public lastBlockNumber;",
+      "    //function updateLastBlockNumber() public {",
+      "    //    lastBlockNumber = block.number;",
+      "    //}",
+      "",
+      "    // 8) Store the current chain ID",
+      "    // 9) Capture the transaction’s gas price",
+      "    // 10) Push the caller into an array then immediately pop it",
+      "        "
+    ]
+  }
+]

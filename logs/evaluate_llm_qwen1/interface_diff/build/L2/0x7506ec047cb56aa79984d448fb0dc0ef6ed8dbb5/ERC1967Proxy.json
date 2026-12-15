@@ -1,0 +1,54 @@
+{
+  "version": "0.0.1",
+  "name": "ERC1967Proxy",
+  "instructions": [
+    {
+      "name": "new",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": true,
+          "isOptional": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "isOptional": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "implementation",
+          "type": "publicKey"
+        },
+        {
+          "name": "data",
+          "type": "bytes"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Upgraded",
+      "fields": [
+        {
+          "name": "implementation",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "address": "ProxyProgram1111111111111111111111111111111"
+  }
+}

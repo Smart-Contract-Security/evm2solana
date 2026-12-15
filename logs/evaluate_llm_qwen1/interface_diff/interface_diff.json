@@ -1,0 +1,376 @@
+{
+  "projects": 6,
+  "compared": 6,
+  "divergent": 4,
+  "blocked": {},
+  "divergences_by_kind": {
+    "NO SIGNER": 21,
+    "TYPE_NARROWED": 14,
+    "TYPE_OTHER": 2,
+    "Constructor Arity": 1
+  },
+  "projects_by_kind": {
+    "NO SIGNER": 4,
+    "TYPE_NARROWED": 4,
+    "TYPE_OTHER": 1,
+    "Constructor Arity": 1
+  },
+  "per_project": [
+    {
+      "tier": "L1",
+      "address": "0x02216b215de59bf949ff68bbbe0a5649863c2767",
+      "status": "COMPARED",
+      "contract": "MandaliaStorage",
+      "evm_functions": 6,
+      "solana_instructions": 7,
+      "divergent": true,
+      "divergence_counts": {
+        "TYPE_NARROWED": 4,
+        "NO SIGNER": 2
+      },
+      "divergences": [
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "incrementTransferCount(uint256)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "incrementTransferCount(uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "seedOf(uint256)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "setSeed(uint256,bytes32)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setSeed(uint256,bytes32)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "transferCountOf(uint256)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        }
+      ]
+    },
+    {
+      "tier": "L1",
+      "address": "0x0ef18015c203f2d719af3ded46569ea4ad2a65ad",
+      "status": "COMPARED",
+      "contract": "UnisDomains",
+      "evm_functions": 26,
+      "solana_instructions": 27,
+      "divergent": true,
+      "divergence_counts": {
+        "NO SIGNER": 10,
+        "TYPE_NARROWED": 4
+      },
+      "divergences": [
+        {
+          "kind": "NO SIGNER",
+          "function": "clearPrimary()",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "passAdmin(address)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "register(string,address)",
+          "accounts": [
+            "dataAccount",
+            "systemProgram",
+            "clock"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "renew(string)",
+          "accounts": [
+            "dataAccount",
+            "systemProgram",
+            "clock"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "setFees(uint256,uint256,uint256,uint256)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "setFees(uint256,uint256,uint256,uint256)",
+          "position": 1,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "setFees(uint256,uint256,uint256,uint256)",
+          "position": 2,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "setFees(uint256,uint256,uint256,uint256)",
+          "position": 3,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setFees(uint256,uint256,uint256,uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setPrimary(bytes32)",
+          "accounts": [
+            "dataAccount",
+            "clock"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setTarget(bytes32,address)",
+          "accounts": [
+            "dataAccount",
+            "clock"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setText(bytes32,string,string)",
+          "accounts": [
+            "dataAccount",
+            "clock"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "setTreasury(address)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "transferDomain(bytes32,address)",
+          "accounts": [
+            "dataAccount",
+            "clock"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "L1",
+      "address": "0x135638a9a20fd20fc9a48e646e25c3e585df4cee",
+      "status": "COMPARED",
+      "contract": "DiamondLoupeFacet",
+      "evm_functions": 4,
+      "solana_instructions": 5,
+      "divergent": false,
+      "divergence_counts": {},
+      "divergences": []
+    },
+    {
+      "tier": "L1",
+      "address": "0x3c00fcf488712cd0430b6d4c77d6e48c3718a0ef",
+      "status": "COMPARED",
+      "contract": "SmileShare",
+      "evm_functions": 14,
+      "solana_instructions": 15,
+      "divergent": true,
+      "divergence_counts": {
+        "TYPE_NARROWED": 5,
+        "NO SIGNER": 7,
+        "Constructor Arity": 1
+      },
+      "divergences": [
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "approve(address,uint256)",
+          "position": 1,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "approve(address,uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "burn(uint256)",
+          "position": 0,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "burn(uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "burnFrom(address,uint256)",
+          "position": 1,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "burnFrom(address,uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "renounceOwnership()",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "transfer(address,uint256)",
+          "position": 1,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "transfer(address,uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "transferFrom(address,address,uint256)",
+          "position": 2,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "transferFrom(address,address,uint256)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "transferOwnership(address)",
+          "accounts": [
+            "dataAccount"
+          ]
+        },
+        {
+          "kind": "Constructor Arity",
+          "function": "constructor",
+          "evm": 1,
+          "solana": 3
+        }
+      ]
+    },
+    {
+      "tier": "L1",
+      "address": "0xfcc4e10269b9209282efd5d2f375aef69b076612",
+      "status": "COMPARED",
+      "contract": "UnisHookForge",
+      "evm_functions": 6,
+      "solana_instructions": 7,
+      "divergent": true,
+      "divergence_counts": {
+        "TYPE_OTHER": 2,
+        "NO SIGNER": 2,
+        "TYPE_NARROWED": 1
+      },
+      "divergences": [
+        {
+          "kind": "TYPE_OTHER",
+          "function": "castWithSalt(bytes32,bytes)",
+          "position": 1,
+          "evm": "bytes",
+          "solana": "bytes"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "castWithSalt(bytes32,bytes)",
+          "accounts": []
+        },
+        {
+          "kind": "TYPE_OTHER",
+          "function": "mineCast(bytes,bytes32,uint256)",
+          "position": 0,
+          "evm": "bytes",
+          "solana": "bytes"
+        },
+        {
+          "kind": "TYPE_NARROWED",
+          "function": "mineCast(bytes,bytes32,uint256)",
+          "position": 2,
+          "evm": "uint256",
+          "solana": "u64"
+        },
+        {
+          "kind": "NO SIGNER",
+          "function": "mineCast(bytes,bytes32,uint256)",
+          "accounts": [
+            "systemProgram",
+            "dataAccount"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "L2",
+      "address": "0x7506ec047cb56aa79984d448fb0dc0ef6ed8dbb5",
+      "status": "COMPARED",
+      "contract": "ERC1967Proxy",
+      "evm_functions": 0,
+      "solana_instructions": 1,
+      "divergent": false,
+      "divergence_counts": {},
+      "divergences": []
+    }
+  ]
+}

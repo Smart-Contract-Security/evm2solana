@@ -1,0 +1,19 @@
+[
+  {
+    "file": "src/MandaliaStorage.sol",
+    "original_lines": 45,
+    "ported_lines": 43,
+    "added": [
+      "@program_id(\"Manda1iaStorage111111111111111111111\")",
+      "        require(nft == address(0), \"AlreadyInitialized\");",
+      "        require(tx.accounts[0].is_signer && tx.accounts[0].key == nft, \"NotNFT\");"
+    ],
+    "removed": [
+      "    error NotNFT();",
+      "    error AlreadyInitialized();",
+      "",
+      "        if (nft != address(0)) revert AlreadyInitialized();",
+      "        if (msg.sender != nft) revert NotNFT();"
+    ]
+  }
+]

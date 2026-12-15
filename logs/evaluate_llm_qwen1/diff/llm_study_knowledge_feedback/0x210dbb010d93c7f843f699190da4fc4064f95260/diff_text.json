@@ -1,0 +1,53 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 54,
+    "added": [
+      "import 'solana';",
+      "@program_id(\"SessionKeyManager1111111111111111111111111\")",
+      "        uint64 expiry;",
+      "    event SessionKeyAdded(address user, address sessionKey, uint64 expiry);",
+      "    event SessionKeyRevoked(address user, address sessionKey);",
+      "    @mutableSigner(signer)",
+      "    function addSessionKey(address sessionKey, uint64 expiry) external {",
+      "        AccountInfo signer = tx.accounts.signer;",
+      "        address sender = signer.key;",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        key.user = sender;",
+      "        emit SessionKeyAdded(sender, sessionKey, expiry);",
+      "    @mutableSigner(signer)",
+      "    function revokeSessionKey() external {",
+      "        AccountInfo signer = tx.accounts.signer;",
+      "        address sender = signer.key;",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        require(key.isActive);",
+      "        emit SessionKeyRevoked(sender, key.sessionKey);",
+      "    @account(clockAccount)",
+      "    function isSessionKeyActive(address user) external view returns (bool) {",
+      "        SolClock clock = get_clock(tx.accounts.clockAccount);",
+      "        return key.isActive && uint64(clock.unix_timestamp) <= key.expiry;",
+      "    function getSessionKeyDetails(address user) external view returns (address, uint64, bool) {"
+    ],
+    "removed": [
+      "// SPDX-License-Identifier: GPL-3.0",
+      "// OneBalance Session Key Manager Contract",
+      "// Part of the OneBalance Framework for managing session keys",
+      "pragma solidity ^0.8.0;",
+      "        uint256 expiry;",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint256 expiry);",
+      "    event SessionKeyRevoked(address indexed user, address sessionKey);",
+      "    function addSessionKey(address sessionKey, uint256 expiry) public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        key.user = msg.sender;",
+      "        emit SessionKeyAdded(msg.sender, sessionKey, expiry);",
+      "    function revokeSessionKey() public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        require(key.isActive, \"Session key not active\");",
+      "        emit SessionKeyRevoked(msg.sender, key.sessionKey);",
+      "    function isSessionKeyActive(address user) public view returns (bool) {",
+      "        return key.isActive && block.timestamp <= key.expiry;",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint256, bool) {"
+    ]
+  }
+]

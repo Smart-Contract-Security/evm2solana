@@ -1,0 +1,22 @@
+[
+  {
+    "file": "MockUSDT_ERC20.sol",
+    "original_lines": 182,
+    "ported_lines": 177,
+    "added": [
+      "@program_id(\"MockUSDTxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\")",
+      "    @payer(payer)",
+      "    constructor(@signer payer) {"
+    ],
+    "removed": [
+      "    constructor() {",
+      "    ",
+      "    function withdrawToken(address _token, uint256 _amount) public onlyOwner {",
+      "        (bool success, ) = _token.call(",
+      "            abi.encodeWithSignature(\"transfer(address,uint256)\", owner, _amount)",
+      "        );",
+      "        require(success, \"USDT: withdraw failed\");",
+      "    }"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "EVMBridgeSubscription.sol",
+    "original_lines": 50,
+    "ported_lines": 52,
+    "added": [
+      "@program_id(\"BridgeSub1111111111111111111111111111111111\")",
+      "    @payer(payer)"
+    ],
+    "removed": []
+  }
+]
