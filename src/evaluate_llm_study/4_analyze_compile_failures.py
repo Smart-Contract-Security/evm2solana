@@ -1,11 +1,20 @@
-
 import json
+import os
+import sys
 from collections import Counter
 from pathlib import Path
 
-INPUT_DIR = Path("logs/evaluate_llm/compile/llm_study_knowledge_feedback")
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[1]))
+os.chdir(HERE.parents[2])
+
+from llm_study import config
+
+# INPUT_DIR = Path("logs/evaluate_llm/compile/llm_study_knowledge_feedback")
+INPUT_DIR = config.EVAL_DIR / "compile" / "llm_study_knowledge_feedback"
 TIERS = ["L1", "L2", "L3", "L4"]
-OUTPUT_FILE = Path("logs/evaluate_llm/4_analyze_compile_failures/compile_failures_analysis.json")
+# OUTPUT_FILE = Path("logs/evaluate_llm/4_analyze_compile_failures/compile_failures_analysis.json")
+OUTPUT_FILE = config.EVAL_DIR / "4_analyze_compile_failures" / "compile_failures_analysis.json"
 
 
 def load_tier(tier: str) -> list[dict]:

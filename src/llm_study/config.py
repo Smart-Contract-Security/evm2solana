@@ -53,7 +53,7 @@ LLM_PROVIDERS = {
 }
 
 # used LLM
-ACTIVE = "deepseek_flash2"
+ACTIVE = "qwen1"
 
 RUN_NAME = f"llm_study_{MODE}"
 DATASET_DIR = Path("dataset")
@@ -61,3 +61,4 @@ RESULTS_DIR = Path("results")/ ACTIVE / RUN_NAME
 LOGS_DIR = Path("logs") / RUN_NAME / ACTIVE
 # per-tier: compile_<tier>.jsonl / compile_<tier>_summary.json
 SOLANG_DIR = LOGS_DIR / "solang"
+EVAL_DIR = Path("logs") / f"evaluate_llm_{ACTIVE}"
