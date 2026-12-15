@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.17;
+
+/**
+ * @title  ERC721AConduitPreapproved
+ * @notice ERC721A with the OpenSea conduit preapproved.
+ */
+abstract contract ERC721AConduitPreapproved {
+    /// @dev The canonical OpenSea conduit.
+    address internal constant _CONDUIT = address(0);
+
+    /**
+     * @notice Deploy the token contract.
+     *
+     * @param name              The name of the token.
+     * @param symbol            The symbol of the token.
+     */
+    constructor(
+        string memory name,
+        string memory symbol
+    ) {}
+
+    /**
+     * @dev Returns if the `operator` is allowed to manage all of the
+     *      assets of `owner`. Always returns true for the conduit.
+     */
+    function isApprovedForAll(
+        address owner,
+        address operator
+    ) public view virtual returns (bool) {
+        if (operator == _CONDUIT) {
+            return true;
+        }
+        return false;
+    }
+}
