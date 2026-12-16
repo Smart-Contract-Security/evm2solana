@@ -10,16 +10,20 @@ sys.path.insert(0, str(HERE.parents[1]))
 os.chdir(HERE.parents[2])
 
 from empirical.compile_solc import switch_solc_version, build_standard_json
+from llm_study import config
 
-OUTPUT = Path("logs/evaluate_llm/interface_diff")
+# OUTPUT = Path("logs/evaluate_llm/interface_diff")
+OUTPUT = config.EVAL_DIR / "interface_diff"
 BUILD_DIR = OUTPUT / "build"
 SCALAR_MAP = {"address": "publicKey", "bool": "bool", "string": "string", "bytes": {"vec": "u8"}}
 OUTPUT_FILE = OUTPUT / "interface_diff.json"
 
 def iter_cs_projects() -> list[dict]:
     root = HERE.parents[2] 
-    COMPILE_DIR = root / "logs/evaluate_llm/compile/llm_study_knowledge_feedback"
-    PORTED_ROOT = root / "results/deepseek/llm_study_knowledge_feedback"
+    # COMPILE_DIR = root / "logs/evaluate_llm/compile/llm_study_knowledge_feedback"
+    # PORTED_ROOT = root / "results/deepseek/llm_study_knowledge_feedback"
+    COMPILE_DIR = config.EVAL_DIR / "compile" / "llm_study_knowledge_feedback"
+    PORTED_ROOT = Path("results") / config.ACTIVE / "llm_study_knowledge_feedback"
     ORIGINAL_ROOT = root / "dataset"
     TIERS = ["L1", "L2", "L3", "L4"]
 

@@ -1,0 +1,69 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 98,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != msg.sender) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return tx.accounts[0].key;"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "src/BackendSignerRegistry.sol",
+    "original_lines": 25,
+    "ported_lines": 39,
+    "added": [
+      "contract BackendSignerRegistry {",
+      "    address public owner;",
+      "    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == owner, \"Not owner\");",
+      "        _;",
+      "    }",
+      "",
+      "    constructor(address initialSigner, address initialOwner) {",
+      "        require(initialSigner != address(0), \"Invalid signer\");",
+      "        require(initialOwner != address(0), \"Invalid owner\");",
+      "        owner = initialOwner;",
+      "    }",
+      "",
+      "    /// @notice Transfers ownership of the contract to a new account.",
+      "    function transferOwnership(address newOwner) external onlyOwner {",
+      "        require(newOwner != address(0), \"Invalid owner\");",
+      "        emit OwnershipTransferred(owner, newOwner);",
+      "        owner = newOwner;",
+      "        require(newSigner != address(0), \"Invalid signer\");"
+    ],
+    "removed": [
+      "",
+      "import {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract BackendSignerRegistry is Ownable {",
+      "    constructor(address initialSigner, address initialOwner) Ownable(initialOwner) {",
+      "        require(initialSigner != address(0), \"zero signer\");",
+      "        require(newSigner != address(0), \"zero signer\");"
+    ]
+  }
+]

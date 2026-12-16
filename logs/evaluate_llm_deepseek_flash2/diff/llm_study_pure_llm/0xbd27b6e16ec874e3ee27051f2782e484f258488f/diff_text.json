@@ -1,0 +1,23 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/core/MerchantRegistry.sol",
+    "original_lines": 68,
+    "ported_lines": 68,
+    "added": [],
+    "removed": []
+  }
+]

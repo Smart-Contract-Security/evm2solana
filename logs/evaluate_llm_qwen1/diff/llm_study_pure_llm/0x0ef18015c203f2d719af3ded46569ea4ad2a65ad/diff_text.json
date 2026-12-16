@@ -1,0 +1,27 @@
+[
+  {
+    "file": "unisdev/UnisDomains.sol",
+    "original_lines": 227,
+    "ported_lines": 231,
+    "added": [
+      "@program_id(\"UnisDomains11111111111111111111111111111111\")",
+      "    mapping(bytes32 => Record) @account(records) public records;",
+      "    mapping(bytes32 => mapping(string => string)) @account(textRecords) public textRecords;",
+      "    mapping(address => bytes32) @account(primaryName) public primaryName;",
+      "    @payer(payer)",
+      "    constructor(address _admin, address _treasury, address payer) {",
+      "    @payer(payer)",
+      "    function register(string calldata name, address target, address payer) external payable returns (bytes32 nh) {",
+      "    @payer(payer)",
+      "    function setText(bytes32 nh, string calldata key, string calldata value, address payer) external onlyOwner(nh) {"
+    ],
+    "removed": [
+      "    mapping(bytes32 => Record) public records;",
+      "    mapping(bytes32 => mapping(string => string)) public textRecords;",
+      "    mapping(address => bytes32) public primaryName;",
+      "    constructor(address _admin, address _treasury) {",
+      "    function register(string calldata name, address target) external payable returns (bytes32 nh) {",
+      "    function setText(bytes32 nh, string calldata key, string calldata value) external onlyOwner(nh) {"
+    ]
+  }
+]

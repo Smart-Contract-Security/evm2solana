@@ -1,0 +1,36 @@
+[
+  {
+    "file": "MyToken.sol",
+    "original_lines": 51,
+    "ported_lines": 56,
+    "added": [
+      "@program_id(\"MyToken111111111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(uint256 initialSupply, address payer) {",
+      "        owner = tx.accounts[payer].key;",
+      "        address sender = msg.sender;",
+      "        require(balanceOf[sender] >= value);",
+      "        _transfer(sender, to, value);",
+      "        require(to != address(0));",
+      "        address sender = msg.sender;",
+      "        allowance[sender][spender] = value;",
+      "        emit Approval(sender, spender, value);",
+      "        address sender = msg.sender;",
+      "        require(value <= balanceOf[from]);",
+      "        require(value <= allowance[from][sender]);",
+      "        allowance[from][sender] -= value;"
+    ],
+    "removed": [
+      "    constructor(uint256 initialSupply) {",
+      "        owner = msg.sender;",
+      "        require(balanceOf[msg.sender] >= value, \"Insufficient balance\");",
+      "        _transfer(msg.sender, to, value);",
+      "        require(to != address(0), \"Invalid address\");",
+      "        allowance[msg.sender][spender] = value;",
+      "        emit Approval(msg.sender, spender, value);",
+      "        require(value <= balanceOf[from], \"Insufficient balance\");",
+      "        require(value <= allowance[from][msg.sender], \"Allowance exceeded\");",
+      "        allowance[from][msg.sender] -= value;"
+    ]
+  }
+]

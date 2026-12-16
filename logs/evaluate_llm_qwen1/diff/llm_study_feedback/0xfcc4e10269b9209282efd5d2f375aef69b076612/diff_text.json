@@ -1,0 +1,37 @@
+[
+  {
+    "file": "unisdev/UnisHookForge.sol",
+    "original_lines": 69,
+    "ported_lines": 63,
+    "added": [
+      "@program_id(\"UnisHookForge111111111111111111111111111111\")",
+      "        revert(\"MineFailed\");",
+      "        bool success;",
+      "        bytes memory returnData;",
+      "        (success, returnData) = address(this).call(creationCodeWithArgs);",
+      "        if (!success) revert(\"CreateFailed\");",
+      "        hook = address(uint160(uint256(keccak256(abi.encodePacked(",
+      "            bytes1(0xff), address(this), salt, keccak256(creationCodeWithArgs)",
+      "        )))));",
+      "        if (hook == address(0)) revert(\"CreateFailed\");"
+    ],
+    "removed": [
+      "/// @title UnisHookForge - CREATE2 deployer for the shared UnisHook",
+      "/// @notice Target flag bits 0x00C8 = beforeSwap | afterSwap | beforeSwapReturnDelta.",
+      "///         An off-chain miner finds a salt whose predicted address satisfies",
+      "///         `addr & 0x3FFF == 0x00C8`. Either call `mineCast` to brute-force",
+      "///         the salt on-chain (gas-heavy, demo use only) or pass a salt found",
+      "///         off-chain into `castWithSalt`.",
+      "",
+      "    error MineFailed();",
+      "    error CreateFailed();",
+      "        revert MineFailed();",
+      "        assembly {",
+      "            let p := mload(0x40)",
+      "            calldatacopy(p, creationCodeWithArgs.offset, creationCodeWithArgs.length)",
+      "            hook := create2(0, p, creationCodeWithArgs.length, salt)",
+      "        }",
+      "        if (hook == address(0)) revert CreateFailed();"
+    ]
+  }
+]

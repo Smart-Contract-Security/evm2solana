@@ -77,6 +77,7 @@ if __name__ == "__main__":
                 address = ported_project.name
                 original_project = original_dir / tier / address
 
-                output_file = Path("logs") / "evaluate_llm" / "diff" / strategy / address / "diff_text.json"
+                # output_file = Path("logs") / "evaluate_llm" / "diff" / strategy / address / "diff_text.json"
+                output_file = config.EVAL_DIR / "diff" / strategy / address / "diff_text.json"
                 diff_project(original_project, ported_project, output_file)
             

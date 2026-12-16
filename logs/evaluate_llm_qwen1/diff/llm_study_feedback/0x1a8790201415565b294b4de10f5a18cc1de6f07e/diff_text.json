@@ -1,0 +1,35 @@
+[
+  {
+    "file": "EVMBridgeSubscription.sol",
+    "original_lines": 50,
+    "ported_lines": 50,
+    "added": [
+      "@program_id(\"BridgeSub1111111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(address initialOwner) {",
+      "        owner = initialOwner;",
+      "        require(tx.accounts[0].key == owner);",
+      "        require(tokenAddress != address(0));",
+      "        require(fromUser != address(0));",
+      "        require(toBridgeC != address(0));",
+      "        require(amount > 0);",
+      "        bool success = IERC20(tokenAddress).transferFrom{accounts: tx.accounts}(fromUser, toBridgeC, amount);",
+      "        require(success);",
+      "        require(newOwner != address(0));"
+    ],
+    "removed": [
+      "    constructor() {",
+      "        owner = msg.sender;",
+      "        require(msg.sender == owner, \"Not the contract owner\");",
+      "        require(tokenAddress != address(0), \"Invalid token address\");",
+      "        require(fromUser != address(0), \"Invalid user address\");",
+      "        require(toBridgeC != address(0), \"Invalid bridge address\");",
+      "        require(amount > 0, \"Amount must be greater than 0\");",
+      "        IERC20 token = IERC20(tokenAddress);",
+      "        ",
+      "        bool success = token.transferFrom(fromUser, toBridgeC, amount);",
+      "        require(success, \"Token transfer failed\");",
+      "        require(newOwner != address(0), \"Invalid new owner\");"
+    ]
+  }
+]

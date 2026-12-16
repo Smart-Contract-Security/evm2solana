@@ -1,0 +1,17 @@
+[
+  {
+    "file": "DogeCoin2.sol",
+    "original_lines": 583,
+    "ported_lines": 579,
+    "added": [
+      "// SPDX-License-Identifier: Unlicensed"
+    ],
+    "removed": [
+      "/**",
+      "Telegram: https://t.me/doge2meme",
+      "*/",
+      "",
+      "// SPDX-License-Identifier: Unlicensed "
+    ]
+  }
+]

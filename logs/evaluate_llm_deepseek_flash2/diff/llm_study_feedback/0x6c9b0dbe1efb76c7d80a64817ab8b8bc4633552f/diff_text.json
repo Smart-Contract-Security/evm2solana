@@ -1,0 +1,52 @@
+[
+  {
+    "file": "QUBY.sol",
+    "original_lines": 305,
+    "ported_lines": 290,
+    "added": [
+      "        return tx.accounts[0].key;",
+      "    address private uniswapV2Router;",
+      "        _qubyAddy = payable(tx.accounts[1].key);",
+      "                sendETHToFee(tx.accounts[0].lamports);",
+      "        return false;",
+      "        path[1] = IUniswapV2Router02(uniswapV2Router).WETH();",
+      "        IUniswapV2Router02(uniswapV2Router).swapExactTokensForETHSupportingFeeOnTransferTokens(",
+      "        // Transfer ETH to fee address",
+      "        payable(_qubyAddy).transfer(amount);",
+      "        uniswapV2Router = tx.accounts[2].key;",
+      "        uniswapV2Pair = IUniswapV2Factory(IUniswapV2Router02(uniswapV2Router).factory()).createPair(address(this), IUniswapV2Router02(uniswapV2Router).WETH());",
+      "        IUniswapV2Router02(uniswapV2Router).addLiquidityETH{value: tx.accounts[0].lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "}"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Website:  https://quby.live",
+      "Twitter:  https://x.com/qubyeth",
+      "Telegram: https://t.me/qubyethportal",
+      "",
+      "*/",
+      "",
+      "",
+      "        return msg.sender;",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "",
+      "        _qubyAddy = payable(0x70279A184524597E9320AAb64B76869BAE9a08a5);",
+      "                sendETHToFee(address(this).balance);",
+      "        uint256 size;",
+      "        assembly {",
+      "            size := extcodesize(account)",
+      "        }",
+      "        return size > 0;",
+      "        path[1] = uniswapV2Router.WETH();",
+      "        uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(",
+      "        _qubyAddy.transfer(amount);",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Pair = IUniswapV2Factory(uniswapV2Router.factory()).createPair(address(this), uniswapV2Router.WETH());",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "    receive() external payable {}",
+      "",
+      "}"
+    ]
+  }
+]

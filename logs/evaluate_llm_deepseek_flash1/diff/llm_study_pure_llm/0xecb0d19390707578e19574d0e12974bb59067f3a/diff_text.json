@@ -1,0 +1,51 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 83,
+    "ported_lines": 83,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Strings.sol",
+    "original_lines": 85,
+    "ported_lines": 85,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/math/Math.sol",
+    "original_lines": 339,
+    "ported_lines": 339,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/math/SignedMath.sol",
+    "original_lines": 43,
+    "ported_lines": 43,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/V3/PixelDataV2.sol",
+    "original_lines": 535,
+    "ported_lines": 535,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "solady/src/utils/SSTORE2.sol",
+    "original_lines": 259,
+    "ported_lines": 259,
+    "added": [],
+    "removed": []
+  }
+]

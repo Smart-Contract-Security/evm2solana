@@ -1,0 +1,80 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 86,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert();",
+      "        if (owner() != tx.accounts.signer.key) {",
+      "            revert();",
+      "            revert();"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "",
+      "    /**",
+      "     * @dev The caller account is not authorized to perform an operation.",
+      "     */",
+      "    error OwnableUnauthorizedAccount(address account);",
+      "",
+      "    /**",
+      "     * @dev The owner is not a valid owner account. (eg. `address(0)`)",
+      "     */",
+      "    error OwnableInvalidOwner(address owner);",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 26,
+    "added": [
+      "        return tx.accounts.signer.key;",
+      "    function _msgData() internal view virtual returns (bytes) {",
+      "    function _contextSuffixLength() internal view virtual returns (uint64) {"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "        return msg.sender;",
+      "    function _msgData() internal view virtual returns (bytes calldata) {",
+      "    function _contextSuffixLength() internal view virtual returns (uint256) {"
+    ]
+  },
+  {
+    "file": "src/BackendSignerRegistry.sol",
+    "original_lines": 25,
+    "ported_lines": 30,
+    "added": [
+      "contract BackendSignerRegistry {",
+      "    address public owner;",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == owner, \"Only owner can call this function\");",
+      "        _;",
+      "    }",
+      "",
+      "    constructor(address initialSigner, address initialOwner) {",
+      "        require(initialSigner != address(0), \"Initial signer cannot be zero address\");",
+      "        require(initialOwner != address(0), \"Initial owner cannot be zero address\");",
+      "        owner = initialOwner;",
+      "        require(newSigner != address(0), \"New signer cannot be zero address\");"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.27;",
+      "",
+      "import {Ownable} from \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract BackendSignerRegistry is Ownable {",
+      "    constructor(address initialSigner, address initialOwner) Ownable(initialOwner) {",
+      "        require(initialSigner != address(0), \"zero signer\");",
+      "        require(newSigner != address(0), \"zero signer\");"
+    ]
+  }
+]

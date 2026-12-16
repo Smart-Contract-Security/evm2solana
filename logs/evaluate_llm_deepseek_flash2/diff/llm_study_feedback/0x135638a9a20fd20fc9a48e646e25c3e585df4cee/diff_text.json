@@ -1,0 +1,73 @@
+[
+  {
+    "file": "contracts/diamond/facets/DiamondLoupeFacet.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondCut.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondLoupe.sol",
+    "original_lines": 17,
+    "ported_lines": 17,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/libraries/LibDiamond.sol",
+    "original_lines": 187,
+    "ported_lines": 170,
+    "added": [
+      "        require(msg.sender == diamondStorage().contractOwner, \"NotContractOwner\");",
+      "                revert(\"InvalidFacetCut\");",
+      "            revert(\"InvalidFacetCut\");",
+      "                revert(\"FunctionAlreadyExists\");",
+      "            revert(\"InvalidFacetCut\");",
+      "                revert(\"CannotReplaceFunctionWithSameFacet\");",
+      "            revert(\"InvalidFacetCut\");",
+      "            revert(\"FunctionDoesNotExist\");",
+      "            revert(\"CannotRemoveImmutableFunction\");",
+      "        (bool success, ) = init.call(calldata_);",
+      "            revert(\"InitializationFailed\");",
+      "        require(contractAddress != address(0), \"InvalidContractAddress\");"
+    ],
+    "removed": [
+      "    error NotContractOwner();",
+      "    error InvalidFacetCut();",
+      "    error FunctionAlreadyExists();",
+      "    error FunctionDoesNotExist();",
+      "    error CannotReplaceFunctionWithSameFacet();",
+      "    error CannotRemoveImmutableFunction();",
+      "    error FacetHasNoCode();",
+      "    error InitializationFailed();",
+      "",
+      "        if (msg.sender != diamondStorage().contractOwner) {",
+      "            revert NotContractOwner();",
+      "        }",
+      "                revert InvalidFacetCut();",
+      "            revert InvalidFacetCut();",
+      "                revert FunctionAlreadyExists();",
+      "            revert InvalidFacetCut();",
+      "                revert CannotReplaceFunctionWithSameFacet();",
+      "            revert InvalidFacetCut();",
+      "            revert FunctionDoesNotExist();",
+      "            revert CannotRemoveImmutableFunction();",
+      "        (bool success, ) = init.delegatecall(calldata_);",
+      "            revert InitializationFailed();",
+      "        uint256 contractSize;",
+      "        assembly {",
+      "            contractSize := extcodesize(contractAddress)",
+      "        }",
+      "        if (contractSize == 0) {",
+      "            revert FacetHasNoCode();",
+      "        }"
+    ]
+  }
+]

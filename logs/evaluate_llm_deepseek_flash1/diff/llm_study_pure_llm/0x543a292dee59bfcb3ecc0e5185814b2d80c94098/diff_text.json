@@ -1,0 +1,140 @@
+[
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 280,
+    "ported_lines": 280,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 154,
+    "added": [
+      "        r.value = address(0);",
+      "        // Solang: storage slots are not directly addressable; use a mapping-based approach",
+      "        // This is a placeholder that will be overridden by the caller's storage layout",
+      "        assembly {",
+      "        r.value = false;",
+      "        assembly {",
+      "        r.value = bytes32(0);",
+      "        assembly {",
+      "        r.value = 0;",
+      "        assembly {",
+      "        r.value = 0;",
+      "        assembly {",
+      "        r.value = \"\";",
+      "        assembly {",
+      "        r.value = store;",
+      "        assembly {",
+      "        r.value = \"\";",
+      "        assembly {",
+      "        r.value = store;",
+      "        assembly {"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {",
+      "        assembly (\"memory-safe\") {"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IStrategy.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [
+      "    function deposit(uint64 amount) external;",
+      "    function withdraw(uint64 amount) external returns (uint64 withdrawn);",
+      "    function emergencyWithdraw() external returns (uint64 withdrawn);",
+      "    function balanceOf() external view returns (uint64);",
+      "    function currentAPY() external view returns (uint64);",
+      "    function withdrawalDelay() external view returns (uint64);",
+      "    function harvestable() external view returns (uint64);"
+    ],
+    "removed": [
+      "    function deposit(uint256 amount) external;",
+      "    function withdraw(uint256 amount) external returns (uint256 withdrawn);",
+      "    function emergencyWithdraw() external returns (uint256 withdrawn);",
+      "    function balanceOf() external view returns (uint256);",
+      "    function currentAPY() external view returns (uint256);",
+      "    function withdrawalDelay() external view returns (uint256);",
+      "    function harvestable() external view returns (uint256);"
+    ]
+  },
+  {
+    "file": "contracts/interfaces/external/IAaveV3Pool.sol",
+    "original_lines": 42,
+    "ported_lines": 42,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libraries/Errors.sol",
+    "original_lines": 37,
+    "ported_lines": 37,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/strategies/AaveV3Strategy.sol",
+    "original_lines": 99,
+    "ported_lines": 99,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/strategies/BaseStrategy.sol",
+    "original_lines": 158,
+    "ported_lines": 158,
+    "added": [],
+    "removed": []
+  }
+]

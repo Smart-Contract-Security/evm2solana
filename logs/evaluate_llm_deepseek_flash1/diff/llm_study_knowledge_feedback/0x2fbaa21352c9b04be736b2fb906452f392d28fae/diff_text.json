@@ -1,0 +1,29 @@
+[
+  {
+    "file": "POO.sol",
+    "original_lines": 346,
+    "ported_lines": 344,
+    "added": [
+      "import { AccountInfo } from 'solana';",
+      "        return tx.accounts.signer.dataAccount.key;",
+      "    address private uniswapV2Router;",
+      "        _taxWallet = payable(tx.accounts.taxWallet.key);",
+      "                sendETHToFee(tx.accounts.contractAccount.lamports);",
+      "        uniswapV2Router = tx.accounts.router.key;",
+      "        uniswapV2Router.addLiquidityETH{value: tx.accounts.contractAccount.lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "        uint256 ethBalance=tx.accounts.contractAccount.lamports;"
+    ],
+    "removed": [
+      "pragma solidity 0.8.19;",
+      "        return msg.sender;",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "        _taxWallet = payable(0x76100dF705Ebd0130508b5C40D0E8a2435562f36);",
+      "                sendETHToFee(address(this).balance);",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "    receive() external payable {}",
+      "",
+      "        uint256 ethBalance=address(this).balance;"
+    ]
+  }
+]

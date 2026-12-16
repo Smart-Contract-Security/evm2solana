@@ -10,7 +10,7 @@ COMPILE_TIMEOUT: int = 120
 TIERS = ["L1", "L2", "L3", "L4"]
 
 # pure_llm / feedback / knowledge_feedback
-MODE: str = "pure_llm"
+MODE: str = "knowledge_feedback"
 
 if MODE == "pure_llm":
     FEEDBACK_ROUNDS: int = 0
@@ -38,11 +38,22 @@ LLM_PROVIDERS = {
         "api_key": os.environ.get("DEEPSEEK_API_KEY"),
         "thinking": {"thinking": {"type": "enabled"}} if LLM_THINKING else {"thinking": {"type": "disabled"}},
     },
+    "qwen1": {
+        "model": "qwen3.8-max-0902",
+        "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+        "api_key": os.environ.get("QWEN_API_KEY"),
+        "thinking": {"enable_thinking": LLM_THINKING},
+    },
+    "deepseek_flash2": {
+        "model": "deepseek-v4-flash-0731",
+        "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+        "api_key": os.environ.get("QWEN_API_KEY"),
+        "thinking": {"enable_thinking": LLM_THINKING},
+    },
 }
 
 # used LLM
-ACTIVE = "deepseek"
-
+ACTIVE = "deepseek_flash2"
 
 RUN_NAME = f"llm_study_{MODE}"
 DATASET_DIR = Path("dataset")
@@ -50,3 +61,4 @@ RESULTS_DIR = Path("results")/ ACTIVE / RUN_NAME
 LOGS_DIR = Path("logs") / RUN_NAME / ACTIVE
 # per-tier: compile_<tier>.jsonl / compile_<tier>_summary.json
 SOLANG_DIR = LOGS_DIR / "solang"
+EVAL_DIR = Path("logs") / f"evaluate_llm_{ACTIVE}"

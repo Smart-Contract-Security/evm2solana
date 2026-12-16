@@ -1,0 +1,51 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 162,
+    "ported_lines": 162,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 305,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/Token2.sol",
+    "original_lines": 22,
+    "ported_lines": 22,
+    "added": [],
+    "removed": []
+  }
+]

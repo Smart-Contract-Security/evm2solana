@@ -1,0 +1,18 @@
+[
+  {
+    "file": "contracts/halo.sol",
+    "original_lines": 92,
+    "ported_lines": 95,
+    "added": [
+      "pragma solidity ^0.8.0;",
+      "@program_id(\"Ha1oTokenProgram111111111111111111111111111111111\")",
+      "@program_id(\"Ha1oLotteryProgram1111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(address payer) {"
+    ],
+    "removed": [
+      "pragma solidity 0.8.25;",
+      "    constructor() {"
+    ]
+  }
+]

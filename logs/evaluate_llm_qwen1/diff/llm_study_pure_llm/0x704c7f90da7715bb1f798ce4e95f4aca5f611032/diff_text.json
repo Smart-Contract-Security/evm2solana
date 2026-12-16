@@ -1,0 +1,23 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 416,
+    "ported_lines": 412,
+    "added": [
+      "@program_id(\"RBOTxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\")",
+      "    @payer(payer)",
+      "    constructor(address payer) payable {",
+      "        return false;"
+    ],
+    "removed": [
+      "",
+      "    constructor() payable {",
+      "        uint256 size;",
+      "        assembly {",
+      "            size := extcodesize(_addr)",
+      "        }",
+      "        return size > 0;",
+      "        "
+    ]
+  }
+]

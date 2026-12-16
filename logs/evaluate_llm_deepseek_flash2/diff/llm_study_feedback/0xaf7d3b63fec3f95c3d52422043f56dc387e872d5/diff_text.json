@@ -1,0 +1,110 @@
+[
+  {
+    "file": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 162,
+    "ported_lines": 162,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 333,
+    "added": [
+      "",
+      "/**",
+      " * @dev Interface for the standard ERC20 errors.",
+      " */",
+      "interface IERC20Errors {",
+      "    error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed);",
+      "    error ERC20InvalidSender(address sender);",
+      "    error ERC20InvalidReceiver(address receiver);",
+      "    error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed);",
+      "    error ERC20InvalidApprover(address approver);",
+      "    error ERC20InvalidSpender(address spender);",
+      "}",
+      "",
+      "/**",
+      " * @dev Provides information about the current execution context, including the",
+      " * sender of the transaction and its data. While these are generally available",
+      " * via msg.sender and msg.data, they should not be accessed in such a direct",
+      " * manner, since when dealing with meta-transactions the account sending and",
+      " * paying for execution may not be the actual sender (as far as an application",
+      " * is concerned).",
+      " */",
+      "abstract contract Context {",
+      "    function _msgSender() internal view virtual returns (address) {",
+      "        return msg.sender;",
+      "    }",
+      "",
+      "    function _msgData() internal view virtual returns (bytes calldata) {",
+      "        return msg.data;",
+      "    }",
+      "}",
+      "            revert(\"ERC20InvalidSender\");",
+      "            revert(\"ERC20InvalidReceiver\");",
+      "                revert(\"ERC20InsufficientBalance\");",
+      "            revert(\"ERC20InvalidReceiver\");",
+      "            revert(\"ERC20InvalidSender\");",
+      "            revert(\"ERC20InvalidApprover\");",
+      "            revert(\"ERC20InvalidSpender\");",
+      "                revert(\"ERC20InsufficientAllowance\");"
+    ],
+    "removed": [
+      "import {Context} from \"../../utils/Context.sol\";",
+      "import {IERC20Errors} from \"../../interfaces/draft-IERC6093.sol\";",
+      "            revert ERC20InvalidSender(address(0));",
+      "            revert ERC20InvalidReceiver(address(0));",
+      "                revert ERC20InsufficientBalance(from, fromBalance, value);",
+      "            revert ERC20InvalidReceiver(address(0));",
+      "            revert ERC20InvalidSender(address(0));",
+      "            revert ERC20InvalidApprover(address(0));",
+      "            revert ERC20InvalidSpender(address(0));",
+      "                revert ERC20InsufficientAllowance(spender, currentAllowance, value);"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return tx.accounts.signer.key;"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "contracts/SSCToken.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [
+      "import \"solana-library/spl_token.sol\";",
+      "contract SSCToken is SPLToken {",
+      "    constructor() SPLToken(\"Super System Chain\", \"SSC\", 18) {",
+      "        _mint(MAX_SUPPLY);",
+      "        _burn(amount);"
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";",
+      "contract SSCToken is ERC20 {",
+      "    constructor() ERC20(\"Super System Chain\", \"SSC\") {",
+      "        _mint(msg.sender, MAX_SUPPLY);",
+      "        _burn(msg.sender, amount);"
+    ]
+  }
+]

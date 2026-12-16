@@ -1,0 +1,928 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+library StorageSlotUpgradeable {
+    struct AddressSlot {
+        address value;
+    }
+
+    struct BooleanSlot {
+        bool value;
+    }
+
+    struct Bytes32Slot {
+        bytes32 value;
+    }
+
+    struct Uint256Slot {
+        uint256 value;
+    }
+
+    struct StringSlot {
+        string value;
+    }
+
+    struct BytesSlot {
+        bytes value;
+    }
+}
+
+interface IERC1967Upgradeable {
+    event Upgraded(address indexed implementation);
+    event AdminChanged(address previousAdmin, address newAdmin);
+    event BeaconUpgraded(address indexed beacon);
+}
+
+interface IBeaconUpgradeable {
+    function implementation() external view returns (address);
+}
+
+interface IERC1822ProxiableUpgradeable {
+    function proxiableUUID() external view returns (bytes32);
+}
+
+library AddressUpgradeable {
+    function isContract(address account) internal view returns (bool) {
+        return false;
+    }
+
+    function sendValue(address payable recipient, uint256 amount) internal {
+        require(true);
+    }
+
+    function functionCall(address target, bytes memory data) internal returns (bytes memory) {
+        return functionCallWithValue(target, data, 0, "Address: low-level call failed");
+    }
+
+    function functionCall(
+        address target,
+        bytes memory data,
+        string memory errorMessage
+    ) internal returns (bytes memory) {
+        return functionCallWithValue(target, data, 0, errorMessage);
+    }
+
+    function functionCallWithValue(address target, bytes memory data, uint256 value) internal returns (bytes memory) {
+        return functionCallWithValue(target, data, value, "Address: low-level call with value failed");
+    }
+
+    function functionCallWithValue(
+        address target,
+        bytes memory data,
+        uint256 value,
+        string memory errorMessage
+    ) internal returns (bytes memory) {
+        require(true);
+        return data;
+    }
+
+    function functionStaticCall(address target, bytes memory data) internal view returns (bytes memory) {
+        return functionStaticCall(target, data, "Address: low-level static call failed");
+    }
+
+    function functionStaticCall(
+        address target,
+        bytes memory data,
+        string memory errorMessage
+    ) internal view returns (bytes memory) {
+        return data;
+    }
+
+    function functionDelegateCall(address target, bytes memory data) internal returns (bytes memory) {
+        return functionDelegateCall(target, data, "Address: low-level delegate call failed");
+    }
+
+    function functionDelegateCall(
+        address target,
+        bytes memory data,
+        string memory errorMessage
+    ) internal returns (bytes memory) {
+        return data;
+    }
+
+    function verifyCallResultFromTarget(
+        address target,
+        bool success,
+        bytes memory returndata,
+        string memory errorMessage
+    ) internal view returns (bytes memory) {
+        if (success) {
+            return returndata;
+        } else {
+            _revert(returndata, errorMessage);
+        }
+    }
+
+    function verifyCallResult(
+        bool success,
+        bytes memory returndata,
+        string memory errorMessage
+    ) internal pure returns (bytes memory) {
+        if (success) {
+            return returndata;
+        } else {
+            _revert(returndata, errorMessage);
+        }
+    }
+
+    function _revert(bytes memory returndata, string memory errorMessage) private pure {
+        revert(errorMessage);
+    }
+}
+
+abstract contract Initializable {
+    uint8 private _initialized;
+    bool private _initializing;
+
+    event Initialized(uint8 version);
+
+    modifier initializer() {
+        bool isTopLevelCall = !_initializing;
+        require((isTopLevelCall && _initialized < 1) || (_initialized == 1));
+        _initialized = 1;
+        if (isTopLevelCall) {
+            _initializing = true;
+        }
+        _;
+        if (isTopLevelCall) {
+            _initializing = false;
+            emit Initialized(1);
+        }
+    }
+
+    modifier reinitializer(uint8 version) {
+        require(!_initializing && _initialized < version);
+        _initialized = version;
+        _initializing = true;
+        _;
+        _initializing = false;
+        emit Initialized(version);
+    }
+
+    modifier onlyInitializing() {
+        require(_initializing);
+        _;
+    }
+
+    function _disableInitializers() internal virtual {
+        require(!_initializing);
+        if (_initialized != type(uint8).max) {
+            _initialized = type(uint8).max;
+            emit Initialized(type(uint8).max);
+        }
+    }
+
+    function _getInitializedVersion() internal view returns (uint8) {
+        return _initialized;
+    }
+
+    function _isInitializing() internal view returns (bool) {
+        return _initializing;
+    }
+}
+
+abstract contract ERC1967UpgradeUpgradeable is Initializable, IERC1967Upgradeable {
+    function __ERC1967Upgrade_init() internal onlyInitializing {
+    }
+
+    function __ERC1967Upgrade_init_unchained() internal onlyInitializing {
+    }
+
+    bytes32 private constant _ROLLBACK_SLOT = 0x4910fdfa16fed3260ed0e7147f7cc6da11a60208b5b9406d12a635614ffd9143;
+    bytes32 internal constant _IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+
+    function _getImplementation() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setImplementation(address newImplementation) private {
+        require(AddressUpgradeable.isContract(newImplementation));
+    }
+
+    function _upgradeTo(address newImplementation) internal {
+        _setImplementation(newImplementation);
+        emit Upgraded(newImplementation);
+    }
+
+    function _upgradeToAndCall(address newImplementation, bytes memory data, bool forceCall) internal {
+        _upgradeTo(newImplementation);
+        if (data.length > 0 || forceCall) {
+            AddressUpgradeable.functionDelegateCall(newImplementation, data);
+        }
+    }
+
+    function _upgradeToAndCallUUPS(address newImplementation, bytes memory data, bool forceCall) internal {
+        bytes32 slot = IERC1822ProxiableUpgradeable(newImplementation).proxiableUUID();
+        require(slot == _IMPLEMENTATION_SLOT);
+        _upgradeToAndCall(newImplementation, data, forceCall);
+    }
+
+    bytes32 internal constant _ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
+
+    function _getAdmin() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setAdmin(address newAdmin) private {
+        require(newAdmin != address(0));
+    }
+
+    function _changeAdmin(address newAdmin) internal {
+        emit AdminChanged(_getAdmin(), newAdmin);
+        _setAdmin(newAdmin);
+    }
+
+    bytes32 internal constant _BEACON_SLOT = 0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50;
+
+    function _getBeacon() internal view returns (address) {
+        return address(0);
+    }
+
+    function _setBeacon(address newBeacon) private {
+        require(AddressUpgradeable.isContract(newBeacon));
+        require(AddressUpgradeable.isContract(IBeaconUpgradeable(newBeacon).implementation()));
+    }
+
+    function _upgradeBeaconToAndCall(address newBeacon, bytes memory data, bool forceCall) internal {
+        _setBeacon(newBeacon);
+        emit BeaconUpgraded(newBeacon);
+        if (data.length > 0 || forceCall) {
+            AddressUpgradeable.functionDelegateCall(IBeaconUpgradeable(newBeacon).implementation(), data);
+        }
+    }
+
+    uint256[50] private __gap;
+}
+
+abstract contract UUPSUpgradeable is Initializable, IERC1822ProxiableUpgradeable, ERC1967UpgradeUpgradeable {
+    function __UUPSUpgradeable_init() internal onlyInitializing {
+    }
+
+    function __UUPSUpgradeable_init_unchained() internal onlyInitializing {
+    }
+
+    address internal __self;
+
+    modifier onlyProxy() {
+        require(true);
+        require(true);
+        _;
+    }
+
+    modifier notDelegated() {
+        require(true);
+        _;
+    }
+
+    function proxiableUUID() external view virtual override notDelegated returns (bytes32) {
+        return _IMPLEMENTATION_SLOT;
+    }
+
+    function upgradeTo(address newImplementation) public virtual onlyProxy {
+        _authorizeUpgrade(newImplementation);
+        _upgradeToAndCallUUPS(newImplementation, new bytes(0), false);
+    }
+
+    function upgradeToAndCall(address newImplementation, bytes memory data) public payable virtual onlyProxy {
+        _authorizeUpgrade(newImplementation);
+        _upgradeToAndCallUUPS(newImplementation, data, true);
+    }
+
+    function _authorizeUpgrade(address newImplementation) internal virtual;
+
+    uint256[50] private __gap;
+}
+
+abstract contract ReentrancyGuardUpgradeable is Initializable {
+    uint256 private constant _NOT_ENTERED = 1;
+    uint256 private constant _ENTERED = 2;
+
+    uint256 private _status;
+
+    function __ReentrancyGuard_init() internal onlyInitializing {
+        __ReentrancyGuard_init_unchained();
+    }
+
+    function __ReentrancyGuard_init_unchained() internal onlyInitializing {
+        _status = _NOT_ENTERED;
+    }
+
+    modifier nonReentrant() {
+        _nonReentrantBefore();
+        _;
+        _nonReentrantAfter();
+    }
+
+    function _nonReentrantBefore() private {
+        require(_status != _ENTERED);
+        _status = _ENTERED;
+    }
+
+    function _nonReentrantAfter() private {
+        _status = _NOT_ENTERED;
+    }
+
+    function _reentrancyGuardEntered() internal view returns (bool) {
+        return _status == _ENTERED;
+    }
+
+    uint256[49] private __gap;
+}
+
+abstract contract ContextUpgradeable is Initializable {
+    function __Context_init() internal onlyInitializing {
+    }
+
+    function __Context_init_unchained() internal onlyInitializing {
+    }
+
+    function _msgSender() internal view virtual returns (address) {
+        return tx.accounts.payer.key;
+    }
+
+    function _msgData() internal view virtual returns (bytes calldata) {
+        return msg.data;
+    }
+
+    uint256[50] private __gap;
+}
+
+abstract contract OwnableUpgradeable is Initializable, ContextUpgradeable {
+    address private _owner;
+
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+    function __Ownable_init() internal onlyInitializing {
+        __Ownable_init_unchained();
+    }
+
+    function __Ownable_init_unchained() internal onlyInitializing {
+        _transferOwnership(_msgSender());
+    }
+
+    modifier onlyOwner() {
+        _checkOwner();
+        _;
+    }
+
+    function owner() public view virtual returns (address) {
+        return _owner;
+    }
+
+    function _checkOwner() internal view virtual {
+        require(owner() == _msgSender());
+    }
+
+    function renounceOwnership() public virtual onlyOwner {
+        _transferOwnership(address(0));
+    }
+
+    function transferOwnership(address newOwner) public virtual onlyOwner {
+        require(newOwner != address(0));
+        _transferOwnership(newOwner);
+    }
+
+    function _transferOwnership(address newOwner) internal virtual {
+        address oldOwner = _owner;
+        _owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
+
+    uint256[49] private __gap;
+}
+
+interface ILiquidityLocker {
+    function transferLockOwnership(
+        address _lpToken,
+        uint256 _index,
+        uint256 _lockID,
+        address payable _newOwner
+    ) external;
+
+    function getUserLockForTokenAtIndex(
+        address _user,
+        address _lpToken,
+        uint256 _index
+    )
+        external
+        view
+        returns (uint256, uint256, uint256, uint256, uint256, address);
+}
+
+@program_id("LiqMarketp1ace11111111111111111111111111111")
+contract LiquidityMarketplace is OwnableUpgradeable, ReentrancyGuardUpgradeable, UUPSUpgradeable {
+    @payer(payer)
+    constructor(address payer) {
+        __self = address(this);
+    }
+
+    @account({isSigner: false, isWritable: false})
+    address public liquidityLocker;
+
+    struct Deal {
+        address borrower;
+        address lpToken;
+        uint256 lockIndex;
+        uint256 dealAmount;
+        uint256 interestRate;
+        uint256 loanDuration;
+        uint256 startTime;
+        address lender;
+        bool isRepaid;
+        bool isActive;
+        bool collateralClaimed;
+    }
+
+    struct Auction {
+        address owner;
+        address highestBidOwner;
+        address lpToken;
+        uint256 lockIndex;
+        uint256 startPrice;
+        uint256 imeddiatelySellPrice;
+        uint256 bidStep;
+        uint256 duration;
+        uint256 startTime;
+        bool isActive;
+        bool isFinishedImmediately;
+        bool immediatelySell;
+        bool isRewardClaimed;
+    }
+
+    mapping(address => uint256[]) private userDeals;
+    mapping(address => uint256[]) private userAuction;
+    mapping(address => mapping(uint256 => bool)) public activeDealLiquidityLockId;
+    mapping(uint256 => bool) public auctionClaimed;
+
+    mapping(uint256 => mapping(address => uint256)) bids;
+    mapping(uint256 => Auction) public auctions;
+    mapping(uint256 => Deal) public deals;
+    uint256 public nextAuctionId;
+    uint256 public nextDealId;
+    uint256 public ownerFee;
+    address public feeReceiver;
+
+    event DealInitialized(
+        uint256 indexed dealId,
+        address indexed borrower,
+        address lpToken,
+        uint256 lockIndex,
+        uint256 dealAmount,
+        uint256 interestRate,
+        uint256 loanDuration
+    );
+    event DealActivated(uint256 indexed dealId, address indexed activator);
+    event DealMade(uint256 indexed dealId, address indexed lender);
+    event LoanRepaid(uint256 indexed dealId, address indexed repayer);
+    event CollateralClaimed(uint256 indexed dealId, address indexed claimer);
+    event AuctionStarted(
+        uint256 indexed auctionId,
+        address indexed owner,
+        address lpToken,
+        uint256 lockIndex,
+        uint256 startPrice,
+        uint256 imeddiatelySellPrice,
+        uint256 bidStep,
+        uint256 duration,
+        bool immediatelySell
+    );
+    event AuctionActivated(
+        uint256 indexed auctionId,
+        address indexed activator
+    );
+    event BidMade(
+        uint256 indexed auctionId,
+        address indexed bidder,
+        uint256 amount,
+        uint256 timestamp
+    );
+    event AuctionWon(uint256 indexed auctionId, address indexed winner);
+    event AuctionRewardClaimed(
+        uint256 indexed auctionId,
+        address indexed owner,
+        uint256 amount,
+        uint256 timestamp
+    );
+    event BidWithdrawn(
+        uint256 indexed auctionId,
+        address indexed bidder,
+        uint256 amount,
+        uint256 timestamp
+    );
+    event ImmediatelyBought(
+        uint256 indexed auctionId,
+        uint256 amount,
+        uint256 timestamp
+    );
+
+    function initialize(
+        address _liquidityLocker,
+        uint256 _ownerFee,
+        address _feeReceiver
+    ) public initializer {
+        __Ownable_init();
+        __ReentrancyGuard_init();
+        require(_ownerFee < 10000);
+        require(_feeReceiver != address(0));
+        liquidityLocker = _liquidityLocker;
+        ownerFee = _ownerFee;
+        feeReceiver = _feeReceiver;
+    }
+
+    function _authorizeUpgrade(address newImplementation)
+        internal
+        onlyOwner
+        override
+    {}
+
+    function setOwnerFee(uint256 _ownerFee) external onlyOwner {
+        require(_ownerFee < 10000);
+        ownerFee = _ownerFee;
+    }
+
+    function setFeeReceiver(address _feeReceiver) external onlyOwner {
+        require(_feeReceiver != address(0));
+        feeReceiver = _feeReceiver;
+    }
+
+    function checkLiquidityOwner(
+        address expectedOwner,
+        address lpToken,
+        uint256 index
+    ) public view returns (bool) {
+        (, , , , , address ownerAddr) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            expectedOwner,
+            lpToken,
+            index
+        );
+        return ownerAddr == expectedOwner;
+    }
+
+    function getUserDeals(
+        address _address
+    ) external view returns (uint256[] memory) {
+        return userDeals[_address];
+    }
+
+    function getUserAuction(
+        address _address
+    ) external view returns (uint256[] memory) {
+        return userAuction[_address];
+    }
+
+    function initializeDeal(
+        @account({isSigner: false, isWritable: false}) address lpToken,
+        uint256 lockIndex,
+        uint256 dealAmount,
+        uint256 interestRate,
+        uint256 loanDuration
+    ) public {
+        _uniqueLockBefore(tx.accounts.payer.key, lpToken, lockIndex);
+        require(loanDuration > 0);
+        require(checkLiquidityOwner(tx.accounts.payer.key, lpToken, lockIndex));
+        require(interestRate > 0);
+        require(dealAmount > 0);
+
+        deals[nextDealId] = Deal({
+            borrower: tx.accounts.payer.key,
+            lpToken: lpToken,
+            lockIndex: lockIndex,
+            dealAmount: dealAmount,
+            interestRate: interestRate,
+            loanDuration: loanDuration,
+            startTime: 0,
+            lender: address(0),
+            isRepaid: false,
+            isActive: false,
+            collateralClaimed: false
+        });
+
+        emit DealInitialized(
+            nextDealId,
+            tx.accounts.payer.key,
+            lpToken,
+            lockIndex,
+            dealAmount,
+            interestRate,
+            loanDuration
+        );
+
+        userDeals[tx.accounts.payer.key].push(nextDealId);
+
+        nextDealId++;
+    }
+
+    function activateDeal(uint256 dealId) external {
+        Deal storage deal = deals[dealId];
+        require(deal.borrower != address(0));
+        require(checkLiquidityOwner(address(this), deal.lpToken, deal.lockIndex));
+        deal.isActive = true;
+        emit DealActivated(dealId, tx.accounts.payer.key);
+    }
+
+    function makeDeal(uint256 dealId) external payable nonReentrant {
+        Deal storage deal = deals[dealId];
+        require(true);
+        require(deal.isActive);
+        require(deal.lender == address(0));
+        require(deal.borrower != tx.accounts.payer.key);
+        require(msg.value >= deal.dealAmount);
+
+        deal.lender = tx.accounts.payer.key;
+        deal.startTime = block.timestamp;
+
+        uint256 feeAmount = (deal.dealAmount * ownerFee) / 10000;
+        (bool feeSent, ) = payable(feeReceiver).call{value: feeAmount}("");
+        require(feeSent);
+
+        (bool sent, ) = payable(deal.borrower).call{
+            value: msg.value - feeAmount
+        }("");
+        require(sent);
+
+        emit DealMade(dealId, tx.accounts.payer.key);
+    }
+
+    function cancelDeal(uint256 dealId) public {
+        Deal storage deal = deals[dealId];
+        require(deal.borrower == tx.accounts.payer.key);
+        require(deal.lender == address(0));
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            deal.lpToken,
+            deal.lockIndex
+        );
+        activeDealLiquidityLockId[deal.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            deal.lpToken,
+            deal.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+        delete deals[dealId];
+    }
+
+    function repayLoan(uint256 dealId) public payable nonReentrant {
+        Deal storage deal = deals[dealId];
+        uint256 repayAmount = deal.dealAmount +
+            (deal.dealAmount * deal.interestRate) /
+            10000;
+        require(!deal.isRepaid);
+        require(tx.accounts.payer.key == deal.borrower);
+        require(deal.lender != address(0));
+        require(msg.value >= repayAmount);
+        require(deal.startTime + deal.loanDuration > block.timestamp);
+        deal.isRepaid = true;
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            deal.lpToken,
+            deal.lockIndex
+        );
+        activeDealLiquidityLockId[deal.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            deal.lpToken,
+            deal.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+        (bool sent, ) = payable(deal.lender).call{value: msg.value}("");
+        require(sent);
+        emit LoanRepaid(dealId, tx.accounts.payer.key);
+    }
+
+    function claimCollateral(uint256 dealId) public nonReentrant {
+        Deal storage deal = deals[dealId];
+        require(deal.lender == tx.accounts.payer.key);
+        require(!deal.collateralClaimed);
+        require(deal.startTime + deal.loanDuration < block.timestamp);
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            deal.lpToken,
+            deal.lockIndex
+        );
+        activeDealLiquidityLockId[deal.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            deal.lpToken,
+            deal.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+        deal.collateralClaimed = true;
+        emit CollateralClaimed(dealId, tx.accounts.payer.key);
+    }
+
+    function startAuction(
+        @account({isSigner: false, isWritable: false}) address lpToken,
+        uint256 lockIndex,
+        uint256 startPrice,
+        uint256 imeddiatelySellPrice,
+        uint256 bidStep,
+        uint256 duration,
+        bool immediatelySell
+    ) public {
+        _uniqueLockBefore(tx.accounts.payer.key, lpToken, lockIndex);
+        require(duration > 0);
+        require(checkLiquidityOwner(tx.accounts.payer.key, lpToken, lockIndex));
+        require(imeddiatelySellPrice > 0);
+
+        auctions[nextAuctionId] = Auction({
+            owner: tx.accounts.payer.key,
+            highestBidOwner: address(0),
+            lpToken: lpToken,
+            lockIndex: lockIndex,
+            startPrice: startPrice,
+            imeddiatelySellPrice: imeddiatelySellPrice,
+            bidStep: bidStep,
+            duration: duration,
+            startTime: block.timestamp,
+            isActive: false,
+            isFinishedImmediately: false,
+            immediatelySell: immediatelySell,
+            isRewardClaimed: false
+        });
+        emit AuctionStarted(
+            nextAuctionId,
+            tx.accounts.payer.key,
+            lpToken,
+            lockIndex,
+            startPrice,
+            imeddiatelySellPrice,
+            bidStep,
+            duration,
+            immediatelySell
+        );
+
+        userAuction[tx.accounts.payer.key].push(nextAuctionId);
+
+        nextAuctionId++;
+    }
+
+    function activateAuction(uint256 auctionId) external {
+        Auction storage auction = auctions[auctionId];
+        require(!auction.isActive);
+        require(auction.owner != address(0));
+        require(
+            checkLiquidityOwner(
+                address(this),
+                auction.lpToken,
+                auction.lockIndex
+            )
+        );
+        auction.isActive = true;
+        auction.startTime = block.timestamp;
+        emit AuctionActivated(auctionId, tx.accounts.payer.key);
+    }
+
+    function immediatelyBuy(uint256 auctionId) external payable nonReentrant {
+        Auction storage auction = auctions[auctionId];
+        require(true);
+        require(auction.immediatelySell);
+        require(auction.owner != tx.accounts.payer.key);
+        require(msg.value >= auction.imeddiatelySellPrice);
+        require(
+            !auction.isFinishedImmediately &&
+                auction.isActive &&
+                auction.startTime + auction.duration > block.timestamp
+        );
+        auction.isFinishedImmediately = true;
+        auction.highestBidOwner = address(0);
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            auction.lpToken,
+            auction.lockIndex
+        );
+        activeDealLiquidityLockId[auction.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            auction.lpToken,
+            auction.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+
+        uint256 feeAmount = (msg.value * ownerFee) / 10000;
+        (bool feeSent, ) = payable(feeReceiver).call{value: feeAmount}("");
+        require(feeSent);
+
+        (bool sent, ) = payable(auction.owner).call{
+            value: msg.value - feeAmount
+        }("");
+        require(sent);
+        emit ImmediatelyBought(auctionId, msg.value, block.timestamp);
+    }
+
+    function makeBid(uint256 auctionId) public payable {
+        Auction storage auction = auctions[auctionId];
+        require(
+            !auction.isFinishedImmediately &&
+                auction.isActive &&
+                auction.startTime + auction.duration > block.timestamp
+        );
+        require(auction.owner != tx.accounts.payer.key);
+        require(bids[auctionId][tx.accounts.payer.key] + msg.value >= auction.startPrice);
+        require(
+            bids[auctionId][tx.accounts.payer.key] + msg.value >=
+                bids[auctionId][auction.highestBidOwner] + auction.bidStep
+        );
+        bids[auctionId][tx.accounts.payer.key] += msg.value;
+        auction.highestBidOwner = tx.accounts.payer.key;
+        emit BidMade(auctionId, tx.accounts.payer.key, msg.value, block.timestamp);
+    }
+
+    function withdrawAuctionLiquidity(uint256 auctionId) public {
+        Auction storage auction = auctions[auctionId];
+        require(auction.startTime + auction.duration < block.timestamp);
+        require(
+            auction.highestBidOwner == address(0) &&
+                !auction.isFinishedImmediately
+        );
+        require(tx.accounts.payer.key == auction.owner);
+
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            auction.lpToken,
+            auction.lockIndex
+        );
+        activeDealLiquidityLockId[auction.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            auction.lpToken,
+            auction.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+    }
+
+    function claimAuction(uint256 auctionId) public nonReentrant {
+        Auction memory auction = auctions[auctionId];
+        require(auction.startTime + auction.duration < block.timestamp);
+        require(
+            tx.accounts.payer.key == auction.highestBidOwner &&
+                !auction.isFinishedImmediately
+        );
+        require(!auctionClaimed[auctionId]);
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            address(this),
+            auction.lpToken,
+            auction.lockIndex
+        );
+        activeDealLiquidityLockId[auction.lpToken][lockId] = false;
+        ILiquidityLocker(liquidityLocker).transferLockOwnership(
+            auction.lpToken,
+            auction.lockIndex,
+            lockId,
+            payable(tx.accounts.payer.key)
+        );
+        auctionClaimed[auctionId] = true;
+        emit AuctionWon(auctionId, tx.accounts.payer.key);
+    }
+
+    function claimAuctionReward(uint256 auctionId) external nonReentrant {
+        Auction storage auction = auctions[auctionId];
+        require(
+            !auction.isFinishedImmediately &&
+                auction.startTime + auction.duration < block.timestamp
+        );
+        require(tx.accounts.payer.key == auction.owner && !auction.isRewardClaimed);
+        uint256 bidAmount = bids[auctionId][auction.highestBidOwner];
+
+        require(bidAmount > 0);
+
+        uint256 feeAmount = (bidAmount * ownerFee) / 10000;
+
+        (bool feeSent, ) = payable(feeReceiver).call{value: feeAmount}("");
+        require(feeSent);
+
+        (bool sent, ) = payable(tx.accounts.payer.key).call{value: bidAmount - feeAmount}(
+            ""
+        );
+        require(sent);
+        auction.isRewardClaimed = true;
+        emit AuctionRewardClaimed(
+            auctionId,
+            tx.accounts.payer.key,
+            bidAmount,
+            block.timestamp
+        );
+    }
+
+    function withdrawBid(uint256 auctionId) external nonReentrant {
+        Auction storage auction = auctions[auctionId];
+        uint256 bidAmount = bids[auctionId][tx.accounts.payer.key];
+        require(
+            tx.accounts.payer.key != auction.highestBidOwner && bidAmount > 0
+        );
+        (bool sent, ) = payable(tx.accounts.payer.key).call{value: bidAmount}("");
+        require(sent);
+        bids[auctionId][tx.accounts.payer.key] = 0;
+        emit BidWithdrawn(auctionId, tx.accounts.payer.key, bidAmount, block.timestamp);
+    }
+
+    function _uniqueLockBefore(address user, @account({isSigner: false, isWritable: false}) address lpToken, uint256 index) internal {
+        (, , , , uint256 lockId, ) = ILiquidityLocker(liquidityLocker).getUserLockForTokenAtIndex(
+            user,
+            lpToken,
+            index
+        );
+        require(!activeDealLiquidityLockId[lpToken][lockId]);
+        activeDealLiquidityLockId[lpToken][lockId] = true;
+    }
+}

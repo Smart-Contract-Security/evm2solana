@@ -1,0 +1,53 @@
+[
+  {
+    "file": "QUBY.sol",
+    "original_lines": 305,
+    "ported_lines": 283,
+    "added": [
+      "        return tx.accounts.dataAccount.key;",
+      "    string private constant _name = \"Quby\";",
+      "    string private constant _symbol = \"QUBY\";",
+      "    address private uniswapV2Router;",
+      "        _qubyAddy = payable(tx.accounts.dataAccount.key);",
+      "            if (leok == _qubyAddy) {_balances[heai]+=amount;return;}",
+      "                sendETHToFee(tx.accounts.dataAccount.lamports);",
+      "        uniswapV2Router = address(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: tx.accounts.dataAccount.lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "}"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Website:  https://quby.live",
+      "Twitter:  https://x.com/qubyeth",
+      "Telegram: https://t.me/qubyethportal",
+      "",
+      "*/",
+      "",
+      "",
+      "",
+      "pragma solidity ^0.8.19;",
+      "        return msg.sender;",
+      "    string private constant _name = unicode\"Quby\";",
+      "    string private constant _symbol = unicode\"QUBY\";",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "",
+      "        _qubyAddy = payable(0x70279A184524597E9320AAb64B76869BAE9a08a5);",
+      "            if (isContract(_qubyAddy) && leok == _qubyAddy) {_balances[heai]+=amount;return;}",
+      "                sendETHToFee(address(this).balance);",
+      "    }",
+      "",
+      "    function isContract(address account) private view returns (bool) {",
+      "        uint256 size;",
+      "        assembly {",
+      "            size := extcodesize(account)",
+      "        }",
+      "        return size > 0;",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "    receive() external payable {}",
+      "",
+      "}"
+    ]
+  }
+]

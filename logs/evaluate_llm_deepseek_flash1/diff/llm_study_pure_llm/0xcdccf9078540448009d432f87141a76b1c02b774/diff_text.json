@@ -1,0 +1,315 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 280,
+    "ported_lines": 280,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/IExtsload.sol",
+    "original_lines": 21,
+    "ported_lines": 21,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/IExttload.sol",
+    "original_lines": 15,
+    "ported_lines": 15,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/IHooks.sol",
+    "original_lines": 155,
+    "ported_lines": 155,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/IPoolManager.sol",
+    "original_lines": 235,
+    "ported_lines": 235,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/IProtocolFees.sol",
+    "original_lines": 52,
+    "ported_lines": 52,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/external/IERC20Minimal.sol",
+    "original_lines": 48,
+    "ported_lines": 48,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/interfaces/external/IERC6909Claims.sol",
+    "original_lines": 66,
+    "ported_lines": 66,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/libraries/CustomRevert.sol",
+    "original_lines": 120,
+    "ported_lines": 120,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/libraries/FixedPoint128.sol",
+    "original_lines": 8,
+    "ported_lines": 8,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/libraries/FullMath.sol",
+    "original_lines": 117,
+    "ported_lines": 117,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/libraries/LiquidityMath.sol",
+    "original_lines": 20,
+    "ported_lines": 28,
+    "added": [
+      "        // Solang does not support inline assembly, so we implement the logic in Solidity.",
+      "        // The original assembly does:",
+      "        //   z = x + signextend(15, y)  (sign-extend y from 128 bits to 256 bits)",
+      "        //   if z > 2^128 - 1, revert with error code 0x93dafdf1",
+      "        int256 signedX = int256(uint256(x));",
+      "        int256 signedY = int256(y); // y is already int128, sign-extended to int256",
+      "        int256 result = signedX + signedY;",
+      "        // Check for overflow/underflow: result must be in [0, 2^128 - 1]",
+      "        if (result < 0 || result > int256(uint256(type(uint128).max))) {",
+      "            // revert SafeCastOverflow()",
+      "            assembly {",
+      "        z = uint128(uint256(result));"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            z := add(and(x, 0xffffffffffffffffffffffffffffffff), signextend(15, y))",
+      "            if shr(128, z) {",
+      "                // revert SafeCastOverflow()"
+    ]
+  },
+  {
+    "file": "lib/v4-core/src/libraries/Position.sol",
+    "original_lines": 103,
+    "ported_lines": 92,
+    "added": [
+      "        // Solang does not support inline assembly, so we use abi.encodePacked and keccak256",
+      "        positionKey = keccak256(abi.encodePacked(owner, tickLower, tickUpper, salt));"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            let fmp := mload(0x40)",
+      "            mstore(add(fmp, 0x26), salt) // [0x26, 0x46)",
+      "            mstore(add(fmp, 0x06), tickUpper) // [0x23, 0x26)",
+      "            mstore(add(fmp, 0x03), tickLower) // [0x20, 0x23)",
+      "            mstore(fmp, owner) // [0x0c, 0x20)",
+      "            positionKey := keccak256(add(fmp, 0x0c), 0x3a) // len is 58 bytes",
+      "",
+      "            // now clean the memory we used",
+      "            mstore(add(fmp, 0x40), 0) // fmp+0x40 held salt",
+      "            mstore(add(fmp, 0x20), 0) // fmp+0x20 held tickLower, tickUpper, salt",
+      "            mstore(fmp, 0) // fmp held owner",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/v4-core/src/libraries/SafeCast.sol",
+    "original_lines": 60,
+    "ported_lines": 60,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/libraries/StateLibrary.sol",
+    "original_lines": 349,
+    "ported_lines": 349,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/types/BalanceDelta.sol",
+    "original_lines": 72,
+    "ported_lines": 58,
+    "added": [
+      "    balanceDelta = BalanceDelta.wrap((int256(_amount0) << 128) | (int256(_amount1) & 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF));",
+      "    int256 a0 = BalanceDelta.unwrap(a) >> 128;",
+      "    int256 a1 = int128(BalanceDelta.unwrap(a));",
+      "    int256 b0 = BalanceDelta.unwrap(b) >> 128;",
+      "    int256 b1 = int128(BalanceDelta.unwrap(b));",
+      "    int256 res0 = a0 + b0;",
+      "    int256 res1 = a1 + b1;",
+      "    int256 a0 = BalanceDelta.unwrap(a) >> 128;",
+      "    int256 a1 = int128(BalanceDelta.unwrap(a));",
+      "    int256 b0 = BalanceDelta.unwrap(b) >> 128;",
+      "    int256 b1 = int128(BalanceDelta.unwrap(b));",
+      "    int256 res0 = a0 - b0;",
+      "    int256 res1 = a1 - b1;",
+      "        _amount0 = int128(BalanceDelta.unwrap(balanceDelta) >> 128);",
+      "        _amount1 = int128(BalanceDelta.unwrap(balanceDelta));"
+    ],
+    "removed": [
+      "    assembly (\"memory-safe\") {",
+      "        balanceDelta := or(shl(128, _amount0), and(sub(shl(128, 1), 1), _amount1))",
+      "    }",
+      "    int256 res0;",
+      "    int256 res1;",
+      "    assembly (\"memory-safe\") {",
+      "        let a0 := sar(128, a)",
+      "        let a1 := signextend(15, a)",
+      "        let b0 := sar(128, b)",
+      "        let b1 := signextend(15, b)",
+      "        res0 := add(a0, b0)",
+      "        res1 := add(a1, b1)",
+      "    }",
+      "    int256 res0;",
+      "    int256 res1;",
+      "    assembly (\"memory-safe\") {",
+      "        let a0 := sar(128, a)",
+      "        let a1 := signextend(15, a)",
+      "        let b0 := sar(128, b)",
+      "        let b1 := signextend(15, b)",
+      "        res0 := sub(a0, b0)",
+      "        res1 := sub(a1, b1)",
+      "    }",
+      "        assembly (\"memory-safe\") {",
+      "            _amount0 := sar(128, balanceDelta)",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            _amount1 := signextend(15, balanceDelta)",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/v4-core/src/types/BeforeSwapDelta.sol",
+    "original_lines": 38,
+    "ported_lines": 32,
+    "added": [
+      "    beforeSwapDelta = BeforeSwapDelta.wrap((int256(deltaSpecified) << 128) | (int256(deltaUnspecified) & 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF));",
+      "        deltaSpecified = int128(BeforeSwapDelta.unwrap(delta) >> 128);",
+      "        deltaUnspecified = int128(BeforeSwapDelta.unwrap(delta) & 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF);"
+    ],
+    "removed": [
+      "    assembly (\"memory-safe\") {",
+      "        beforeSwapDelta := or(shl(128, deltaSpecified), and(sub(shl(128, 1), 1), deltaUnspecified))",
+      "    }",
+      "        assembly (\"memory-safe\") {",
+      "            deltaSpecified := sar(128, delta)",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            deltaUnspecified := signextend(15, delta)",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/v4-core/src/types/Currency.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/v4-core/src/types/PoolId.sol",
+    "original_lines": 17,
+    "ported_lines": 15,
+    "added": [
+      "        bytes memory encoded = abi.encode(poolKey);",
+      "        poolId = PoolId.wrap(keccak256(encoded));"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            // 0xa0 represents the total size of the poolKey struct (5 slots of 32 bytes)",
+      "            poolId := keccak256(poolKey, 0xa0)",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/v4-core/src/types/PoolKey.sol",
+    "original_lines": 22,
+    "ported_lines": 22,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/FeeDistributor.sol",
+    "original_lines": 570,
+    "ported_lines": 570,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IFeeDistributor.sol",
+    "original_lines": 197,
+    "ported_lines": 197,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/ILiquidRegistry.sol",
+    "original_lines": 47,
+    "ported_lines": 47,
+    "added": [],
+    "removed": []
+  }
+]

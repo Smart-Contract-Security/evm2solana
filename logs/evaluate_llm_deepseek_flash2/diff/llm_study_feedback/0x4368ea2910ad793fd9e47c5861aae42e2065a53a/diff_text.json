@@ -1,0 +1,87 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 98,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != msg.sender) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return address(this);"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "src/airdrop/AirdropperV2.sol",
+    "original_lines": 27,
+    "ported_lines": 52,
+    "added": [
+      "contract AirdropperV2 {",
+      "    address private _owner;",
+      "",
+      "    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);",
+      "",
+      "    constructor() {",
+      "        _owner = msg.sender;",
+      "        emit OwnershipTransferred(address(0), msg.sender);",
+      "    }",
+      "",
+      "    modifier onlyOwner() {",
+      "        require(msg.sender == _owner, \"Ownable: caller is not the owner\");",
+      "        _;",
+      "    }",
+      "",
+      "    function owner() public view returns (address) {",
+      "        return _owner;",
+      "    }",
+      "",
+      "    function renounceOwnership() public onlyOwner {",
+      "        emit OwnershipTransferred(_owner, address(0));",
+      "        _owner = address(0);",
+      "    }",
+      "",
+      "    function transferOwnership(address newOwner) public onlyOwner {",
+      "        require(newOwner != address(0), \"Ownable: new owner is the zero address\");",
+      "        emit OwnershipTransferred(_owner, newOwner);",
+      "        _owner = newOwner;",
+      "    }",
+      "        address token,",
+      "                IERC20(token).transferFrom("
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract AirdropperV2 is Ownable {",
+      "    constructor() Ownable(msg.sender) {}",
+      "        IERC20 token,",
+      "        IERC20 tokenContract = token;",
+      "                tokenContract.transferFrom("
+    ]
+  }
+]

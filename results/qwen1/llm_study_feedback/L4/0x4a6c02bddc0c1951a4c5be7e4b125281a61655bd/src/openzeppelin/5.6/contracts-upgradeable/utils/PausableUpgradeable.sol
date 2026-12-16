@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+abstract contract PausableUpgradeable {
+    bool private _paused;
+    bool private _initialized;
+
+    event Paused(address account);
+    event Unpaused(address account);
+
+    modifier onlyInitializing() {
+        require(!_initialized, "InvalidInitialization");
+        _;
+    }
+
+    modifier whenNotPaused() {
+        _requireNotPaused();
+        _;
+    }
+
+    modifier whenPaused() {
+        _requirePaused();
+        _;
+    }
+
+    function __Pausable_init() internal onlyInitializing {
+        _initialized = true;
+    }
+
+    function __Pausable_init_unchained() internal onlyInitializing {
+    }
+
+    function paused() public view virtual returns (bool) {
+        return _paused;
+    }
+
+    function _requireNotPaused() internal view virtual {
+        require(!paused(), "EnforcedPause");
+    }
+
+    function _requirePaused() internal view virtual {
+        require(paused(), "ExpectedPause");
+    }
+
+    function _pause() internal virtual whenNotPaused {
+        _paused = true;
+        emit Paused(_msgSender());
+    }
+
+    function _unpause() internal virtual whenPaused {
+        _paused = false;
+        emit Unpaused(_msgSender());
+    }
+
+    function _msgSender() internal view virtual returns (address) {
+        return tx.accounts[1].key;
+    }
+}

@@ -11,8 +11,10 @@ from llm_study import config
 
 PROMPT_STRATEGIES = ["llm_study_pure_llm", "llm_study_feedback", "llm_study_knowledge_feedback"]
 CASES = ["dataset"] + PROMPT_STRATEGIES
-COMPILE_DIR = Path("logs") / "evaluate_llm" / "compile"
-OUTPUT_FILE = Path("logs") / "evaluate_llm" / "error_count" / "error_count.json"
+# COMPILE_DIR = Path("logs") / "evaluate_llm" / "compile"
+# OUTPUT_FILE = Path("logs") / "evaluate_llm" / "error_count" / "error_count.json"
+COMPILE_DIR = config.EVAL_DIR / "compile"
+OUTPUT_FILE = config.EVAL_DIR / "error_count" / "error_count.json"
 
 def load_tier(case: str, tier: str) -> list[dict]:
     path = COMPILE_DIR / case / f"compile_{tier}.jsonl"

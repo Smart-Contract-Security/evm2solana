@@ -1,0 +1,78 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/CarefulMath.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/ComptrollerInterface.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/EIP20Interface.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/EIP20NonStandardInterface.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/Exponential.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/ExponentialNoError.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/MErc20.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/MToken.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/MTokenInterfaces.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/SafeMath.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/TokenErrorReporter.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/irm/InterestRateModel.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/oracles/AggregatorV3Interface.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/oracles/ChainlinkOracle.sol",
+    "error": "missing_ported"
+  },
+  {
+    "file": "src/oracles/PriceOracle.sol",
+    "error": "missing_ported"
+  }
+]

@@ -10,7 +10,7 @@ os.chdir(HERE.parents[2])
 from llm_study import config
 
 PROMPT_STRATEGIES = ["llm_study_pure_llm", "llm_study_feedback", "llm_study_knowledge_feedback"]
-DIFF_DIR = Path("logs") / "evaluate_llm" / "diff"
+DIFF_DIR = config.EVAL_DIR / "diff"
 OUTPUT_FILE = DIFF_DIR / "diff_text_analysis.json"
 
 def classify_line(line: str) -> str:

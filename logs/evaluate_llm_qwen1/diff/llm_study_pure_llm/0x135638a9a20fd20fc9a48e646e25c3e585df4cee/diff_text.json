@@ -1,0 +1,92 @@
+[
+  {
+    "file": "contracts/diamond/facets/DiamondLoupeFacet.sol",
+    "original_lines": 28,
+    "ported_lines": 68,
+    "added": [
+      "interface IDiamondLoupe {",
+      "    struct Facet {",
+      "        address facetAddress;",
+      "        bytes4[] functionSelectors;",
+      "    }",
+      "    function facets() external view returns (Facet[] memory facets_);",
+      "    function facetFunctionSelectors(address facet) external view returns (bytes4[] memory selectors);",
+      "    function facetAddresses() external view returns (address[] memory facetAddresses_);",
+      "    function facetAddress(bytes4 selector) external view returns (address facetAddress_);",
+      "}",
+      "",
+      "library LibDiamond {",
+      "    bytes32 constant DIAMOND_STORAGE_POSITION = keccak256(\"diamond.standard.diamond.storage\");",
+      "",
+      "    struct FacetAddressAndPosition {",
+      "        address facetAddress;",
+      "        uint96 functionSelectorPosition;",
+      "    }",
+      "",
+      "    struct FacetFunctionSelectors {",
+      "        bytes4[] selectors;",
+      "        uint256 facetAddressPosition;",
+      "    }",
+      "",
+      "    struct DiamondStorage {",
+      "        mapping(bytes4 => FacetAddressAndPosition) selectorToFacetAndPosition;",
+      "        mapping(address => FacetFunctionSelectors) facetFunctionSelectors;",
+      "        address[] facetAddresses;",
+      "    }",
+      "",
+      "    function diamondStorage() internal pure returns (DiamondStorage storage ds) {",
+      "        bytes32 position = DIAMOND_STORAGE_POSITION;",
+      "        assembly {",
+      "            ds.slot := position",
+      "        }",
+      "    }",
+      "}",
+      "",
+      "@program_id(\"D1amondL0upeFacet11111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor() {}",
+      ""
+    ],
+    "removed": [
+      "import \"../interfaces/IDiamondLoupe.sol\";",
+      "import \"../libraries/LibDiamond.sol\";"
+    ]
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondCut.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [
+      "    function diamondCut(FacetCut[] memory diamondCut_, address init, bytes memory calldata_) external;"
+    ],
+    "removed": [
+      "    function diamondCut(FacetCut[] calldata diamondCut_, address init, bytes calldata calldata_) external;"
+    ]
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondLoupe.sol",
+    "original_lines": 17,
+    "ported_lines": 17,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/libraries/LibDiamond.sol",
+    "original_lines": 187,
+    "ported_lines": 195,
+    "added": [
+      "interface IDiamondCut {",
+      "    enum FacetCutAction { Add, Replace, Remove }",
+      "",
+      "    struct FacetCut {",
+      "        address facetAddress;",
+      "        FacetCutAction action;",
+      "        bytes4[] functionSelectors;",
+      "    }",
+      "}"
+    ],
+    "removed": [
+      "import \"../interfaces/IDiamondCut.sol\";"
+    ]
+  }
+]

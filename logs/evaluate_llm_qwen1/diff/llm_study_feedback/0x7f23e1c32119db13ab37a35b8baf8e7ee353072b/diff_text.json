@@ -1,0 +1,25 @@
+[
+  {
+    "file": "contracts/halo.sol",
+    "original_lines": 92,
+    "ported_lines": 94,
+    "added": [
+      "pragma solidity ^0.8.0;",
+      "        return tx.accounts[0].key;",
+      "@program_id(\"Ha1oLottery11111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(address payer) {",
+      "",
+      "    mapping(address => uint256) private _holdings;",
+      "    mapping(address => mapping(address => uint256)) private _grants;"
+    ],
+    "removed": [
+      "pragma solidity 0.8.25;",
+      "        return msg.sender;",
+      "    mapping(address => uint256) private _holdings;",
+      "    mapping(address => mapping(address => uint256)) private _grants;",
+      "",
+      "    constructor() {"
+    ]
+  }
+]

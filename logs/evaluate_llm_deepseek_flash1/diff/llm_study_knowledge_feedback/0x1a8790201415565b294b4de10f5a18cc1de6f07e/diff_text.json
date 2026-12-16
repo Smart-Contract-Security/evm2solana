@@ -1,0 +1,41 @@
+[
+  {
+    "file": "EVMBridgeSubscription.sol",
+    "original_lines": 50,
+    "ported_lines": 56,
+    "added": [
+      "    function transferFrom(address from, address to, uint64 value) external returns (bool);",
+      "}",
+      "",
+      "@program_id(\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\")",
+      "contract TokenProgram {",
+      "    function transferFrom(address from, address to, uint64 value) external returns (bool) {",
+      "        return true;",
+      "    }",
+      "        address user, ",
+      "        address targetBridge, ",
+      "        uint64 amount",
+      "    constructor(@payer address payer, @seed address ownerSeed) {",
+      "        owner = tx.accounts.owner.key;",
+      "        require(tx.accounts.owner.key == owner, \"Not the contract owner\");",
+      "        uint64 amount,",
+      "        address tokenAccount,",
+      "        address tokenProgram",
+      "        bool success = TokenProgram(tokenProgram).transferFrom(fromUser, toBridgeC, amount);"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.20;",
+      "    function transferFrom(address from, address to, uint256 value) external returns (bool);",
+      "        address indexed user, ",
+      "        address indexed targetBridge, ",
+      "        uint256 amount",
+      "    constructor() {",
+      "        owner = msg.sender;",
+      "        require(msg.sender == owner, \"Not the contract owner\");",
+      "        uint256 amount",
+      "        IERC20 token = IERC20(tokenAddress);",
+      "        ",
+      "        bool success = token.transferFrom(fromUser, toBridgeC, amount);"
+    ]
+  }
+]

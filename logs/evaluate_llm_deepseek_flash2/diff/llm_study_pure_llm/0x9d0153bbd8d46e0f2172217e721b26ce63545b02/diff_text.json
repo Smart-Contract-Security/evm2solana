@@ -1,0 +1,16 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 44,
+    "ported_lines": 45,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      "    function balanceOf(address owner) public view returns(uint) {",
+      "        emit Transfer(msg.sender, to, value);"
+    ],
+    "removed": [
+      "    function balanceOf(address owner) public returns(uint) {",
+      "       emit Transfer(msg.sender, to, value);"
+    ]
+  }
+]

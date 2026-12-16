@@ -1,0 +1,17 @@
+[
+  {
+    "file": "MyToken.sol",
+    "original_lines": 51,
+    "ported_lines": 53,
+    "added": [
+      "",
+      "import \"solana-contracts/SolanaAccounts.sol\";",
+      "        require(to != address(0), \"Invalid recipient\");",
+      "        require(value <= allowance[from][msg.sender], \"Insufficient allowance\");"
+    ],
+    "removed": [
+      "        require(to != address(0), \"Invalid address\");",
+      "        require(value <= allowance[from][msg.sender], \"Allowance exceeded\");"
+    ]
+  }
+]

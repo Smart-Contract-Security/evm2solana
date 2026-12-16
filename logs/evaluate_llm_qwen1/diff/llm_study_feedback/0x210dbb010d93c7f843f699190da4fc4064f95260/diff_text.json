@@ -1,0 +1,30 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 49,
+    "added": [
+      "@program_id(\"SessionKeyManager111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    function addSessionKey(address payer, address sessionKey, uint256 expiry) public {",
+      "        address sender = payer;",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        key.user = sender;",
+      "        emit SessionKeyAdded(sender, sessionKey, expiry);",
+      "    function revokeSessionKey(address sender) public {",
+      "        SessionKey storage key = sessionKeys[sender];",
+      "        emit SessionKeyRevoked(sender, key.sessionKey);"
+    ],
+    "removed": [
+      "// OneBalance Session Key Manager Contract",
+      "// Part of the OneBalance Framework for managing session keys",
+      "    function addSessionKey(address sessionKey, uint256 expiry) public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        key.user = msg.sender;",
+      "        emit SessionKeyAdded(msg.sender, sessionKey, expiry);",
+      "    function revokeSessionKey() public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        emit SessionKeyRevoked(msg.sender, key.sessionKey);"
+    ]
+  }
+]

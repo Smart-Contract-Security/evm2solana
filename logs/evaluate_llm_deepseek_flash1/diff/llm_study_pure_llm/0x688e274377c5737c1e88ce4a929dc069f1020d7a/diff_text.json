@@ -1,0 +1,195 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 14,
+    "ported_lines": 14,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "original_lines": 52,
+    "ported_lines": 53,
+    "added": [
+      "            // solang: use inline assembly for mulmod and mul"
+    ],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol",
+    "original_lines": 177,
+    "ported_lines": 177,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+    "original_lines": 16,
+    "ported_lines": 16,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+    "original_lines": 148,
+    "ported_lines": 148,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 167,
+    "ported_lines": 167,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/LowLevelCall.sol",
+    "original_lines": 127,
+    "ported_lines": 127,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 143,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/base/CoreAccess.sol",
+    "original_lines": 55,
+    "ported_lines": 55,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IFeeManager.sol",
+    "original_lines": 30,
+    "ported_lines": 30,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IShareToken.sol",
+    "original_lines": 18,
+    "ported_lines": 31,
+    "added": [
+      "interface IERC165 {",
+      "    function supportsInterface(bytes4 interfaceId) external view returns (bool);",
+      "}",
+      "",
+      "interface IERC20 {",
+      "    event Transfer(address indexed from, address indexed to, uint256 value);",
+      "    event Approval(address indexed owner, address indexed spender, uint256 value);",
+      "",
+      "    function totalSupply() external view returns (uint256);",
+      "    function balanceOf(address account) external view returns (uint256);",
+      "    function transfer(address to, uint256 amount) external returns (bool);",
+      "    function allowance(address owner, address spender) external view returns (uint256);",
+      "    function approve(address spender, uint256 amount) external returns (bool);",
+      "    function transferFrom(address from, address to, uint256 amount) external returns (bool);",
+      "}"
+    ],
+    "removed": [
+      "import {IERC165} from \"@openzeppelin/contracts/utils/introspection/IERC165.sol\";",
+      "import {IERC20} from \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";"
+    ]
+  },
+  {
+    "file": "src/interfaces/IVaultAuthority.sol",
+    "original_lines": 14,
+    "ported_lines": 14,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/libraries/FixedPoint.sol",
+    "original_lines": 27,
+    "ported_lines": 58,
+    "added": [
+      "        // Full precision multiplication and division",
+      "        require(denominator != 0, \"Division by zero\");",
+      "        uint256 prod0;",
+      "        uint256 prod1;",
+      "        assembly {",
+      "            let mm := mulmod(x, y, not(0))",
+      "            prod0 := mul(x, y)",
+      "            prod1 := sub(sub(mm, prod0), lt(mm, prod0))",
+      "        }",
+      "        if (prod1 == 0) {",
+      "            return prod0 / denominator;",
+      "        }",
+      "        require(denominator > prod1, \"overflow\");",
+      "        uint256 remainder;",
+      "        assembly {",
+      "            remainder := mulmod(x, y, denominator)",
+      "            prod1 := sub(prod1, gt(remainder, prod0))",
+      "            prod0 := sub(prod0, remainder)",
+      "        }",
+      "        uint256 twos = denominator & (~denominator + 1);",
+      "        assembly {",
+      "            denominator := div(denominator, twos)",
+      "            prod0 := div(prod0, twos)",
+      "            twos := add(div(sub(0, twos), twos), 1)",
+      "        }",
+      "        prod0 |= prod1 * twos;",
+      "        uint256 inverse = (3 * denominator) ^ 2;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        inverse *= 2 - denominator * inverse;",
+      "        return prod0 * inverse;"
+    ],
+    "removed": [
+      "",
+      "import { Math } from \"@openzeppelin/contracts/utils/math/Math.sol\";",
+      "        return Math.mulDiv(x, y, denominator);"
+    ]
+  },
+  {
+    "file": "src/libraries/Roles.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/modules/FeeManager.sol",
+    "original_lines": 255,
+    "ported_lines": 255,
+    "added": [],
+    "removed": []
+  }
+]

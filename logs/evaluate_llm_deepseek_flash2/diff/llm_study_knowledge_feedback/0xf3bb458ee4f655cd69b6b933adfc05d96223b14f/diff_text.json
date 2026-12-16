@@ -1,0 +1,37 @@
+[
+  {
+    "file": "CutiesStaking.sol",
+    "original_lines": 235,
+    "ported_lines": 237,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        require(tx.accounts.dataAccount.owner == owner, \"not owner\");",
+      "        owner = tx.accounts.dataAccount.owner;",
+      "        emit OwnershipTransferred(address(0), tx.accounts.dataAccount.owner);",
+      "            IERC721(collection).safeTransferFrom(tx.accounts.dataAccount.owner, address(this), tokenId);",
+      "            stakes[collection][tokenId] = Stake({owner: tx.accounts.dataAccount.owner, stakedAt: nowTs});",
+      "            uint256[] storage list = _userTokens[tx.accounts.dataAccount.owner][collection];",
+      "            _userTokenIndex[tx.accounts.dataAccount.owner][collection][tokenId] = list.length; // 1-based",
+      "            emit Staked(tx.accounts.dataAccount.owner, collection, tokenId, nowTs);",
+      "            require(s.owner == tx.accounts.dataAccount.owner, \"not staker\");",
+      "            _removeFromUserList(tx.accounts.dataAccount.owner, collection, tokenId);",
+      "            IERC721(collection).safeTransferFrom(address(this), tx.accounts.dataAccount.owner, tokenId);",
+      "            emit Unstaked(tx.accounts.dataAccount.owner, collection, tokenId, uint64(block.timestamp));"
+    ],
+    "removed": [
+      "        require(msg.sender == owner, \"not owner\");",
+      "        owner = msg.sender;",
+      "        emit OwnershipTransferred(address(0), msg.sender);",
+      "            IERC721(collection).safeTransferFrom(msg.sender, address(this), tokenId);",
+      "            stakes[collection][tokenId] = Stake({owner: msg.sender, stakedAt: nowTs});",
+      "            uint256[] storage list = _userTokens[msg.sender][collection];",
+      "            _userTokenIndex[msg.sender][collection][tokenId] = list.length; // 1-based",
+      "            emit Staked(msg.sender, collection, tokenId, nowTs);",
+      "            require(s.owner == msg.sender, \"not staker\");",
+      "            _removeFromUserList(msg.sender, collection, tokenId);",
+      "            IERC721(collection).safeTransferFrom(address(this), msg.sender, tokenId);",
+      "            emit Unstaked(msg.sender, collection, tokenId, uint64(block.timestamp));"
+    ]
+  }
+]

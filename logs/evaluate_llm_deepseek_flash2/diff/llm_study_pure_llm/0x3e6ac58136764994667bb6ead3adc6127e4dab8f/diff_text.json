@@ -1,0 +1,51 @@
+[
+  {
+    "file": "lib/euler-price-oracle/lib/solady/src/utils/FixedPointMathLib.sol",
+    "original_lines": 1075,
+    "ported_lines": 1075,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/euler-price-oracle/src/adapter/BaseAdapter.sol",
+    "original_lines": 46,
+    "ported_lines": 46,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/euler-price-oracle/src/adapter/CrossAdapter.sol",
+    "original_lines": 63,
+    "ported_lines": 63,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/euler-price-oracle/src/interfaces/IPriceOracle.sol",
+    "original_lines": 30,
+    "ported_lines": 30,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/euler-price-oracle/src/lib/Errors.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/euler-price-oracle/src/lib/ScaleUtils.sol",
+    "original_lines": 78,
+    "ported_lines": 78,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/forge-std/src/interfaces/IERC20.sol",
+    "original_lines": 43,
+    "ported_lines": 43,
+    "added": [],
+    "removed": []
+  }
+]

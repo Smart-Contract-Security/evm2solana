@@ -1,0 +1,21 @@
+[
+  {
+    "file": "QUBY.sol",
+    "original_lines": 305,
+    "ported_lines": 303,
+    "added": [
+      "@program_id(\"QUBYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\")",
+      "    @payer(payer)",
+      "    constructor (address payer) {",
+      "        return false;"
+    ],
+    "removed": [
+      "    constructor () {",
+      "        uint256 size;",
+      "        assembly {",
+      "            size := extcodesize(account)",
+      "        }",
+      "        return size > 0;"
+    ]
+  }
+]

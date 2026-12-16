@@ -1,0 +1,175 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 280,
+    "ported_lines": 280,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 138,
+    "added": [
+      "        r.value = address(0);",
+      "        // Solang: storage slots are not supported; use a mapping-based approach",
+      "        // This function is a no-op placeholder that returns a storage reference",
+      "        // In Solana, storage is account-based, so this pattern is not applicable.",
+      "        // The caller must handle storage manually.",
+      "        return r;",
+      "        r.value = false;",
+      "        return r;",
+      "        r.value = bytes32(0);",
+      "        return r;",
+      "        r.value = 0;",
+      "        return r;",
+      "        r.value = 0;",
+      "        return r;",
+      "        r.value = \"\";",
+      "        return r;",
+      "        r.value = store;",
+      "        return r;",
+      "        r.value = \"\";",
+      "        return r;",
+      "        r.value = store;",
+      "        return r;"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/protocol/IProtocolRegistry.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/protocol/ProtocolPhase.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/token/IHatToken.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/util/Errors.sol",
+    "original_lines": 24,
+    "ported_lines": 24,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/vault/IPrizeVault.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [
+      "    function receivePrizeShare(uint64 hatAmount) external;",
+      "    function claimEmission(address to, uint64 amount) external;",
+      "    function prizePoolBalance() external view returns (uint64);",
+      "    function stageEmissionRemaining(uint64 stageId) external view returns (uint64);"
+    ],
+    "removed": [
+      "    function receivePrizeShare(uint256 hatAmount) external;",
+      "    function claimEmission(address to, uint256 amount) external;",
+      "    function prizePoolBalance() external view returns (uint256);",
+      "    function stageEmissionRemaining(uint256 stageId) external view returns (uint256);"
+    ]
+  },
+  {
+    "file": "src/vault/PrizeVault.sol",
+    "original_lines": 188,
+    "ported_lines": 188,
+    "added": [],
+    "removed": []
+  }
+]

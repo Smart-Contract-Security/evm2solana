@@ -1,0 +1,14 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 345,
+    "ported_lines": 341,
+    "added": [],
+    "removed": [
+      "    // function balanceOf(address account) public view override returns (uint256) {",
+      "    //     return _balances[account];",
+      "    // }",
+      ""
+    ]
+  }
+]

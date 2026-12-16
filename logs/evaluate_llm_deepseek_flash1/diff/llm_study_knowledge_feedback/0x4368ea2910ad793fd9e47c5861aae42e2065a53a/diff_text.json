@@ -1,0 +1,139 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 86,
+    "added": [
+      "abstract contract Ownable {",
+      "            revert(\"OwnableInvalidOwner\");",
+      "        if (owner() != tx.accounts.signer.key) {",
+      "            revert(\"OwnableUnauthorizedAccount\");",
+      "            revert(\"OwnableInvalidOwner\");"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "",
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "",
+      "    /**",
+      "     * @dev The caller account is not authorized to perform an operation.",
+      "     */",
+      "    error OwnableUnauthorizedAccount(address account);",
+      "",
+      "    /**",
+      "     * @dev The owner is not a valid owner account. (eg. `address(0)`)",
+      "     */",
+      "    error OwnableInvalidOwner(address owner);",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "            revert OwnableInvalidOwner(address(0));"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 77,
+    "added": [
+      "    event Transfer(address indexed from, address indexed to, uint64 value);",
+      "    event Approval(address indexed owner, address indexed spender, uint64 value);",
+      "    function totalSupply() external view returns (uint64);",
+      "    function balanceOf(address account) external view returns (uint64);",
+      "    function transfer(address to, uint64 value) external returns (bool);",
+      "    function allowance(address owner, address spender) external view returns (uint64);",
+      "    function approve(address spender, uint64 value) external returns (bool);",
+      "    function transferFrom(address from, address to, uint64 value) external returns (bool);"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "    event Transfer(address indexed from, address indexed to, uint256 value);",
+      "    event Approval(address indexed owner, address indexed spender, uint256 value);",
+      "    function totalSupply() external view returns (uint256);",
+      "    function balanceOf(address account) external view returns (uint256);",
+      "    function transfer(address to, uint256 value) external returns (bool);",
+      "    function allowance(address owner, address spender) external view returns (uint256);",
+      "    function approve(address spender, uint256 value) external returns (bool);",
+      "    function transferFrom(address from, address to, uint256 value) external returns (bool);"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 26,
+    "added": [
+      "        return tx.accounts.signer.key;",
+      "    function _msgData() internal view virtual returns (bytes) {",
+      "    function _contextSuffixLength() internal view virtual returns (uint64) {"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "        return msg.sender;",
+      "    function _msgData() internal view virtual returns (bytes calldata) {",
+      "    function _contextSuffixLength() internal view virtual returns (uint256) {"
+    ]
+  },
+  {
+    "file": "src/airdrop/AirdropperV2.sol",
+    "original_lines": 27,
+    "ported_lines": 52,
+    "added": [
+      "import \"solana\";",
+      "contract AirdropperV2 {",
+      "    address private _owner;",
+      "",
+      "    constructor(address owner) {",
+      "        _owner = owner;",
+      "    }",
+      "",
+      "    modifier onlyOwner() {",
+      "        require(tx.accounts.signer.key == _owner, \"Ownable: caller is not the owner\");",
+      "        _;",
+      "    }",
+      "        address token,",
+      "        uint64[] calldata amounts",
+      "        uint64 length = uint64(recipients.length);",
+      "        address tokenContract = token;",
+      "            for (uint64 i = 0; i < length; i++) {",
+      "                // Transfer tokens from signer to recipient",
+      "                // This requires the token program to be called",
+      "                // For SPL tokens, we need to use the token program",
+      "                // The actual transfer would need to be done via the SPL token program",
+      "                // This is a simplified version that would need the token program account",
+      "                require(",
+      "                    tx.accounts.tokenProgram.key == address(0),",
+      "                    \"Token program not provided\"",
+      "",
+      "    function owner() public view returns (address) {",
+      "        return _owner;",
+      "    }",
+      "",
+      "    function transferOwnership(address newOwner) public onlyOwner {",
+      "        require(newOwner != address(0), \"Ownable: new owner is the zero address\");",
+      "        _owner = newOwner;",
+      "    }",
+      "",
+      "    function renounceOwnership() public onlyOwner {",
+      "        _owner = address(0);",
+      "    }"
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/token/ERC20/IERC20.sol\";",
+      "import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "contract AirdropperV2 is Ownable {",
+      "    constructor() Ownable(msg.sender) {}",
+      "        IERC20 token,",
+      "        uint256[] calldata amounts",
+      "        uint256 length = recipients.length;",
+      "        IERC20 tokenContract = token;",
+      "            for (uint256 i = 0; i < length; i++) {",
+      "                tokenContract.transferFrom(",
+      "                    msg.sender,",
+      "                    recipients[i],",
+      "                    amounts[i]"
+    ]
+  }
+]

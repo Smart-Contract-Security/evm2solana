@@ -1,0 +1,242 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol",
+    "original_lines": 67,
+    "ported_lines": 67,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 75,
+    "added": [
+      "interface IERC20 {",
+      "    /**",
+      "     * @dev Returns the amount of tokens in existence.",
+      "     */",
+      "    function totalSupply() external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Returns the amount of tokens owned by `account`.",
+      "     */",
+      "    function balanceOf(address account) external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Moves `amount` tokens from the caller's account to `to`.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * Emits a {Transfer} event.",
+      "     */",
+      "    function transfer(address to, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Returns the remaining number of tokens that `spender` will be",
+      "     * allowed to spend on behalf of `owner` through {transferFrom}. This is",
+      "     * zero by default.",
+      "     *",
+      "     * This value changes when {approve} or {transferFrom} are called.",
+      "     */",
+      "    function allowance(address owner, address spender) external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Sets `amount` as the allowance of `spender` over the caller's tokens.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * IMPORTANT: Beware that changing an allowance with this method brings the risk",
+      "     * that someone may use both the old and the new allowance by unfortunate",
+      "     * transaction ordering. One possible solution to mitigate this race",
+      "     * condition is to first reduce the spender's allowance to 0 and set the",
+      "     * desired value afterwards:",
+      "     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729",
+      "     *",
+      "     * Emits an {Approval} event.",
+      "     */",
+      "    function approve(address spender, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Moves `amount` tokens from `from` to `to` using the",
+      "     * allowance mechanism. `amount` is then deducted from the caller's",
+      "     * allowance.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * Emits a {Transfer} event.",
+      "     */",
+      "    function transferFrom(address from, address to, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Emitted when `value` tokens are moved from one account (`from`) to",
+      "     * another (`to`).",
+      "     *",
+      "     * Note that `value` may be zero.",
+      "     */",
+      "    event Transfer(address indexed from, address indexed to, uint256 value);",
+      "",
+      "    /**",
+      "     * @dev Emitted when the allowance of a `spender` for an `owner` is set by",
+      "     * a call to {approve}. `value` is the new allowance.",
+      "     */",
+      "    event Approval(address indexed owner, address indexed spender, uint256 value);",
+      "}"
+    ],
+    "removed": [
+      "import {IERC20} from \"../token/ERC20/IERC20.sol\";"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+    "original_lines": 121,
+    "ported_lines": 121,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 199,
+    "ported_lines": 199,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+    "original_lines": 135,
+    "ported_lines": 135,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 150,
+    "ported_lines": 150,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "original_lines": 1162,
+    "ported_lines": 1160,
+    "added": [
+      "        u = b ? 1 : 0;"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            u := iszero(iszero(b))",
+      "        }"
+    ]
+  },
+  {
+    "file": "src/base/AllocationLib.sol",
+    "original_lines": 44,
+    "ported_lines": 44,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/base/MembershipDiscount.sol",
+    "original_lines": 41,
+    "ported_lines": 41,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/base/Timelocked.sol",
+    "original_lines": 196,
+    "ported_lines": 196,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/core/LaunchFactory.sol",
+    "original_lines": 651,
+    "ported_lines": 651,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IBoardwalkToken.sol",
+    "original_lines": 56,
+    "ported_lines": 56,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IFeeDistributor.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/ILPStaking.sol",
+    "original_lines": 62,
+    "ported_lines": 62,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IPresaleManager.sol",
+    "original_lines": 63,
+    "ported_lines": 63,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IVestingStream.sol",
+    "original_lines": 46,
+    "ported_lines": 46,
+    "added": [],
+    "removed": []
+  }
+]

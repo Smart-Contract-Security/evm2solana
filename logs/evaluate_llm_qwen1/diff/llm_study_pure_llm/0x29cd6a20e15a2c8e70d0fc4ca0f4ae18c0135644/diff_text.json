@@ -1,0 +1,36 @@
+[
+  {
+    "file": "Honkler.sol",
+    "original_lines": 399,
+    "ported_lines": 386,
+    "added": [
+      "",
+      "    function _msgData() internal view virtual returns (bytes memory) {",
+      "",
+      "@program_id(\"HonklerProgram111111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(address router, address payer) ERC20(\"Clown Pepe\", \"HONKLER\", TOTAL_SYOLYT) {"
+    ],
+    "removed": [
+      "/**",
+      "https://t.me/ClownPepe_HONKLER",
+      "https://twitter.com/HONKLER_ETH",
+      "*/",
+      "",
+      "    function _msgData() internal view virtual returns (bytes calldata) {",
+      "        this; // silence state mutability warning without generating bytecode - see https://github.com/ethereum/solidity/issues/2691",
+      "pragma solidity ^0.8.0;",
+      "",
+      "",
+      "",
+      "pragma solidity ^0.8.0;",
+      "",
+      "// File: @openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "pragma solidity ^0.8.0;",
+      "pragma solidity ^0.8.0;",
+      "",
+      "",
+      "    constructor(address router) ERC20(\"Clown Pepe\", \"HONKLER\", TOTAL_SYOLYT) {"
+    ]
+  }
+]

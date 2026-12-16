@@ -1,0 +1,48 @@
+[
+  {
+    "file": "MockUSDT_ERC20.sol",
+    "original_lines": 182,
+    "ported_lines": 183,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        require(tx.accounts.dataAccount.owner == owner, \"USDT: caller is not the owner\");",
+      "    constructor(@Payer address payer, address ownerAddress) {",
+      "        owner = ownerAddress;",
+      "        balanceOf[ownerAddress] = initialSupply;",
+      "        emit Transfer(address(0), ownerAddress, initialSupply);",
+      "        notBlackListed(tx.accounts.dataAccount.owner) ",
+      "        require(balanceOf[tx.accounts.dataAccount.owner] >= _value, \"USDT: insufficient balance\");",
+      "        balanceOf[tx.accounts.dataAccount.owner] -= _value;",
+      "        emit Transfer(tx.accounts.dataAccount.owner, _to, _value);",
+      "        allowance[tx.accounts.dataAccount.owner][_spender] = _value;",
+      "        emit Approval(tx.accounts.dataAccount.owner, _spender, _value);",
+      "        notBlackListed(tx.accounts.dataAccount.owner) ",
+      "        require(allowance[_from][tx.accounts.dataAccount.owner] >= _value, \"USDT: insufficient allowance\");",
+      "        allowance[_from][tx.accounts.dataAccount.owner] -= _value;",
+      "        // External calls require explicit account declarations",
+      "        // This function is simplified for Solana - token withdrawal would need SPL token handling",
+      "        require(_amount > 0, \"USDT: amount must be > 0\");"
+    ],
+    "removed": [
+      "        require(msg.sender == owner, \"USDT: caller is not the owner\");",
+      "    constructor() {",
+      "        owner = msg.sender;",
+      "        balanceOf[msg.sender] = initialSupply;",
+      "        emit Transfer(address(0), msg.sender, initialSupply);",
+      "        notBlackListed(msg.sender) ",
+      "        require(balanceOf[msg.sender] >= _value, \"USDT: insufficient balance\");",
+      "        balanceOf[msg.sender] -= _value;",
+      "        emit Transfer(msg.sender, _to, _value);",
+      "        allowance[msg.sender][_spender] = _value;",
+      "        emit Approval(msg.sender, _spender, _value);",
+      "        notBlackListed(msg.sender) ",
+      "        require(allowance[_from][msg.sender] >= _value, \"USDT: insufficient allowance\");",
+      "        allowance[_from][msg.sender] -= _value;",
+      "        (bool success, ) = _token.call(",
+      "            abi.encodeWithSignature(\"transfer(address,uint256)\", owner, _amount)",
+      "        );",
+      "        require(success, \"USDT: withdraw failed\");"
+    ]
+  }
+]

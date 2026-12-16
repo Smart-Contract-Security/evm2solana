@@ -1,0 +1,58 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 104,
+    "added": [
+      "abstract contract Context {",
+      "    function _msgSender() internal view virtual returns (address) {",
+      "        return msg.sender;",
+      "    }",
+      "}"
+    ],
+    "removed": [
+      "import {Context} from \"../utils/Context.sol\";"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "    function _msgData() internal view virtual returns (bytes memory) {"
+    ],
+    "removed": [
+      "    function _msgData() internal view virtual returns (bytes calldata) {"
+    ]
+  },
+  {
+    "file": "contracts/core/MerchantRegistry.sol",
+    "original_lines": 68,
+    "ported_lines": 81,
+    "added": [
+      "@program_id(\"MerchantRegistry1111111111111111111111111111111\")",
+      "contract MerchantRegistry {",
+      "    address private _owner;",
+      "    error NotOwner();",
+      "    modifier onlyOwner() {",
+      "        if (msg.sender != _owner) revert NotOwner();",
+      "        _;",
+      "    }",
+      "",
+      "    @payer(payer)",
+      "    constructor(address payer) {",
+      "        _owner = msg.sender;",
+      "    }",
+      "",
+      "    function owner() external view returns (address) {",
+      "        return _owner;",
+      "    }"
+    ],
+    "removed": [
+      "import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "",
+      "contract MerchantRegistry is Ownable {",
+      "    constructor() Ownable(msg.sender) {}"
+    ]
+  }
+]

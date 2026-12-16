@@ -1,0 +1,165 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 78,
+    "ported_lines": 78,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "original_lines": 60,
+    "ported_lines": 60,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 143,
+    "ported_lines": 143,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 244,
+    "ported_lines": 244,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/CarefulMath.sol",
+    "original_lines": 89,
+    "ported_lines": 89,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/ComptrollerInterface.sol",
+    "original_lines": 133,
+    "ported_lines": 133,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/EIP20Interface.sol",
+    "original_lines": 80,
+    "ported_lines": 80,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/EIP20NonStandardInterface.sol",
+    "original_lines": 80,
+    "ported_lines": 80,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/Exponential.sol",
+    "original_lines": 233,
+    "ported_lines": 233,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/ExponentialNoError.sol",
+    "original_lines": 265,
+    "ported_lines": 265,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/MErc20.sol",
+    "original_lines": 295,
+    "ported_lines": 295,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/MToken.sol",
+    "original_lines": 2222,
+    "ported_lines": 2222,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/MTokenInterfaces.sol",
+    "original_lines": 316,
+    "ported_lines": 316,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/SafeMath.sol",
+    "original_lines": 207,
+    "ported_lines": 207,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/TokenErrorReporter.sol",
+    "original_lines": 220,
+    "ported_lines": 194,
+    "added": [
+      "        MARKET_NOT_ENTERED,"
+    ],
+    "removed": [
+      "        MARKET_NOT_ENTERED, // no longer possible",
+      "    /**",
+      "     * @dev `error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary",
+      "     * contract-specific code that enables us to report opaque error codes from upgradeable contracts.",
+      "     **/",
+      "    /**",
+      "     * @dev use this when reporting a known error from the money market or a non-upgradeable collaborator",
+      "     */",
+      "    /**",
+      "     * @dev use this when reporting an opaque error from an upgradeable collaborator contract",
+      "     */",
+      "    /*",
+      "     * Note: FailureInfo (but not Error) is kept in alphabetical order",
+      "     *       This is because FailureInfo grows significantly faster, and",
+      "     *       the order of Error has some meaning, while the order of FailureInfo",
+      "     *       is entirely arbitrary.",
+      "     */",
+      "    /**",
+      "     * @dev `error` corresponds to enum Error; `info` corresponds to enum FailureInfo, and `detail` is an arbitrary",
+      "     * contract-specific code that enables us to report opaque error codes from upgradeable contracts.",
+      "     **/",
+      "    /**",
+      "     * @dev use this when reporting a known error from the money market or a non-upgradeable collaborator",
+      "     */",
+      "    /**",
+      "     * @dev use this when reporting an opaque error from an upgradeable collaborator contract",
+      "     */"
+    ]
+  },
+  {
+    "file": "src/irm/InterestRateModel.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/oracles/AggregatorV3Interface.sol",
+    "original_lines": 45,
+    "ported_lines": 45,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/oracles/ChainlinkOracle.sol",
+    "original_lines": 180,
+    "ported_lines": 180,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/oracles/PriceOracle.sol",
+    "original_lines": 19,
+    "ported_lines": 19,
+    "added": [],
+    "removed": []
+  }
+]

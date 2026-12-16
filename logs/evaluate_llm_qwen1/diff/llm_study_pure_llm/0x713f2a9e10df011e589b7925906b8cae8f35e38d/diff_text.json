@@ -1,0 +1,12 @@
+[
+  {
+    "file": "MyToken.sol",
+    "original_lines": 51,
+    "ported_lines": 53,
+    "added": [
+      "@program_id(\"MyToken11111111111111111111111111111111111\")",
+      "    @payer(payer)"
+    ],
+    "removed": []
+  }
+]

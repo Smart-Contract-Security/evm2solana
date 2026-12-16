@@ -1,0 +1,12 @@
+[
+  {
+    "file": "OneBalanceResourceLockManager.sol",
+    "original_lines": 56,
+    "ported_lines": 58,
+    "added": [
+      "@program_id(\"11111111111111111111111111111111\")",
+      "    @payer(payer)"
+    ],
+    "removed": []
+  }
+]

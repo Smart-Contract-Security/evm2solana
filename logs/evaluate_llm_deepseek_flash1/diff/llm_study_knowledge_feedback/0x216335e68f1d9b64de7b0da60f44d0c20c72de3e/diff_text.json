@@ -1,0 +1,50 @@
+[
+  {
+    "file": "Zenieth.sol",
+    "original_lines": 304,
+    "ported_lines": 293,
+    "added": [
+      "        return tx.accounts.dataAccount.key;",
+      "    // Uniswap V4 mainnet addresses - placeholder addresses for Solana",
+      "    address constant POSITION_MANAGER = address(0x01);",
+      "    address constant POOL_MANAGER     = address(0x02);",
+      "    address constant UNIVERSAL_ROUTER = address(0x03);",
+      "    address constant PERMIT2          = address(0x04);",
+      "        _balances[tx.accounts.dataAccount.key] = supply_;",
+      "        emit Transfer(address(0), tx.accounts.dataAccount.key, supply_);",
+      "        _allowances[tx.accounts.dataAccount.key][spender] = amount;",
+      "        emit Approval(tx.accounts.dataAccount.key, spender, amount);",
+      "        _transfer(tx.accounts.dataAccount.key, to, amount);",
+      "        uint256 a = _allowances[from][tx.accounts.dataAccount.key];",
+      "        if (a != type(uint256).max) _allowances[from][tx.accounts.dataAccount.key] = a - amount;",
+      "}"
+    ],
+    "removed": [
+      "",
+      "pragma solidity ^0.8.20;",
+      "",
+      "        return msg.sender;",
+      "interface IPermit2 {",
+      "    function approve(address token, address spender, uint160 amount, uint48 expiration) external;",
+      "}",
+      "",
+      "    // Uniswap V4 mainnet addresses",
+      "    address constant POSITION_MANAGER = 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e;",
+      "    address constant POOL_MANAGER     = 0x000000000004444c5dc75cB358380D2e3dE08A90;",
+      "    address constant UNIVERSAL_ROUTER = 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af;",
+      "    address constant PERMIT2          = 0x000000000022D473030F116dDEE9F6B43aC78BA3;",
+      "        _balances[msg.sender] = supply_;",
+      "        emit Transfer(address(0), msg.sender, supply_);",
+      "        _allowances[msg.sender][spender] = amount;",
+      "        emit Approval(msg.sender, spender, amount);",
+      "        _transfer(msg.sender, to, amount);",
+      "        uint256 a = _allowances[from][msg.sender];",
+      "        if (a != type(uint256).max) _allowances[from][msg.sender] = a - amount;",
+      "        IPermit2(PERMIT2).approve(address(this), POSITION_MANAGER, type(uint160).max, type(uint48).max);",
+      "        IPositionManager(POSITION_MANAGER).multicall(calls);",
+      "",
+      "    receive() external payable {}",
+      "}"
+    ]
+  }
+]

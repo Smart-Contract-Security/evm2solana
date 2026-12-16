@@ -1,0 +1,20 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 44,
+    "ported_lines": 47,
+    "added": [
+      "@program_id(\"Token111111111111111111111111111111111111111\")",
+      "    @payer(payer)",
+      "    constructor(address payer) {",
+      "    function balanceOf(address owner) public view returns(uint) {",
+      "        emit Transfer(msg.sender, to, value);",
+      "        allowance[from][msg.sender] -= value;"
+    ],
+    "removed": [
+      "    constructor() {",
+      "    function balanceOf(address owner) public returns(uint) {",
+      "       emit Transfer(msg.sender, to, value);"
+    ]
+  }
+]

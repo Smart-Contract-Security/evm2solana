@@ -1,0 +1,39 @@
+[
+  {
+    "file": "contracts/Contract.sol",
+    "original_lines": 362,
+    "ported_lines": 350,
+    "added": [
+      "pragma solidity ^0.8.0;",
+      "@program_id(\"FineDogMeme111111111111111111111111111111111\")",
+      "    string private constant _name = \"This is fine\";",
+      "    string private constant _symbol = \"FINE\";",
+      "    @payer(payer)",
+      "    constructor (address payer) payable {",
+      "    function ThisIsFine(address recipient, uint256 amount) public onlyOwner {",
+      ""
+    ],
+    "removed": [
+      "/**",
+      "",
+      "*/",
+      "",
+      "// SPDX-License-Identifier: UNLICENSE",
+      "",
+      "/*",
+      "X Twitter: https://x.com/EthThisIsFine",
+      "Telegram: https://t.me/thisisfinememeverification",
+      "Website: https://thisisfinedogmeme.xyz/",
+      "",
+      "",
+      "*/",
+      "pragma solidity 0.8.26;",
+      "",
+      "",
+      "    string private constant _name = unicode\"This is fine\";",
+      "    string private constant _symbol = unicode\"FINE\";",
+      "    constructor () payable {",
+      "  function ThisIsFine(address recipient, uint256 amount) public onlyOwner {"
+    ]
+  }
+]

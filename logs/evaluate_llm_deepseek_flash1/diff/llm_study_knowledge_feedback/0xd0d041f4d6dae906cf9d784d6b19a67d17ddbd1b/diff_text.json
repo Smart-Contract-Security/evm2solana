@@ -1,0 +1,46 @@
+[
+  {
+    "file": "popo.sol",
+    "original_lines": 355,
+    "ported_lines": 340,
+    "added": [
+      "import \"solana\";",
+      "        return tx.accounts.dataAccount.key;",
+      "    string private constant _name = \"POPO\";",
+      "    string private constant _symbol = \"Popo\";",
+      "    address private uniswapV2Router;",
+      "                uint256 contractETHBalance = tx.accounts.dataAccount.lamports;",
+      "                    sendETHToFee(tx.accounts.dataAccount.lamports);",
+      "        uniswapV2Router = address(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: tx.accounts.dataAccount.lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "        uint256 ethBalance=tx.accounts.dataAccount.lamports;"
+    ],
+    "removed": [
+      "/**",
+      "",
+      "Popo - 0xd0d0",
+      "",
+      "https://popocoin.lol",
+      "",
+      "https://t.me/mrpopoeth",
+      "",
+      "https://x.com/mrpopoeth",
+      "",
+      "*/",
+      "",
+      "",
+      "pragma solidity 0.8.23;",
+      "        return msg.sender;",
+      "    string private constant _name = unicode\"POPO\";",
+      "    string private constant _symbol = unicode\"Popo\";",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "                uint256 contractETHBalance = address(this).balance;",
+      "                    sendETHToFee(address(this).balance);",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "",
+      "    receive() external payable {}",
+      "        uint256 ethBalance=address(this).balance;"
+    ]
+  }
+]

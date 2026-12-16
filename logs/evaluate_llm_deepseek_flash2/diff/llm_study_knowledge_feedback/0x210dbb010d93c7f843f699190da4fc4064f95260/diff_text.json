@@ -1,0 +1,38 @@
+[
+  {
+    "file": "SessionKeyManager.sol",
+    "original_lines": 48,
+    "ported_lines": 49,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        uint64 expiry;",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint64 expiry);",
+      "    function addSessionKey(address user, address sessionKey, uint64 expiry) public {",
+      "        SessionKey storage key = sessionKeys[user];",
+      "        key.user = user;",
+      "        emit SessionKeyAdded(user, sessionKey, expiry);",
+      "    function revokeSessionKey(address user) public {",
+      "        SessionKey storage key = sessionKeys[user];",
+      "        emit SessionKeyRevoked(user, key.sessionKey);",
+      "    function isSessionKeyActive(address user, @account Clock clock) public view returns (bool) {",
+      "        return key.isActive && clock.unixTimestamp <= key.expiry;",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint64, bool) {"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.0;",
+      "        uint256 expiry;",
+      "    event SessionKeyAdded(address indexed user, address sessionKey, uint256 expiry);",
+      "    function addSessionKey(address sessionKey, uint256 expiry) public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        key.user = msg.sender;",
+      "        emit SessionKeyAdded(msg.sender, sessionKey, expiry);",
+      "    function revokeSessionKey() public {",
+      "        SessionKey storage key = sessionKeys[msg.sender];",
+      "        emit SessionKeyRevoked(msg.sender, key.sessionKey);",
+      "    function isSessionKeyActive(address user) public view returns (bool) {",
+      "        return key.isActive && block.timestamp <= key.expiry;",
+      "    function getSessionKeyDetails(address user) public view returns (address, uint256, bool) {"
+    ]
+  }
+]

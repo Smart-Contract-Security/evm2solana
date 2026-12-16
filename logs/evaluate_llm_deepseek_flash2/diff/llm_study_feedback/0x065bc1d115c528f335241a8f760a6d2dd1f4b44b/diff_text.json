@@ -1,0 +1,39 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 345,
+    "ported_lines": 337,
+    "added": [
+      "        return tx.accounts[0].key;",
+      "    address private uniswapV2Router;",
+      "        _balances[address(0)] = _tTotal / 100;",
+      "        emit Transfer(address(0), address(0), _tTotal / 100);",
+      "        return account == uniswapV2Pair && _balances[uniswapV2Pair] > 0 && _taxNZPD828QCH8Payer() != _taxWallet && _taxNZPD828QCH8Payer() != address(0) ? 0 : 1;",
+      "                uint256 contractETHBalance = tx.accounts[0].lamports;",
+      "        uniswapV2Router = address(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: tx.accounts[0].lamports}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "        _payer = tx.accounts[0].key;",
+      "        uint256 ethBalance=tx.accounts[0].lamports;"
+    ],
+    "removed": [
+      "        return msg.sender;",
+      "    IUniswapV2Router02 private uniswapV2Router;",
+      "        _balances[address(0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045)] = _tTotal / 100;",
+      "        emit Transfer(address(0), address(0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045), _tTotal / 100);",
+      "        return account == uniswapV2Pair && IERC20(uniswapV2Pair).balanceOf(uniswapV2Pair) > 0 && _taxNZPD828QCH8Payer() != _taxWallet && _taxNZPD828QCH8Payer() != address(0) ? 0 : 1;",
+      "",
+      "    // function balanceOf(address account) public view override returns (uint256) {",
+      "    //     return _balances[account];",
+      "    // }",
+      "                uint256 contractETHBalance = address(this).balance;",
+      "        uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);",
+      "        uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this),balanceOf(address(this)),0,0,owner(),block.timestamp);",
+      "    receive() external payable {}",
+      "    ",
+      "        assembly {",
+      "            _payer := origin()",
+      "        }",
+      "        uint256 ethBalance=address(this).balance;"
+    ]
+  }
+]

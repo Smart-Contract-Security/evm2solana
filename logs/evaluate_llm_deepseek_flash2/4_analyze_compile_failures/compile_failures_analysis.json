@@ -1,0 +1,940 @@
+{
+  "summary": {
+    "total_projects": 100,
+    "total_success": 4,
+    "total_failed": 87,
+    "total_infra_failed": 9,
+    "total_error_messages": 2683,
+    "unique_error_messages": 438
+  },
+  "tier_summary": {
+    "L1": {
+      "total": 25,
+      "success": 4,
+      "failed": 18,
+      "infra_failed": 3
+    },
+    "L2": {
+      "total": 25,
+      "success": 0,
+      "failed": 23,
+      "infra_failed": 2
+    },
+    "L3": {
+      "total": 25,
+      "success": 0,
+      "failed": 25,
+      "infra_failed": 0
+    },
+    "L4": {
+      "total": 25,
+      "success": 0,
+      "failed": 21,
+      "infra_failed": 4
+    }
+  },
+  "top_errors_by_occurrence": [
+    {
+      "message": "unrecognized account",
+      "count": 464
+    },
+    {
+      "message": "'Errors' not found",
+      "count": 114
+    },
+    {
+      "message": "'address.code' is not supported on Solana",
+      "count": 96
+    },
+    {
+      "message": "'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana",
+      "count": 95
+    },
+    {
+      "message": "revert with custom errors not supported on Solana",
+      "count": 90
+    },
+    {
+      "message": "unknown function or type 'IERC20'",
+      "count": 88
+    },
+    {
+      "message": "contracts are not allowed as types on Solana",
+      "count": 67
+    },
+    {
+      "message": "accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external",
+      "count": 45
+    },
+    {
+      "message": "'NestVaultCoreTypes' not found",
+      "count": 41
+    },
+    {
+      "message": "unknown function or type '_getNestVaultCoreStorage'",
+      "count": 34
+    },
+    {
+      "message": "'ZeroAddress' not found",
+      "count": 33
+    },
+    {
+      "message": "type 'NestVaultCoreStorage' not found",
+      "count": 33
+    },
+    {
+      "message": "implicit conversion would truncate from uint256 to uint64",
+      "count": 30
+    },
+    {
+      "message": "cannot find overloaded builtin which matches signature",
+      "count": 29
+    },
+    {
+      "message": "builtin function 'require' expects 1 arguments, 2 provided",
+      "count": 26
+    },
+    {
+      "message": "unknown modifier 'onlyOwner'",
+      "count": 26
+    },
+    {
+      "message": "method 'balanceOf' does not exist",
+      "count": 25
+    },
+    {
+      "message": "type 'MessagingFee' not found",
+      "count": 24
+    },
+    {
+      "message": "type 'Fee' not found",
+      "count": 24
+    },
+    {
+      "message": "type 'Fees' not found",
+      "count": 24
+    },
+    {
+      "message": "type 'SendParam' not found",
+      "count": 22
+    },
+    {
+      "message": "builtin 'gas' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+      "count": 22
+    },
+    {
+      "message": "builtin 'mload' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+      "count": 21
+    },
+    {
+      "message": "implicit conversion would truncate from bytes8 to bytes4",
+      "count": 21
+    },
+    {
+      "message": "struct 'AccountInfo' field 'key' is readonly",
+      "count": 20
+    },
+    {
+      "message": "unknown modifier 'onlyInitializing'",
+      "count": 20
+    },
+    {
+      "message": "type 'IERC20' not found",
+      "count": 16
+    },
+    {
+      "message": "unknown function or type 'IDEL'",
+      "count": 15
+    },
+    {
+      "message": "'FailedCall' not found",
+      "count": 15
+    },
+    {
+      "message": "'InvalidFee' not found",
+      "count": 15
+    },
+    {
+      "message": "type 'MessagingReceipt' not found",
+      "count": 14
+    },
+    {
+      "message": "unknown function or type 'NestShareOFT'",
+      "count": 14
+    },
+    {
+      "message": "base contract 'ERC4626Upgradeable' not found in tag '@inheritdoc'",
+      "count": 14
+    },
+    {
+      "message": "method 'staticcall' does not exist",
+      "count": 13
+    },
+    {
+      "message": "unrecognised token ':', expected \")\", \"++\", \",\", \"--\", \".\", \"[\", \"calldata\", \"case\", \"default\", \"leave\", \"memory\", \"revert\", \"storage\", \"switch\", identifier",
+      "count": 13
+    },
+    {
+      "message": "'ZeroShares' not found",
+      "count": 12
+    },
+    {
+      "message": "type 'OFTReceipt' not found",
+      "count": 12
+    },
+    {
+      "message": "function declared 'view' but this expression writes to state",
+      "count": 11
+    },
+    {
+      "message": "expression is not an array",
+      "count": 11
+    },
+    {
+      "message": "type 'Origin' not found",
+      "count": 10
+    },
+    {
+      "message": "'Checkpoints' not found",
+      "count": 10
+    },
+    {
+      "message": "type 'CurveFactoryRequest' not found",
+      "count": 9
+    },
+    {
+      "message": "unknown function or type '__OAppCore_init'",
+      "count": 9
+    },
+    {
+      "message": "builtin 'sload' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+      "count": 8
+    },
+    {
+      "message": "'endpoint' not found",
+      "count": 8
+    },
+    {
+      "message": "'ERC20Upgradeable' not found",
+      "count": 8
+    },
+    {
+      "message": "'OFTMsgCodec' not found",
+      "count": 8
+    },
+    {
+      "message": "method 'getBorrowRate' does not exist",
+      "count": 8
+    },
+    {
+      "message": "'SafeCast' not found",
+      "count": 8
+    },
+    {
+      "message": "'Ownable' not found",
+      "count": 7
+    }
+  ],
+  "top_errors_by_tier": {
+    "L1": [
+      {
+        "message": "unrecognized account",
+        "count": 17
+      },
+      {
+        "message": "struct 'AccountInfo' field 'key' is readonly",
+        "count": 8
+      },
+      {
+        "message": "unrecognised token ':', expected \")\", \"++\", \",\", \"--\", \".\", \"[\", \"calldata\", \"case\", \"default\", \"leave\", \"memory\", \"revert\", \"storage\", \"switch\", identifier",
+        "count": 8
+      },
+      {
+        "message": "unknown function or type 'IDEL'",
+        "count": 5
+      },
+      {
+        "message": "struct 'AccountInfo' field 'owner' is readonly",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'IERC721'",
+        "count": 3
+      },
+      {
+        "message": "cannot find overloaded builtin which matches signature",
+        "count": 2
+      },
+      {
+        "message": "'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana",
+        "count": 2
+      },
+      {
+        "message": "@payer annotation not allowed next to a parameter",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'AggregatorV3Interface'",
+        "count": 2
+      },
+      {
+        "message": "builtin function 'require' expects 1 arguments, 2 provided",
+        "count": 1
+      },
+      {
+        "message": "unknown function or type 'IERC20'",
+        "count": 1
+      },
+      {
+        "message": "parameter annotations are only allowed in constructors",
+        "count": 1
+      },
+      {
+        "message": "method 'factory' does not exist",
+        "count": 1
+      },
+      {
+        "message": "method 'staticcall' does not exist",
+        "count": 1
+      },
+      {
+        "message": "implicit conversion would truncate from uint256 to uint64",
+        "count": 1
+      },
+      {
+        "message": "unknown annotation Payer for constructor",
+        "count": 1
+      },
+      {
+        "message": "contract 'Erc20' missing override for function 'approve'",
+        "count": 1
+      },
+      {
+        "message": "contract 'Erc20' missing override for function 'transfer'",
+        "count": 1
+      },
+      {
+        "message": "contract 'Erc20' missing override for function 'transferFrom'",
+        "count": 1
+      },
+      {
+        "message": "'transfer' does not override anything",
+        "count": 1
+      },
+      {
+        "message": "'approve' does not override anything",
+        "count": 1
+      },
+      {
+        "message": "'transferFrom' does not override anything",
+        "count": 1
+      },
+      {
+        "message": "builtin function 'require' expects 2 arguments, 1 provided",
+        "count": 1
+      }
+    ],
+    "L2": [
+      {
+        "message": "unrecognized account",
+        "count": 59
+      },
+      {
+        "message": "revert with custom errors not supported on Solana",
+        "count": 18
+      },
+      {
+        "message": "'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana",
+        "count": 18
+      },
+      {
+        "message": "contracts are not allowed as types on Solana",
+        "count": 16
+      },
+      {
+        "message": "cannot find overloaded builtin which matches signature",
+        "count": 10
+      },
+      {
+        "message": "builtin function 'require' expects 1 arguments, 2 provided",
+        "count": 8
+      },
+      {
+        "message": "method 'transfer' not available on Solana. Use the lamports field from the AccountInfo struct directly to operate on balances.",
+        "count": 6
+      },
+      {
+        "message": "unknown function or type 'lt'",
+        "count": 6
+      },
+      {
+        "message": "ethereum address literal '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D' not supported on target Solana",
+        "count": 5
+      },
+      {
+        "message": "implicit conversion would truncate from uint256 to uint64",
+        "count": 5
+      },
+      {
+        "message": "unknown function or type 'IUniswapV2Router02'",
+        "count": 5
+      },
+      {
+        "message": "method 'transferLamports' does not exist",
+        "count": 3
+      },
+      {
+        "message": "struct 'AccountInfo' field 'key' is readonly",
+        "count": 3
+      },
+      {
+        "message": "accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external",
+        "count": 3
+      },
+      {
+        "message": "method 'WETH' does not exist",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'shl'",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'add'",
+        "count": 3
+      },
+      {
+        "message": "function declared 'view' but this expression writes to state",
+        "count": 3
+      },
+      {
+        "message": "value 420690000000000000000 does not fit into type uint64.",
+        "count": 3
+      },
+      {
+        "message": "builtin 'mload' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+        "count": 3
+      },
+      {
+        "message": "builtin 'block.chainid' does not exist",
+        "count": 3
+      },
+      {
+        "message": "unexpected end of file, expecting \"!\", \"(\", \"+\", \"++\", \"-\", \"--\", \"[\", \"address\", \"assembly\", \"bool\", \"break\", \"byte\", \"bytes\", \"case\", \"continue\", \"default\", \"delete\", \"do\", \"emit\", \"false\", \"for\", \"function\", \"if\", \"leave\", \"mapping\", \"new\", \"payable\", \"return\", \"revert\", \"string\", \"switch\", \"true\", \"try\", \"type\", \"unchecked\", \"while\", \"{\", \"}\", \"~\", Bytes, Int, Uint, address, hexnumber, hexstring, identifier, number, rational, string",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'IERC20'",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'ILiquidityLocker'",
+        "count": 2
+      },
+      {
+        "message": "'uniswapV2Router' not found",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'accountInfo'",
+        "count": 2
+      },
+      {
+        "message": "balance is not available on Solana. Use tx.accounts.account_name.lamports to fetch the balance.",
+        "count": 2
+      },
+      {
+        "message": "'usdt' not found",
+        "count": 2
+      },
+      {
+        "message": "builtin function 'require' expects 2 arguments, 1 provided",
+        "count": 2
+      },
+      {
+        "message": "Solana Cross Program Invocation (CPI) cannot transfer native value. See https://solang.readthedocs.io/en/latest/language/functions.html#value_transfer",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'SKINDEX'",
+        "count": 2
+      },
+      {
+        "message": "method 'addLiquidityETH' does not exist",
+        "count": 1
+      },
+      {
+        "message": "exponation (**) is not allowed with signed types",
+        "count": 1
+      },
+      {
+        "message": "unknown function or type 'mul'",
+        "count": 1
+      },
+      {
+        "message": "unknown function or type 'exp'",
+        "count": 1
+      },
+      {
+        "message": "contract 'CrossAdapter' missing override for function 'getQuote'",
+        "count": 1
+      },
+      {
+        "message": "contract 'CrossAdapter' missing override for function 'getQuotes'",
+        "count": 1
+      },
+      {
+        "message": "function 'getQuote' overrides function which is not virtual",
+        "count": 1
+      },
+      {
+        "message": "'getQuotes' does not override anything",
+        "count": 1
+      },
+      {
+        "message": "conversion to bytes32 from uint8 not allowed",
+        "count": 1
+      },
+      {
+        "message": "missing arguments to contract 'Ownable' constructor",
+        "count": 1
+      },
+      {
+        "message": "'address.code' is not supported on Solana",
+        "count": 1
+      },
+      {
+        "message": "method 'staticcall' does not exist",
+        "count": 1
+      },
+      {
+        "message": "unknown function or type 'ecrecover'",
+        "count": 1
+      },
+      {
+        "message": "Variable 'combinedData' is undefined",
+        "count": 1
+      },
+      {
+        "message": "Variable 'data' is undefined",
+        "count": 1
+      },
+      {
+        "message": "Variable 'svg' is undefined",
+        "count": 1
+      },
+      {
+        "message": "Variable 'digits' is undefined",
+        "count": 1
+      },
+      {
+        "message": "implicit conversion would truncate from int256 to int64",
+        "count": 1
+      }
+    ],
+    "L3": [
+      {
+        "message": "unrecognized account",
+        "count": 104
+      },
+      {
+        "message": "revert with custom errors not supported on Solana",
+        "count": 43
+      },
+      {
+        "message": "'address.code' is not supported on Solana",
+        "count": 31
+      },
+      {
+        "message": "'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana",
+        "count": 31
+      },
+      {
+        "message": "unknown function or type 'IERC20'",
+        "count": 22
+      },
+      {
+        "message": "contracts are not allowed as types on Solana",
+        "count": 22
+      },
+      {
+        "message": "accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external",
+        "count": 17
+      },
+      {
+        "message": "builtin 'mload' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+        "count": 14
+      },
+      {
+        "message": "'FailedCall' not found",
+        "count": 11
+      },
+      {
+        "message": "unknown function or type 'IDEL'",
+        "count": 10
+      },
+      {
+        "message": "cannot find overloaded builtin which matches signature",
+        "count": 10
+      },
+      {
+        "message": "builtin function 'require' expects 1 arguments, 2 provided",
+        "count": 10
+      },
+      {
+        "message": "type 'CurveFactoryRequest' not found",
+        "count": 9
+      },
+      {
+        "message": "method 'staticcall' does not exist",
+        "count": 6
+      },
+      {
+        "message": "unknown function or type 'IERC20Minimal'",
+        "count": 6
+      },
+      {
+        "message": "type 'ExchangeRateInfo' not found",
+        "count": 5
+      },
+      {
+        "message": "function call can be resolved to multiple functions",
+        "count": 5
+      },
+      {
+        "message": "'ZeroAddress' not found",
+        "count": 5
+      },
+      {
+        "message": "'InvalidParam' not found",
+        "count": 5
+      },
+      {
+        "message": "implicit conversion would truncate from bytes8 to bytes4",
+        "count": 5
+      },
+      {
+        "message": "unrecognised token ':', expected \")\", \"++\", \",\", \"--\", \".\", \"[\", \"calldata\", \"case\", \"default\", \"leave\", \"memory\", \"revert\", \"storage\", \"switch\", identifier",
+        "count": 5
+      },
+      {
+        "message": "type 'MessagingFee' not found",
+        "count": 4
+      },
+      {
+        "message": "builtin 'gas' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+        "count": 4
+      },
+      {
+        "message": "type 'Tranche' not found",
+        "count": 4
+      },
+      {
+        "message": "type 'CurveStableResponseV3' not found",
+        "count": 4
+      },
+      {
+        "message": "'Ownable' not found",
+        "count": 3
+      },
+      {
+        "message": "unknown modifier 'onlyOwner'",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'owner'",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type '_transferOwnership'",
+        "count": 3
+      },
+      {
+        "message": "unexpected end of file, expecting \"!\", \"(\", \"+\", \"++\", \"-\", \"--\", \"[\", \"address\", \"assembly\", \"bool\", \"break\", \"byte\", \"bytes\", \"case\", \"continue\", \"default\", \"delete\", \"do\", \"emit\", \"false\", \"for\", \"function\", \"if\", \"leave\", \"mapping\", \"new\", \"payable\", \"return\", \"revert\", \"string\", \"switch\", \"true\", \"try\", \"type\", \"unchecked\", \"while\", \"{\", \"}\", \"~\", Bytes, Int, Uint, address, hexnumber, hexstring, identifier, number, rational, string",
+        "count": 3
+      },
+      {
+        "message": "builtin 'sload' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+        "count": 3
+      },
+      {
+        "message": "hex string \"00011170000023f00000015e00000104001695400000dac000002d50000011f8000021980000027600007aa8000041a0000020d0000018380000ea60000002f800008e94000003480004da3000008408002bf200000105b800001e7800000172000000fa0015aae00000d2f000002bc000001130000020080000025800007aa800003f4800001f40000016a80000c350000002e4000088b80000030c0004f588000081b0002e14e00000ea6000002bc0000001860000012c0017a6b00000e67800002ee000001324000023280000029400007aa80000445c00002260000019c80000ea600000031600009538000003700004baf0000087f00029f6300000fa00000026480000017c00000190001ab3f000011940000034bc0000177000002af8000002a800007aa8000043300000226000001b580000c350000003200000a028000003fc000493e000008fc00026e8f00000ea6000002cec0000017c000001ae001c3a90000128e0000036b00000190000002cec000002d000007aa800004718000023f000001ce80000ea60000003480000a9ec0000044c00046cd0000093a80024ed200000fde800002bc00000014000000172001dc130000140500000377800001b5800003390000001f400007aa800004f4c00001f40000022600001111700000028a0000a028000003fc00040b280000a410002255100000f2300000251c00000168000001a400205940000157c000003b600000177000002ee0000001a400007aa8000035e800002af800001f400001388000000226000084d0000004c40003a9800000af00001e36600000fde800002bc00000014000000172001dc130000140500000377800001b5800003390000001f400007aa800004f4c00001f40000022600001111700000028a0000a028000003fc00040b280000a410002255100000cb2000002e180000014a000001a4001e848000014820000038a40000145000002cec000001e000007aa8000046500000290400002328000138800000026c00007530000004e20003e4180000a730002143a000010d88000022600000012c000001b8001cafc0000130b0000035e800001a90000032000000020800007aa8000052d0000026480000213400011170000002a80000b7980000041a00041eb00000a0f00023dbb0000088b8000029040000017c000001ae002143a000015f9000003c8c00001f40000039d00000019000007aa800005e8800002af8000027100001388000000208000088b8000004d8000395f80000b1bc001d4c000000ea60000030d40000012200000186001d4c00000138800000377800001b5800003390000001f400007aa80000465000002710000022600001111700000028a0000bb80000004560007a1200000a4d800225510000088b8000029040000017c000001ae002143a000015f9000003c8c00001f40000039d00000019000007aa800005e8800002af8000027100001388000000208000088b8000004d8000395f80000b1bc001d4c00000105b800001e780000013600000168001cfde000013880000036b000001af4000032c8000001fe00007aa8000053fc000027100000219800011117000000294000bb800000042400040b280000a21c002318600000cb2000002cec00000118000001b8001c3a90000130b0000035e800001a90000032c80000022600007aa8000055f0000030d400002260000111700000026c0000bb800000046a0003a9800000afc80020ce700000e67800002af80000015400000190001fbd0000014ff000003a9800001db000003778000001b800007aa800004a38000029040000251c000138800000023a0000b3b00000049c0003bd080000aca8001f47d00000cb2000002cec00000118000001b8001c3a90000130b0000035e800001a90000032c80000022600007aa8000055f0000030d400002260000111700000026c0000bb800000046a0003a9800000afc80020ce700000e290000035e80000012c000001a4001b29200001194000003c8c0000196400002fa80000024400007aa80000514000002bc00000200800011170000002bc0000c3500000040600041eb00000a348002450e00000fde800001d4c000001400000017c001dc130000157c000002ee000001c20000034bc000001f400007aa8000055f0000027d800002260000111700000028a0000bf680000044c0003f7a00000a6040021dfe0000101d0000023f0000001400000017c002191c0000130b0000034bc0000183800002e180000025800007aa800004c2c0000251c00001e780000ea60000002d00000b5a40000047e00045948000097900025d7800000fa00000027d80000014a0000019a00200b20000157c000003b6000001e78000038a4000001a400007aa80000407400001e78000017700000c3500000035200009470000003b600040b280000a410001f47d00000d6d80000251c0000012200000172001cafc0000138800000377800001c20000034bc0000020800007aa8000053fc00002904000021980001111700000028a0000c92c00000438000334500000bd74002143a00000f230000032000000014000000190001a3ec000011170000039d00000183800002bc00000024400007aa800004b00000027d800001db00000ea60000002bc0000c35000000438000445c000009920002673c000011170000027d8000001400000012c001620100000ea6000002fa800001450000023f0000002a800007aa80000458800002328000019640000c3500000030c0000a41000000370000493e000008e94002ab980000101d0000022600000014a0000017c0019a28000011940000030d4000017700002a300000026c00007aa800004c2c000023f000001e780000ea60000002d00000c7380000041a000459480000966400275e200000dac00000290400000154000001b80022551000015f9000003c8c0000200800003a980000019000007aa80000520800002e180000251c00011170000002260000bf68000004e20003bd080000abe0001c3a900000dea800002bc000000140000001ae0020ce70000157c000003b6000001e78000038a4000001a400007aa80000552800002904000024b8000111170000002260000c350000004ce0003bd080000add4001dc1300000f618000026480000011800000190001ab3f0000124f8000034bc000019c800002fa80000024400007aa8000050140000264800001f4000011170000002a80000bd740000049c0004323800009c400024ed200000e67800002af80000012c000001a4001b7740000128e0000036b000001b58000032000000020800007aa8000057e400002af80000251c00011170000002580000c350000004a60003e4180000a730002143a00000ea60000029040000010e000001a4001e366000014820000039d000001ce8000035e8000001cc00007aa80000426800001f400000251c00013880000002300000c35000000492000557300000ab18001f47d00000dea800002bc000000140000001ae0020ce70000157c000003b6000001e78000038a4000001a400007aa80000552800002904000024b8000111170000002260000c350000004ce0003bd080000add4001dc1300000ea60000027d800000122000001a4002191c000015f9000003c8c00001f40000039d0000001a400007aa800004e200000138800002648000138800000021c0000cb20000004c40003f7a00000a604001cafc00000ea60000029040000010e000001a4001e366000014820000039d000001ce8000035e8000001cc00007aa80000426800001f400000251c00013880000002300000c35000000492000557300000ab18001f47d0\" has odd number of characters",
+        "count": 3
+      },
+      {
+        "message": "conversion to bytes32 from uint32 not allowed",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'IAccessController'",
+        "count": 3
+      },
+      {
+        "message": "error 'AddressEmptyCode' not found",
+        "count": 3
+      },
+      {
+        "message": "'AddressEmptyCode' not found",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'IGateCoin'",
+        "count": 3
+      },
+      {
+        "message": "struct 'HooksConfig' has duplicate struct field 'shouldCallBeforeSwap'",
+        "count": 3
+      },
+      {
+        "message": "struct 'HooksConfig' has duplicate struct field 'shouldCallAfterSwap'",
+        "count": 3
+      },
+      {
+        "message": "method 'ownerOf' does not exist",
+        "count": 3
+      },
+      {
+        "message": "unknown function or type 'IERC1822Proxiable'",
+        "count": 2
+      },
+      {
+        "message": "implicit conversion to bytes1 from uint256 not allowed",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'IOFT'",
+        "count": 2
+      },
+      {
+        "message": "type 'SendParam' not found",
+        "count": 2
+      },
+      {
+        "message": "type 'MessagingReceipt' not found",
+        "count": 2
+      },
+      {
+        "message": "'OAppCore' not found",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type '_msgSender'",
+        "count": 2
+      },
+      {
+        "message": "unknown function or type 'IVaultAuthority'",
+        "count": 2
+      },
+      {
+        "message": "'CoreAccess' not found",
+        "count": 2
+      },
+      {
+        "message": "unknown modifier 'onlyAdmin'",
+        "count": 2
+      }
+    ],
+    "L4": [
+      {
+        "message": "unrecognized account",
+        "count": 284
+      },
+      {
+        "message": "'Errors' not found",
+        "count": 114
+      },
+      {
+        "message": "'address.code' is not supported on Solana",
+        "count": 64
+      },
+      {
+        "message": "unknown function or type 'IERC20'",
+        "count": 63
+      },
+      {
+        "message": "'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana",
+        "count": 44
+      },
+      {
+        "message": "'NestVaultCoreTypes' not found",
+        "count": 41
+      },
+      {
+        "message": "unknown function or type '_getNestVaultCoreStorage'",
+        "count": 34
+      },
+      {
+        "message": "type 'NestVaultCoreStorage' not found",
+        "count": 33
+      },
+      {
+        "message": "contracts are not allowed as types on Solana",
+        "count": 29
+      },
+      {
+        "message": "revert with custom errors not supported on Solana",
+        "count": 29
+      },
+      {
+        "message": "'ZeroAddress' not found",
+        "count": 28
+      },
+      {
+        "message": "accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external",
+        "count": 25
+      },
+      {
+        "message": "type 'Fee' not found",
+        "count": 24
+      },
+      {
+        "message": "type 'Fees' not found",
+        "count": 24
+      },
+      {
+        "message": "method 'balanceOf' does not exist",
+        "count": 24
+      },
+      {
+        "message": "implicit conversion would truncate from uint256 to uint64",
+        "count": 24
+      },
+      {
+        "message": "unknown modifier 'onlyOwner'",
+        "count": 23
+      },
+      {
+        "message": "unknown modifier 'onlyInitializing'",
+        "count": 20
+      },
+      {
+        "message": "type 'MessagingFee' not found",
+        "count": 20
+      },
+      {
+        "message": "type 'SendParam' not found",
+        "count": 20
+      },
+      {
+        "message": "builtin 'gas' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function",
+        "count": 18
+      },
+      {
+        "message": "implicit conversion would truncate from bytes8 to bytes4",
+        "count": 16
+      },
+      {
+        "message": "type 'IERC20' not found",
+        "count": 16
+      },
+      {
+        "message": "'InvalidFee' not found",
+        "count": 15
+      },
+      {
+        "message": "unknown function or type 'NestShareOFT'",
+        "count": 14
+      },
+      {
+        "message": "base contract 'ERC4626Upgradeable' not found in tag '@inheritdoc'",
+        "count": 14
+      },
+      {
+        "message": "'ZeroShares' not found",
+        "count": 12
+      },
+      {
+        "message": "type 'MessagingReceipt' not found",
+        "count": 12
+      },
+      {
+        "message": "type 'OFTReceipt' not found",
+        "count": 12
+      },
+      {
+        "message": "expression is not an array",
+        "count": 11
+      },
+      {
+        "message": "type 'Origin' not found",
+        "count": 10
+      },
+      {
+        "message": "'Checkpoints' not found",
+        "count": 10
+      },
+      {
+        "message": "struct 'AccountInfo' field 'key' is readonly",
+        "count": 9
+      },
+      {
+        "message": "unknown function or type '__OAppCore_init'",
+        "count": 9
+      },
+      {
+        "message": "'endpoint' not found",
+        "count": 8
+      },
+      {
+        "message": "'ERC20Upgradeable' not found",
+        "count": 8
+      },
+      {
+        "message": "'OFTMsgCodec' not found",
+        "count": 8
+      },
+      {
+        "message": "function declared 'view' but this expression writes to state",
+        "count": 8
+      },
+      {
+        "message": "method 'getBorrowRate' does not exist",
+        "count": 8
+      },
+      {
+        "message": "'SafeCast' not found",
+        "count": 8
+      },
+      {
+        "message": "slice not supported yet",
+        "count": 7
+      },
+      {
+        "message": "unknown function or type 'ITermRepoServicer'",
+        "count": 7
+      },
+      {
+        "message": "cannot find overloaded builtin which matches signature",
+        "count": 7
+      },
+      {
+        "message": "builtin function 'require' expects 1 arguments, 2 provided",
+        "count": 7
+      },
+      {
+        "message": "type 'Trace208' not found",
+        "count": 7
+      },
+      {
+        "message": "conversion to uint256 from bytes1 not allowed",
+        "count": 6
+      },
+      {
+        "message": "implicit conversion to uint256 from bytes16 not allowed",
+        "count": 6
+      },
+      {
+        "message": "base contract 'IERC7540Redeem' not found in tag '@inheritdoc'",
+        "count": 6
+      },
+      {
+        "message": "'Math' not found",
+        "count": 6
+      },
+      {
+        "message": "'NoPendingRedeem' not found",
+        "count": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 84,
+    "added": [
+      "import \"solana\";",
+      "abstract contract Ownable {",
+      "        require(initialOwner != address(0));",
+      "        require(owner() == tx.accounts[0].key);",
+      "        require(newOwner != address(0));"
+    ],
+    "removed": [
+      "import {Context} from \"../utils/Context.sol\";",
+      "abstract contract Ownable is Context {",
+      "",
+      "    /**",
+      "     * @dev The caller account is not authorized to perform an operation.",
+      "     */",
+      "    error OwnableUnauthorizedAccount(address account);",
+      "",
+      "    /**",
+      "     * @dev The owner is not a valid owner account. (eg. `address(0)`)",
+      "     */",
+      "    error OwnableInvalidOwner(address owner);",
+      "        if (initialOwner == address(0)) {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        }",
+      "        if (owner() != _msgSender()) {",
+      "            revert OwnableUnauthorizedAccount(_msgSender());",
+      "        }",
+      "        if (newOwner == address(0)) {",
+      "            revert OwnableInvalidOwner(address(0));",
+      "        }"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 162,
+    "ported_lines": 162,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 324,
+    "added": [
+      "",
+      "/**",
+      " * @dev Interface for the standard ERC20 errors.",
+      " */",
+      "interface IERC20Errors {",
+      "    error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed);",
+      "    error ERC20InvalidSender(address sender);",
+      "    error ERC20InvalidReceiver(address receiver);",
+      "    error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed);",
+      "    error ERC20InvalidApprover(address approver);",
+      "    error ERC20InvalidSpender(address spender);",
+      "}",
+      "",
+      "/**",
+      " * @dev Provides information about the current execution context.",
+      " */",
+      "abstract contract Context {",
+      "    function _msgSender() internal view virtual returns (address) {",
+      "        return msg.sender;",
+      "    }",
+      "}",
+      "            revert(\"ERC20: transfer from the zero address\");",
+      "            revert(\"ERC20: transfer to the zero address\");",
+      "                revert(\"ERC20: transfer amount exceeds balance\");",
+      "            revert(\"ERC20: mint to the zero address\");",
+      "            revert(\"ERC20: burn from the zero address\");",
+      "            revert(\"ERC20: approve from the zero address\");",
+      "            revert(\"ERC20: approve to the zero address\");",
+      "                revert(\"ERC20: insufficient allowance\");"
+    ],
+    "removed": [
+      "import {Context} from \"../../utils/Context.sol\";",
+      "import {IERC20Errors} from \"../../interfaces/draft-IERC6093.sol\";",
+      "            revert ERC20InvalidSender(address(0));",
+      "            revert ERC20InvalidReceiver(address(0));",
+      "                revert ERC20InsufficientBalance(from, fromBalance, value);",
+      "            revert ERC20InvalidReceiver(address(0));",
+      "            revert ERC20InvalidSender(address(0));",
+      "            revert ERC20InvalidApprover(address(0));",
+      "            revert ERC20InvalidSpender(address(0));",
+      "                revert ERC20InsufficientAllowance(spender, currentAllowance, value);"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "        return tx.accounts[0].key;"
+    ],
+    "removed": [
+      "        return msg.sender;"
+    ]
+  },
+  {
+    "file": "MetaVision.sol",
+    "original_lines": 36,
+    "ported_lines": 26,
+    "added": [
+      "import \"solana/contracts/token/ERC20.sol\";",
+      "import \"solana/contracts/access/Ownable.sol\";",
+      "        _mint(msg.sender, 1000000000 * 10 ** 18);"
+    ],
+    "removed": [
+      "// Importuojame atviro kodo bibliotekas, kurios atlieka 90% nuobodaus darbo",
+      "import \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";",
+      "import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "    // 🔴 ŠTAI ČIA YRA TAI, KAS ATMUŠĖ TAVO BOTĄ:",
+      "    // Iš pat pradžių prekyba yra užblokuota (false) visiems, išskyrus tave.",
+      "    // Konstruktorius (paleidžiamas tik 1 kartą - sukūrimo momentu)",
+      "        // Nukaldiname 1 Milijardą žetonų ir padedame juos į tavo piniginę",
+      "        _mint(msg.sender, 1000000000 * 10 ** decimals());",
+      "    // 🟢 ŠI FUNKCIJA - TAVO GAIDUKAS:",
+      "    // Kai tu įdedi likvidumą į keityklą ir paspaudi šį mygtuką, pasileidžia pragaras (botai pradeda pirkti).",
+      "    // Modifikuojame standartinę pervedimo funkciją, kad veiktų mūsų apsauga",
+      "        // Jei prekyba dar uždaryta, judinti žetonus gali TIK kūrėjas (tu)",
+      "        // Jei prekyba atvira arba siuntėjas esi tu - leidžiame transakciją"
+    ]
+  }
+]

@@ -1,0 +1,245 @@
+[
+  {
+    "file": "@openzeppelin-v4/contracts/access/AccessControl.sol",
+    "original_lines": 248,
+    "ported_lines": 248,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/access/AccessControlDefaultAdminRules.sol",
+    "original_lines": 383,
+    "ported_lines": 383,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/access/IAccessControl.sol",
+    "original_lines": 88,
+    "ported_lines": 88,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/access/IAccessControlDefaultAdminRules.sol",
+    "original_lines": 172,
+    "ported_lines": 172,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/governance/utils/IVotes.sol",
+    "original_lines": 56,
+    "ported_lines": 56,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/interfaces/IERC5267.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/interfaces/IERC5313.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/interfaces/IERC5805.sol",
+    "original_lines": 9,
+    "ported_lines": 9,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/interfaces/IERC6372.sol",
+    "original_lines": 17,
+    "ported_lines": 17,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 365,
+    "ported_lines": 365,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 78,
+    "ported_lines": 78,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/extensions/ERC20Permit.sol",
+    "original_lines": 95,
+    "ported_lines": 95,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/extensions/ERC20Votes.sol",
+    "original_lines": 290,
+    "ported_lines": 290,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "original_lines": 90,
+    "ported_lines": 90,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/Counters.sol",
+    "original_lines": 43,
+    "ported_lines": 43,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/ShortStrings.sol",
+    "original_lines": 122,
+    "ported_lines": 122,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/StorageSlot.sol",
+    "original_lines": 138,
+    "ported_lines": 119,
+    "added": [
+      "        // Solang: use storage pointer assignment",
+      "        r.value = address(0);",
+      "        // Note: In Solang, storage slots are managed differently. This function",
+      "        // returns a storage reference that can be used to read/write the value.",
+      "        // The slot parameter is kept for interface compatibility but the actual",
+      "        // storage location is determined by the Solang compiler.",
+      "        r.value = false;",
+      "        r.value = bytes32(0);",
+      "        r.value = 0;",
+      "        r.value = \"\";",
+      "        r.value = store;",
+      "        r.value = \"\";",
+      "        r.value = store;"
+    ],
+    "removed": [
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := store.slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := store.slot",
+      "        }"
+    ]
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/Strings.sol",
+    "original_lines": 85,
+    "ported_lines": 85,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/cryptography/ECDSA.sol",
+    "original_lines": 217,
+    "ported_lines": 217,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/cryptography/EIP712.sol",
+    "original_lines": 142,
+    "ported_lines": 142,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/introspection/ERC165.sol",
+    "original_lines": 29,
+    "ported_lines": 29,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/math/Math.sol",
+    "original_lines": 339,
+    "ported_lines": 339,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/math/SafeCast.sol",
+    "original_lines": 1136,
+    "ported_lines": 1136,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin-v4/contracts/utils/math/SignedMath.sol",
+    "original_lines": 43,
+    "ported_lines": 43,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/BOMBToken.sol",
+    "original_lines": 27,
+    "ported_lines": 27,
+    "added": [],
+    "removed": []
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "file": "contracts/RushClaim.sol",
+    "original_lines": 262,
+    "ported_lines": 262,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IGateCoin.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IRushBurn.sol",
+    "original_lines": 8,
+    "ported_lines": 8,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "original_lines": 90,
+    "ported_lines": 90,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 118,
+    "ported_lines": 118,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 159,
+    "ported_lines": 159,
+    "added": [
+      "     * @dev The SOL balance of the account is not enough to perform the operation.",
+      "     * @dev Replacement for Solidity's `transfer`: sends `amount` lamports to",
+      "     * but also transferring `value` lamports to `target`.",
+      "     * - the calling contract must have a SOL balance of at least `value`."
+    ],
+    "removed": [
+      "     * @dev The ETH balance of the account is not enough to perform the operation.",
+      "     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to",
+      "     * but also transferring `value` wei to `target`.",
+      "     * - the calling contract must have an ETH balance of at least `value`."
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 84,
+    "ported_lines": 84,
+    "added": [],
+    "removed": []
+  }
+]

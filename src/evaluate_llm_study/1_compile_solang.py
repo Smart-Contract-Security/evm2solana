@@ -13,7 +13,8 @@ from llm_study.compile import solang_compile_project
 
 PROMPT_STRATEGIES = ["llm_study_pure_llm", "llm_study_feedback", "llm_study_knowledge_feedback"]
 DATASET_DIR = config.DATASET_DIR
-OUTPUT_BASE = Path("logs") / "evaluate_llm" / "compile"
+# OUTPUT_BASE = Path("logs") / "evaluate_llm" / "compile"
+OUTPUT_BASE = config.EVAL_DIR / "compile"
 
 
 def compile_tier(source_root: Path, output_dir: Path, tier: str) -> None:

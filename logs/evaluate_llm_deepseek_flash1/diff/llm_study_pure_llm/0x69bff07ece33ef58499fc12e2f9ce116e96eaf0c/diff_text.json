@@ -1,0 +1,33 @@
+[
+  {
+    "file": "contracts/Contract.sol",
+    "original_lines": 362,
+    "ported_lines": 348,
+    "added": [
+      "    string private constant _name = \"This is fine\";",
+      "    string private constant _symbol = \"FINE\";",
+      "    function ThisIsFine(address recipient, uint256 amount) public onlyOwner {",
+      ""
+    ],
+    "removed": [
+      "/**",
+      "",
+      "*/",
+      "",
+      "",
+      "/*",
+      "X Twitter: https://x.com/EthThisIsFine",
+      "Telegram: https://t.me/thisisfinememeverification",
+      "Website: https://thisisfinedogmeme.xyz/",
+      "",
+      "",
+      "*/",
+      "",
+      "",
+      "    string private constant _name = unicode\"This is fine\";",
+      "    string private constant _symbol = unicode\"FINE\";",
+      "",
+      "  function ThisIsFine(address recipient, uint256 amount) public onlyOwner {"
+    ]
+  }
+]

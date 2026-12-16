@@ -1,0 +1,24 @@
+[
+  {
+    "file": "ALBITRUMP.sol",
+    "original_lines": 410,
+    "ported_lines": 401,
+    "added": [
+      "    function addLiquidityETH(",
+      "    constructor() ERC20(\"Albino Buffalo Trump\", \"ALBITRUMP\") payable {"
+    ],
+    "removed": [
+      "/*",
+      "",
+      "Website: https://banglastream.net/news/bsimqsivbo25",
+      "Twitter: https://x.com/MarioNawfal/status/2059752520298209470",
+      "Telegram: https://t.me/ALBITRUMP",
+      "",
+      "*/",
+      "",
+      "",
+      "        function addLiquidityETH(",
+      "    constructor() ERC20(unicode\"Albino Buffalo Trump\", unicode\"ALBITRUMP\") payable {"
+    ]
+  }
+]

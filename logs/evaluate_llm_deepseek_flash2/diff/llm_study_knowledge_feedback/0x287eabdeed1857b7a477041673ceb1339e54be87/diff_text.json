@@ -1,0 +1,80 @@
+[
+  {
+    "file": "src/DELData.sol",
+    "original_lines": 48,
+    "ported_lines": 47,
+    "added": [],
+    "removed": [
+      "pragma solidity ^0.8.24;"
+    ]
+  },
+  {
+    "file": "src/DELDataStore.sol",
+    "original_lines": 32,
+    "ported_lines": 32,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DELTuner.sol",
+    "original_lines": 328,
+    "ported_lines": 335,
+    "added": [
+      "    uint8 public constant F_RESET = 255;",
+      "    /// @dev The most recent caller to call any setter on a given",
+      "        if (_del == address(0)) {",
+      "            revert(\"ZeroAddress\");",
+      "        }",
+      "        if (newDel == address(0)) {",
+      "            revert(\"ZeroAddress\");",
+      "        }",
+      "        if (tx.accounts.caller.key != IDEL(del).owner()) {",
+      "            revert(\"NotDelOwner\");",
+      "        }",
+      "            revert(\"OutOfBounds\");",
+      "        if (IDEL(del).ownerOf(tokenId) != tx.accounts.caller.key) {",
+      "            revert(\"NotTokenOwner\");",
+      "        }",
+      "            emit TuneReset(tokenId, tx.accounts.caller.key, block.number);",
+      "            by:          tx.accounts.caller.key,",
+      "        emit TuneReset(tokenId, tx.accounts.caller.key, block.number);",
+      "        if (fieldIdx >= FIELD_COUNT) {",
+      "            revert(\"InvalidField\");",
+      "        }",
+      "        if (start >= len) {",
+      "            revert(\"PageOutOfRange\");",
+      "        }",
+      "        if (IDEL(del).ownerOf(tokenId) != tx.accounts.caller.key) {",
+      "            revert(\"NotTokenOwner\");",
+      "        }",
+      "        _lastTunedBy[tokenId] = tx.accounts.caller.key;",
+      "            by:          tx.accounts.caller.key,",
+      "        emit Tuned(tokenId, tx.accounts.caller.key, fieldIdx, oldValue, newValue, block.number);"
+    ],
+    "removed": [
+      "    uint8 public constant F_RESET = type(uint8).max;",
+      "",
+      "    error NotTokenOwner();",
+      "    error NotDelOwner();",
+      "    error ZeroAddress();",
+      "    error OutOfBounds(uint8 fieldIdx);",
+      "    error PageOutOfRange();",
+      "    error InvalidField(uint8 fieldIdx);",
+      "    /// @dev The most recent `msg.sender` to call any setter on a given",
+      "        if (_del == address(0)) revert ZeroAddress();",
+      "        if (newDel == address(0)) revert ZeroAddress();",
+      "        if (msg.sender != IDEL(del).owner()) revert NotDelOwner();",
+      "            revert OutOfBounds(F_DEFORM_COMPLEXITY);",
+      "        if (IDEL(del).ownerOf(tokenId) != msg.sender) revert NotTokenOwner();",
+      "            emit TuneReset(tokenId, msg.sender, block.number);",
+      "            by:          msg.sender,",
+      "        emit TuneReset(tokenId, msg.sender, block.number);",
+      "        if (fieldIdx >= FIELD_COUNT) revert InvalidField(fieldIdx);",
+      "        if (start >= len) revert PageOutOfRange();",
+      "        if (IDEL(del).ownerOf(tokenId) != msg.sender) revert NotTokenOwner();",
+      "        _lastTunedBy[tokenId] = msg.sender;",
+      "            by:          msg.sender,",
+      "        emit Tuned(tokenId, msg.sender, fieldIdx, oldValue, newValue, block.number);"
+    ]
+  }
+]

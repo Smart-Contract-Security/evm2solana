@@ -1,0 +1,12 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 416,
+    "ported_lines": 414,
+    "added": [],
+    "removed": [
+      "",
+      "        "
+    ]
+  }
+]

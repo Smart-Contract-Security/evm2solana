@@ -1,0 +1,50 @@
+[
+  {
+    "file": "src/ChainConfig.sol",
+    "original_lines": 22,
+    "ported_lines": 20,
+    "added": [
+      "library ChainConfig {",
+      "    uint64 internal constant ETHEREUM_MAINNET_CHAIN_ID = 1;",
+      "    uint64 internal constant BASE_CHAIN_ID = 8453;",
+      "    address internal constant ETHEREUM_POOL_MANAGER = address(0x000000000004444c5dc75cB358380D2e3dE08A90);",
+      "    address internal constant BASE_POOL_MANAGER = address(0x498581fF718922c3f8e6A244956aF099B2652b2b);",
+      "    function isSupportedChain(uint64 chainId) internal pure returns (bool) {",
+      "    function poolManager(uint64 chainId) internal pure returns (address) {",
+      "        revert(\"UnsupportedChain\");"
+    ],
+    "removed": [
+      "error UnsupportedChain(uint256 chainId);",
+      "library ChainConfig {",
+      "    uint256 internal constant ETHEREUM_MAINNET_CHAIN_ID = 1;",
+      "    uint256 internal constant BASE_CHAIN_ID = 8453;",
+      "    address internal constant ETHEREUM_POOL_MANAGER = 0x000000000004444c5dc75cB358380D2e3dE08A90;",
+      "    address internal constant BASE_POOL_MANAGER = 0x498581fF718922c3f8e6A244956aF099B2652b2b;",
+      "",
+      "    function isSupportedChain(uint256 chainId) internal pure returns (bool) {",
+      "    function poolManager(uint256 chainId) internal pure returns (address) {",
+      "        revert UnsupportedChain(chainId);"
+    ]
+  },
+  {
+    "file": "src/DaemonRenderer.sol",
+    "original_lines": 155,
+    "ported_lines": 155,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonToken.sol",
+    "original_lines": 385,
+    "ported_lines": 385,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/DaemonWrapper.sol",
+    "original_lines": 163,
+    "ported_lines": 163,
+    "added": [],
+    "removed": []
+  }
+]

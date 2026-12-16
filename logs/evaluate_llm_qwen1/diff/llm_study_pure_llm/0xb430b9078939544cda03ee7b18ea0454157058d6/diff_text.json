@@ -1,0 +1,36 @@
+[
+  {
+    "file": "ONI_Main.sol",
+    "original_lines": 363,
+    "ported_lines": 344,
+    "added": [
+      "pragma solidity ^0.8.0;",
+      "@program_id(\"oni_main_program_id_11111111111111111111111\")",
+      "    @payer(payer_account)"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.35;",
+      "    address private _owner;",
+      "    address private _r1;",
+      "    address private _r2;",
+      "    address private _r3;",
+      "    address private _r3b;",
+      "    address private _r4;",
+      "",
+      "    uint256 private _totalMinted;",
+      "    uint256 private _totalFreeMinted;",
+      "    uint256 private _totalPaidMinted;",
+      "    bool    private _paused;",
+      "    uint256 private _royaltyBps = 400;",
+      "    uint256 private _mintPrice  = 0.0001 ether;",
+      "",
+      "    mapping(uint256 => address) private _owners;",
+      "    mapping(address => uint256) private _balances;",
+      "    mapping(uint256 => address) private _approved;",
+      "    mapping(address => mapping(address => bool)) private _approvedAll;",
+      "    mapping(address => bool) public freeMinted;",
+      "    mapping(uint256 => bool) private _burned;",
+      ""
+    ]
+  }
+]

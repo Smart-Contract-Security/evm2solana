@@ -1,0 +1,11 @@
+[
+  {
+    "file": "src/MandaliaStorage.sol",
+    "original_lines": 45,
+    "ported_lines": 46,
+    "added": [
+      "@program_id(\"MandaliaStorage11111111111111111111111111111111\")"
+    ],
+    "removed": []
+  }
+]

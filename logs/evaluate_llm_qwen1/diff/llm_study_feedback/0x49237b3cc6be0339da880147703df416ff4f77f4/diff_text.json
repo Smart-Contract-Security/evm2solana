@@ -1,0 +1,33 @@
+[
+  {
+    "file": "unisdev/UnisToken.sol",
+    "original_lines": 120,
+    "ported_lines": 130,
+    "added": [
+      "pragma solidity ^0.8.0;",
+      "@program_id(\"UnisToken11111111111111111111111111111111\")",
+      "",
+      "    @account({writable: true})",
+      "    uint256 public totalSupply;",
+      "",
+      "    @account({writable: true})",
+      "",
+      "    @account({writable: true})",
+      "",
+      "    @account({writable: true})",
+      "    bool public live;",
+      "    @payer(payer)",
+      "    constructor(@seed bytes seed) {",
+      "        totalSupply = SUPPLY;",
+      "        to.transfer(amount);"
+    ],
+    "removed": [
+      "pragma solidity 0.8.34;",
+      "    uint256 public totalSupply = SUPPLY;",
+      "    bool    public live;",
+      "    constructor() {",
+      "        (bool ok,) = to.call{value: amount}(\"\");",
+      "        require(ok, \"eth sweep failed\");"
+    ]
+  }
+]

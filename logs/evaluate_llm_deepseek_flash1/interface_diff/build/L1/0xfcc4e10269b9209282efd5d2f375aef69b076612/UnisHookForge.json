@@ -1,0 +1,209 @@
+{
+  "version": "0.0.1",
+  "name": "UnisHookForge",
+  "docs": [
+    "title: UnisHookForge - CREATE2 deployer for the shared UnisHook",
+    "notice: Target flag bits 0x00C8 = beforeSwap | afterSwap | beforeSwapReturnDelta.\nAn off-chain miner finds a salt whose predicted address satisfies\n`addr & 0x3FFF == 0x00C8`. Either call `mineCast` to brute-force\nthe salt on-chain (gas-heavy, demo use only) or pass a salt found\noff-chain into `castWithSalt`."
+  ],
+  "instructions": [
+    {
+      "name": "new",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "TARGET_FLAGS",
+      "accounts": [],
+      "args": [],
+      "returns": "u256"
+    },
+    {
+      "name": "FLAG_MASK",
+      "accounts": [],
+      "args": [],
+      "returns": "u256"
+    },
+    {
+      "name": "mineCast",
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creationcodewithargs",
+          "type": "bytes"
+        },
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "maxiterations",
+          "type": "u256"
+        },
+        {
+          "name": "newhookaccount",
+          "type": "publicKey"
+        },
+        {
+          "name": "payer",
+          "type": "publicKey"
+        },
+        {
+          "name": "systemprogram",
+          "type": "publicKey"
+        }
+      ],
+      "returns": {
+        "defined": "mineCast_returns"
+      }
+    },
+    {
+      "name": "castWithSalt",
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "creationcodewithargs",
+          "type": "bytes"
+        },
+        {
+          "name": "newhookaccount",
+          "type": "publicKey"
+        },
+        {
+          "name": "payer",
+          "type": "publicKey"
+        },
+        {
+          "name": "systemprogram",
+          "type": "publicKey"
+        }
+      ],
+      "returns": "publicKey"
+    },
+    {
+      "name": "predictAddress",
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "codehash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ],
+      "returns": "publicKey"
+    },
+    {
+      "name": "flagsOk",
+      "accounts": [],
+      "args": [
+        {
+          "name": "addr",
+          "type": "publicKey"
+        }
+      ],
+      "returns": "bool"
+    }
+  ],
+  "types": [
+    {
+      "name": "mineCast_returns",
+      "docs": [
+        "Data structure to hold the multiple returns of function mineCast"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "hook",
+            "type": "publicKey"
+          },
+          {
+            "name": "salt",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "HookForged",
+      "fields": [
+        {
+          "name": "hook",
+          "type": "publicKey",
+          "index": true
+        },
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          },
+          "index": true
+        }
+      ]
+    }
+  ]
+}

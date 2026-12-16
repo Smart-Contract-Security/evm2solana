@@ -1,0 +1,38 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 44,
+    "ported_lines": 45,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      "import { AccountInfo } from 'solana';",
+      "    constructor(@payer address payer) {",
+      "        balances[payer] = totalSupply;",
+      "    function transfer(address to, uint value, address caller) public returns(bool) {",
+      "        require(balanceOf(caller) >= value);",
+      "        balances[caller] -= value;",
+      "        emit Transfer(caller, to, value);",
+      "    function transferFrom(address from, address to, uint value, address caller) public returns(bool) {",
+      "        require(balanceOf(from) >= value);",
+      "        require(allowance[from][caller] >= value);",
+      "    function approve(address spender, uint value, address caller) public returns (bool) {",
+      "        allowance[caller][spender] = value;",
+      "        emit Approval(caller, spender, value);"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.2;",
+      "    constructor() {",
+      "        balances[msg.sender] = totalSupply;",
+      "    function transfer(address to, uint value) public returns(bool) {",
+      "        require(balanceOf(msg.sender) >= value, 'balance too low');",
+      "        balances[msg.sender] -= value;",
+      "       emit Transfer(msg.sender, to, value);",
+      "    function transferFrom(address from, address to, uint value) public returns(bool) {",
+      "        require(balanceOf(from) >= value, 'balance too low');",
+      "        require(allowance[from][msg.sender] >= value, 'allowance too low');",
+      "    function approve(address spender, uint value) public returns (bool) {",
+      "        allowance[msg.sender][spender] = value;",
+      "        emit Approval(msg.sender, spender, value);"
+    ]
+  }
+]

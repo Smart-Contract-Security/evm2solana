@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: Apache-2.0
+pragma solidity >=0.8.0;
+
+import {TokenRouter} from "./libs/TokenRouter.sol";
+import {Quote} from "../interfaces/ITokenBridge.sol";
+
+/**
+ * @title Hyperlane ERC20 Token Router that extends ERC20 with remote transfer functionality.
+ * @author Abacus Works
+ * @dev Supply on each chain is not constant but the aggregate supply across all chains is.
+ */
+contract HypERC20 is TokenRouter {
+    uint8 private immutable _decimals;
+    string private _name;
+    string private _symbol;
+    mapping(address => uint256) private _balances;
+    uint256 private _totalSupply;
+
+    constructor(
+        uint8 __decimals,
+        uint256 _scaleNumerator,
+        uint256 _scaleDenominator,
+        address _mailbox
+    ) TokenRouter(_scaleNumerator, _scaleDenominator, _mailbox) {
+        _decimals = __decimals;
+    }
+
+    /**
+     * @notice Initializes the Hyperlane router, ERC20 metadata, and mints initial supply to deployer.
+     * @param _totalSupply The initial supply of the token.
+     * @param _name The name of the token.
+     * @param _symbol The symbol of the token.
+     */
+    function initialize(
+        uint256 _totalSupply,
+        string memory _name,
+        string memory _symbol,
+        address _hook,
+        address _interchainSecurityModule,
+        address _owner
+    ) public {
+        // Initialize ERC20 metadata
+        _setName(_name);
+        _setSymbol(_symbol);
+        _mint(msg.sender, _totalSupply);
+        _MailboxClient_initialize(_hook, _interchainSecurityModule, _owner);
+    }
+
+    function decimals() public view returns (uint8) {
+        return _decimals;
+    }
+
+    function name() public view returns (string memory) {
+        return _name;
+    }
+
+    function symbol() public view returns (string memory) {
+        return _symbol;
+    }
+
+    function totalSupply() public view returns (uint256) {
+        return _totalSupply;
+    }
+
+    function balanceOf(address account) public view returns (uint256) {
+        return _balances[account];
+    }
+
+    function transfer(address recipient, uint256 amount) public returns (bool) {
+        _transfer(msg.sender, recipient, amount);
+        return true;
+    }
+
+    function allowance(address owner, address spender) public view returns (uint256) {
+        return 0;
+    }
+
+    function approve(address spender, uint256 amount) public returns (bool) {
+        return true;
+    }
+
+    function transferFrom(address sender, address recipient, uint256 amount) public returns (bool) {
+        _transfer(sender, recipient, amount);
+        return true;
+    }
+
+    function _transfer(address sender, address recipient, uint256 amount) internal {
+        require(sender != address(0), "ERC20: transfer from the zero address");
+        require(recipient != address(0), "ERC20: transfer to the zero address");
+        require(_balances[sender] >= amount, "ERC20: transfer amount exceeds balance");
+        _balances[sender] -= amount;
+        _balances[recipient] += amount;
+    }
+
+    function _mint(address account, uint256 amount) internal {
+        require(account != address(0), "ERC20: mint to the zero address");
+        _totalSupply += amount;
+        _balances[account] += amount;
+    }
+
+    function _burn(address account, uint256 amount) internal {
+        require(account != address(0), "ERC20: burn from the zero address");
+        require(_balances[account] >= amount, "ERC20: burn amount exceeds balance");
+        _balances[account] -= amount;
+        _totalSupply -= amount;
+    }
+
+    function _setName(string memory newName) internal {
+        _name = newName;
+    }
+
+    function _setSymbol(string memory newSymbol) internal {
+        _symbol = newSymbol;
+    }
+
+    // ============ TokenRouter overrides ============
+
+    /**
+     * @inheritdoc TokenRouter
+     */
+    function token() public view override returns (address) {
+        return address(this);
+    }
+
+    /**
+     * @inheritdoc TokenRouter
+     * @dev Overrides to burn `_amount` of token from `msg.sender` balance.
+     * @dev Known overrides:
+     * - HypERC4626: Converts the amount to shares and burns from the User (via HypERC20 implementation)
+     */
+    // solhint-disable-next-line hyperlane/no-virtual-override
+    function _transferFromSender(uint256 _amount) internal virtual override {
+        _burn(msg.sender, _amount);
+    }
+
+    /**
+     * @inheritdoc TokenRouter
+     * @dev Overrides to mint `_amount` of token to `_recipient` balance.
+     */
+    function _transferTo(
+        address _recipient,
+        uint256 _amount
+    ) internal override {
+        _mint(_recipient, _amount);
+    }
+}
