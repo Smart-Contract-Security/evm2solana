@@ -24,16 +24,21 @@ def load_asts(project_dir: Path) -> dict[str, dict]:
         f.relative_to(project_dir).as_posix(): f.read_text("utf-8", errors="replace")
         for f in project_dir.rglob("*.sol")
     }
-    remappings = (metadata.get("solc_settings") or {}).get("remappings", [])
+    solc_settings = metadata.get("solc_settings") or {}
+    remappings = solc_settings.get("remappings", [])
     remappings = [r for r in remappings if isinstance(r, str) and r.strip()]
+
+    settings = {
+        "remappings": remappings,
+        "outputSelection": {"*": {"": ["ast"]}},
+    }
+    if solc_settings.get("evmVersion"):
+        settings["evmVersion"] = solc_settings["evmVersion"]
 
     standard_json = {
         "language": "Solidity",
         "sources": {name: {"content": content} for name, content in sources.items()},
-        "settings": {
-            "remappings": remappings,
-            "outputSelection": {"*": {"": ["ast"]}},
-        },
+        "settings": settings,
     }
 
     try:

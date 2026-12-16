@@ -22,7 +22,7 @@ def load_tier(case: str, tier: str) -> list[dict]:
             records.append(json.loads(line))
     return records
 
-def scan_tier(records: list[dict]) -> dict:
+def scan_tier(records: list[dict], excluded: set[str]) -> dict:
     success = 0
     infra_failed = 0
     failed = 0
@@ -36,6 +36,8 @@ def scan_tier(records: list[dict]) -> dict:
             infra_failed += 1
         else:
             failed += 1
+            if r["address"] in excluded:
+                continue
             errors = r.get("errors", [])
             total_errors += len(errors)
             unique_errors.update(errors)
@@ -51,7 +53,19 @@ def scan_tier(records: list[dict]) -> dict:
     }  
 
 if __name__ == "__main__":
-    summary: dict = {"cases": {}}
+    excluded = {
+        r["address"]
+        for case in CASES
+        for tier in config.TIERS
+        for r in load_tier(case, tier)
+        if r.get("infra_failed", False)
+    }
+    project_count = sum(len(load_tier("dataset", tier)) for tier in config.TIERS)
+    summary: dict = {
+        "excluded_projects": sorted(excluded),
+        "common_projects": project_count - len(excluded),
+        "cases": {},
+    }
 
     for case in CASES:
         per_tier = {}
@@ -59,7 +73,7 @@ if __name__ == "__main__":
         all_unique: set[str] = set()
 
         for tier in config.TIERS:
-            scan_dict = scan_tier(load_tier(case, tier))
+            scan_dict = scan_tier(load_tier(case, tier), excluded)
             all_unique.update(scan_dict.pop("_unique_set"))
             per_tier[tier] = scan_dict
             for key in total:
