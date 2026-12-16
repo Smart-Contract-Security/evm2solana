@@ -1,0 +1,140 @@
+{
+  "version": "0.0.1",
+  "name": "MandaliaStorage",
+  "docs": [
+    "title: MandaliaStorage",
+    "notice: Holds per-token state for the Mandalia NFT. Writes restricted to the bound NFT contract.\nRead-only externally. ~34 bytes per token (bytes32 seed + uint16 txCount)."
+  ],
+  "instructions": [
+    {
+      "name": "new",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "nft",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [],
+      "returns": "publicKey"
+    },
+    {
+      "name": "init",
+      "docs": [
+        "notice: One-time bind to the NFT contract. Resolves the chicken-and-egg of cross-references.",
+        "dev: Deploy order: (1) deploy MandaliaStorage; (2) deploy Mandalia(renderer, address(this), startTime);\n(3) call MandaliaStorage.init(mandaliaAddress). After init, this contract is locked to that NFT forever."
+      ],
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "nft",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "setSeed",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenid",
+          "type": "u256"
+        },
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "incrementTransferCount",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenid",
+          "type": "u256"
+        }
+      ]
+    },
+    {
+      "name": "seedOf",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenid",
+          "type": "u256"
+        }
+      ],
+      "returns": {
+        "array": [
+          "u8",
+          32
+        ]
+      }
+    },
+    {
+      "name": "transferCountOf",
+      "accounts": [
+        {
+          "name": "dataAccount",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenid",
+          "type": "u256"
+        }
+      ],
+      "returns": "u16"
+    }
+  ]
+}

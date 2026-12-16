@@ -1,0 +1,313 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol",
+    "original_lines": 67,
+    "ported_lines": 67,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 75,
+    "added": [
+      "interface IERC20 {",
+      "    /**",
+      "     * @dev Returns the amount of tokens in existence.",
+      "     */",
+      "    function totalSupply() external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Returns the amount of tokens owned by `account`.",
+      "     */",
+      "    function balanceOf(address account) external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Moves `amount` tokens from the caller's account to `to`.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * Emits a {Transfer} event.",
+      "     */",
+      "    function transfer(address to, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Returns the remaining number of tokens that `spender` will be",
+      "     * allowed to spend on behalf of `owner` through {transferFrom}. This is",
+      "     * zero by default.",
+      "     *",
+      "     * This value changes when {approve} or {transferFrom} are called.",
+      "     */",
+      "    function allowance(address owner, address spender) external view returns (uint256);",
+      "",
+      "    /**",
+      "     * @dev Sets `amount` as the allowance of `spender` over the caller's tokens.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * IMPORTANT: Beware that changing an allowance with this method brings the risk",
+      "     * that someone may use both the old and the new allowance by unfortunate",
+      "     * transaction ordering. One possible solution to mitigate this race",
+      "     * condition is to first reduce the spender's allowance to 0 and set the",
+      "     * desired value afterwards:",
+      "     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729",
+      "     *",
+      "     * Emits an {Approval} event.",
+      "     */",
+      "    function approve(address spender, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Moves `amount` tokens from `from` to `to` using the",
+      "     * allowance mechanism. `amount` is then deducted from the caller's",
+      "     * allowance.",
+      "     *",
+      "     * Returns a boolean value indicating whether the operation succeeded.",
+      "     *",
+      "     * Emits a {Transfer} event.",
+      "     */",
+      "    function transferFrom(address from, address to, uint256 amount) external returns (bool);",
+      "",
+      "    /**",
+      "     * @dev Emitted when `value` tokens are moved from one account (`from`) to",
+      "     * another (`to`).",
+      "     *",
+      "     * Note that `value` may be zero.",
+      "     */",
+      "    event Transfer(address indexed from, address indexed to, uint256 value);",
+      "",
+      "    /**",
+      "     * @dev Emitted when the allowance of a `spender` for an `owner` is set by",
+      "     * a call to {approve}. `value` is the new allowance.",
+      "     */",
+      "    event Approval(address indexed owner, address indexed spender, uint256 value);",
+      "}"
+    ],
+    "removed": [
+      "import {IERC20} from \"../token/ERC20/IERC20.sol\";"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 199,
+    "ported_lines": 199,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "original_lines": 150,
+    "ported_lines": 150,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+    "original_lines": 34,
+    "ported_lines": 34,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Panic.sol",
+    "original_lines": 57,
+    "ported_lines": 57,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 87,
+    "ported_lines": 87,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+    "original_lines": 122,
+    "ported_lines": 122,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 125,
+    "added": [
+      "        r.value = address(uint160(uint256(slot)));",
+      "        r.value = slot != bytes32(0);",
+      "        r.value = slot;",
+      "        r.value = uint256(slot);",
+      "        r.value = int256(uint256(slot));",
+      "        r.value = string(abi.encodePacked(slot));",
+      "        r.value = store;",
+      "        r.value = abi.encodePacked(slot);",
+      "        r.value = store;"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+    "original_lines": 116,
+    "ported_lines": 116,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+    "original_lines": 180,
+    "ported_lines": 180,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+    "original_lines": 160,
+    "ported_lines": 160,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+    "original_lines": 84,
+    "ported_lines": 75,
+    "added": [
+      "        bytes memory prefix = hex\"19457468657265756d205369676e6564204d6573736167653a0a3332\";",
+      "        digest = keccak256(abi.encodePacked(prefix, messageHash));",
+      "        return keccak256(abi.encodePacked(hex\"1900\", validator, data));",
+      "        digest = keccak256(abi.encodePacked(hex\"1901\", domainSeparator, structHash));"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            mstore(0x00, \"\\x19Ethereum Signed Message:\\n32\") // 32 is the bytes-length of messageHash",
+      "            mstore(0x1c, messageHash) // 0x1c (28) is the length of the prefix",
+      "            digest := keccak256(0x00, 0x3c) // 0x3c is the length of the prefix (0x1c) + messageHash (0x20)",
+      "        }",
+      "        return keccak256(abi.encodePacked(hex\"19_00\", validator, data));",
+      "        assembly (\"memory-safe\") {",
+      "            let ptr := mload(0x40)",
+      "            mstore(ptr, hex\"19_01\")",
+      "            mstore(add(ptr, 0x02), domainSeparator)",
+      "            mstore(add(ptr, 0x22), structHash)",
+      "            digest := keccak256(ptr, 0x42)",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+    "original_lines": 685,
+    "ported_lines": 685,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+    "original_lines": 1162,
+    "ported_lines": 1160,
+    "added": [
+      "        u = b ? 1 : 0;"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            u := iszero(iszero(b))",
+      "        }"
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+    "original_lines": 68,
+    "ported_lines": 68,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/SpcxSaleCollector.sol",
+    "original_lines": 418,
+    "ported_lines": 418,
+    "added": [],
+    "removed": []
+  }
+]

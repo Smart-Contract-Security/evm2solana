@@ -1,0 +1,19 @@
+[
+  {
+    "file": "src/MandaliaStorage.sol",
+    "original_lines": 45,
+    "ported_lines": 41,
+    "added": [
+      "        require(nft == address(0), \"AlreadyInitialized\");",
+      "        require(tx.accounts.dataAccount.key == nft, \"NotNFT\");"
+    ],
+    "removed": [
+      "pragma solidity ^0.8.24;",
+      "    error NotNFT();",
+      "    error AlreadyInitialized();",
+      "",
+      "        if (nft != address(0)) revert AlreadyInitialized();",
+      "        if (msg.sender != nft) revert NotNFT();"
+    ]
+  }
+]

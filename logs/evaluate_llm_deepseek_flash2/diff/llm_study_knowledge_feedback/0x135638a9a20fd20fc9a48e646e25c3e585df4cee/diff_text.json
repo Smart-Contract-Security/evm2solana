@@ -1,0 +1,89 @@
+[
+  {
+    "file": "contracts/diamond/facets/DiamondLoupeFacet.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [
+      "    function facets() external view returns (Facet[] memory facets_) {",
+      "    function facetFunctionSelectors(address facet) external view returns (bytes4[] memory selectors) {",
+      "    function facetAddresses() external view returns (address[] memory facetAddresses_) {",
+      "    function facetAddress(bytes4 selector) external view returns (address facetAddress_) {"
+    ],
+    "removed": [
+      "    function facets() external view override returns (Facet[] memory facets_) {",
+      "    function facetFunctionSelectors(address facet) external view override returns (bytes4[] memory selectors) {",
+      "    function facetAddresses() external view override returns (address[] memory facetAddresses_) {",
+      "    function facetAddress(bytes4 selector) external view override returns (address facetAddress_) {"
+    ]
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondCut.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/interfaces/IDiamondLoupe.sol",
+    "original_lines": 17,
+    "ported_lines": 17,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/diamond/libraries/LibDiamond.sol",
+    "original_lines": 187,
+    "ported_lines": 172,
+    "added": [
+      "    function enforceIsContractOwner(address caller) internal view {",
+      "        if (caller != diamondStorage().contractOwner) {",
+      "            revert(\"NotContractOwner\");",
+      "                revert(\"InvalidFacetCut\");",
+      "            revert(\"InvalidFacetCut\");",
+      "                revert(\"FunctionAlreadyExists\");",
+      "            revert(\"InvalidFacetCut\");",
+      "                revert(\"CannotReplaceFunctionWithSameFacet\");",
+      "            revert(\"InvalidFacetCut\");",
+      "            revert(\"FunctionDoesNotExist\");",
+      "            revert(\"CannotRemoveImmutableFunction\");",
+      "        // delegatecall is not available on Solana, so we skip the initialization call",
+      "        // The initialization logic would need to be handled differently on Solana",
+      "        // extcodesize is not available on Solana",
+      "        // On Solana, all accounts are 32 bytes, so we cannot check for contract code size",
+      "        // This check is skipped on Solana"
+    ],
+    "removed": [
+      "    error NotContractOwner();",
+      "    error InvalidFacetCut();",
+      "    error FunctionAlreadyExists();",
+      "    error FunctionDoesNotExist();",
+      "    error CannotReplaceFunctionWithSameFacet();",
+      "    error CannotRemoveImmutableFunction();",
+      "    error FacetHasNoCode();",
+      "    error InitializationFailed();",
+      "",
+      "    function enforceIsContractOwner() internal view {",
+      "        if (msg.sender != diamondStorage().contractOwner) {",
+      "            revert NotContractOwner();",
+      "                revert InvalidFacetCut();",
+      "            revert InvalidFacetCut();",
+      "                revert FunctionAlreadyExists();",
+      "            revert InvalidFacetCut();",
+      "                revert CannotReplaceFunctionWithSameFacet();",
+      "            revert InvalidFacetCut();",
+      "            revert FunctionDoesNotExist();",
+      "            revert CannotRemoveImmutableFunction();",
+      "        (bool success, ) = init.delegatecall(calldata_);",
+      "        if (!success) {",
+      "            revert InitializationFailed();",
+      "        }",
+      "        uint256 contractSize;",
+      "        assembly {",
+      "            contractSize := extcodesize(contractAddress)",
+      "        }",
+      "        if (contractSize == 0) {",
+      "            revert FacetHasNoCode();",
+      "        }"
+    ]
+  }
+]

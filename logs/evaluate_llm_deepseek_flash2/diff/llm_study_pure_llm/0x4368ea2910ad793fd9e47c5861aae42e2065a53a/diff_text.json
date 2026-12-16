@@ -1,0 +1,30 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/airdrop/AirdropperV2.sol",
+    "original_lines": 27,
+    "ported_lines": 27,
+    "added": [],
+    "removed": []
+  }
+]

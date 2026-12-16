@@ -1,0 +1,22 @@
+[
+  {
+    "file": "unisdev/UnisHookForge.sol",
+    "original_lines": 69,
+    "ported_lines": 70,
+    "added": [
+      "        revert(\"MineFailed\");",
+      "        bytes memory code = creationCodeWithArgs;",
+      "            let p := add(code, 0x20)",
+      "            let len := mload(code)",
+      "            hook := create2(0, p, len, salt)",
+      "        if (hook == address(0)) revert(\"CreateFailed\");"
+    ],
+    "removed": [
+      "        revert MineFailed();",
+      "            let p := mload(0x40)",
+      "            calldatacopy(p, creationCodeWithArgs.offset, creationCodeWithArgs.length)",
+      "            hook := create2(0, p, creationCodeWithArgs.length, salt)",
+      "        if (hook == address(0)) revert CreateFailed();"
+    ]
+  }
+]

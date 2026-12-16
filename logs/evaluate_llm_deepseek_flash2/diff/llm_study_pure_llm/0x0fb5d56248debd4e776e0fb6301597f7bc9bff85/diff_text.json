@@ -1,0 +1,173 @@
+[
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC1363.sol",
+    "original_lines": 86,
+    "ported_lines": 86,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC165.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/IERC20.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 162,
+    "ported_lines": 162,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 305,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 280,
+    "ported_lines": 280,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/StorageSlot.sol",
+    "original_lines": 143,
+    "ported_lines": 125,
+    "added": [
+      "        r.value = address(uint160(uint256(slot)));",
+      "        r.value = slot != bytes32(0);",
+      "        r.value = slot;",
+      "        r.value = uint256(slot);",
+      "        r.value = int256(uint256(slot));",
+      "        r.value = string(abi.encodePacked(slot));",
+      "        r.value = store;",
+      "        r.value = abi.encodePacked(slot);",
+      "        r.value = store;"
+    ],
+    "removed": [
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := slot",
+      "        }",
+      "        assembly (\"memory-safe\") {",
+      "            r.slot := store.slot",
+      "        }"
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/Treasury.sol",
+    "original_lines": 220,
+    "ported_lines": 220,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IAccessController.sol",
+    "original_lines": 18,
+    "ported_lines": 18,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IAssetRegistry.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/ISwapRouter.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IVault.sol",
+    "original_lines": 27,
+    "ported_lines": 27,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libs/Errors.sol",
+    "original_lines": 31,
+    "ported_lines": 31,
+    "added": [],
+    "removed": []
+  }
+]

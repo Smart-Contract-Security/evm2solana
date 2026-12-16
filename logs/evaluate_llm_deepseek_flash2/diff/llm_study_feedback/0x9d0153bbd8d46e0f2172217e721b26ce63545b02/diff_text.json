@@ -1,0 +1,27 @@
+[
+  {
+    "file": "Token.sol",
+    "original_lines": 44,
+    "ported_lines": 48,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      "",
+      "import \"solana\";",
+      "    constructor() payable {",
+      "    function balanceOf(address owner) public view returns(uint) {",
+      "        require(balanceOf(msg.sender) >= value);",
+      "        emit Transfer(msg.sender, to, value);",
+      "        require(balanceOf(from) >= value);",
+      "        require(allowance[from][msg.sender] >= value);",
+      "        allowance[from][msg.sender] -= value;"
+    ],
+    "removed": [
+      "    constructor() {",
+      "    function balanceOf(address owner) public returns(uint) {",
+      "        require(balanceOf(msg.sender) >= value, 'balance too low');",
+      "       emit Transfer(msg.sender, to, value);",
+      "        require(balanceOf(from) >= value, 'balance too low');",
+      "        require(allowance[from][msg.sender] >= value, 'allowance too low');"
+    ]
+  }
+]

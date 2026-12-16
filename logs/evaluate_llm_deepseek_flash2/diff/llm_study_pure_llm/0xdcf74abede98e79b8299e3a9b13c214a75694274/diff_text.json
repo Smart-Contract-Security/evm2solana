@@ -1,0 +1,91 @@
+[
+  {
+    "file": "@openzeppelin/contracts-v5/access/AccessControl.sol",
+    "original_lines": 209,
+    "ported_lines": 209,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/access/IAccessControl.sol",
+    "original_lines": 98,
+    "ported_lines": 99,
+    "added": [
+      "     * If `account` had been granted `role`, emits a {RoleRevoked}",
+      "     * event."
+    ],
+    "removed": [
+      "     * If `account` had been granted `role`, emits a {RoleRevoked} event."
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/interfaces/draft-IERC6093.sol",
+    "original_lines": 161,
+    "ported_lines": 161,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/token/ERC20/ERC20.sol",
+    "original_lines": 316,
+    "ported_lines": 316,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/token/ERC20/extensions/ERC20Pausable.sol",
+    "original_lines": 33,
+    "ported_lines": 33,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/utils/Pausable.sol",
+    "original_lines": 119,
+    "ported_lines": 119,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/utils/introspection/ERC165.sol",
+    "original_lines": 27,
+    "ported_lines": 27,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-v5/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/vSMT3.sol",
+    "original_lines": 228,
+    "ported_lines": 228,
+    "added": [],
+    "removed": []
+  }
+]

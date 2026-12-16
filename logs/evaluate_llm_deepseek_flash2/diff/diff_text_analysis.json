@@ -1,0 +1,107 @@
+{
+  "original": {
+    "files": 1192,
+    "total_lines": 192160,
+    "code": 90507,
+    "comment": 79900,
+    "blank": 21753
+  },
+  "strategies": {
+    "llm_study_pure_llm": {
+      "projects": 100,
+      "files": 1192,
+      "removed_breakdown": {
+        "code": {
+          "lines": 2793,
+          "pct_of_original": 3.1
+        },
+        "comment": {
+          "lines": 9593,
+          "pct_of_original": 12.0
+        },
+        "blank": {
+          "lines": 1366,
+          "pct_of_original": 6.3
+        }
+      },
+      "added_breakdown": {
+        "code": {
+          "lines": 2495,
+          "pct_of_original": 2.8
+        },
+        "comment": {
+          "lines": 52159,
+          "pct_of_original": 65.3
+        },
+        "blank": {
+          "lines": 294,
+          "pct_of_original": 1.4
+        }
+      }
+    },
+    "llm_study_feedback": {
+      "projects": 100,
+      "files": 1192,
+      "removed_breakdown": {
+        "code": {
+          "lines": 14098,
+          "pct_of_original": 15.6
+        },
+        "comment": {
+          "lines": 11147,
+          "pct_of_original": 14.0
+        },
+        "blank": {
+          "lines": 2087,
+          "pct_of_original": 9.6
+        }
+      },
+      "added_breakdown": {
+        "code": {
+          "lines": 22220,
+          "pct_of_original": 24.6
+        },
+        "comment": {
+          "lines": 45401,
+          "pct_of_original": 56.8
+        },
+        "blank": {
+          "lines": 1883,
+          "pct_of_original": 8.7
+        }
+      }
+    },
+    "llm_study_knowledge_feedback": {
+      "projects": 100,
+      "files": 1192,
+      "removed_breakdown": {
+        "code": {
+          "lines": 22990,
+          "pct_of_original": 25.4
+        },
+        "comment": {
+          "lines": 30676,
+          "pct_of_original": 38.4
+        },
+        "blank": {
+          "lines": 3797,
+          "pct_of_original": 17.5
+        }
+      },
+      "added_breakdown": {
+        "code": {
+          "lines": 27897,
+          "pct_of_original": 30.8
+        },
+        "comment": {
+          "lines": 41545,
+          "pct_of_original": 52.0
+        },
+        "blank": {
+          "lines": 2657,
+          "pct_of_original": 12.2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "file": "lib/seadrop/lib/ERC721A/contracts/ERC721A.sol",
+    "original_lines": 1091,
+    "ported_lines": 1091,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/ERC721A/contracts/IERC721A.sol",
+    "original_lines": 282,
+    "ported_lines": 282,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/openzeppelin-contracts/contracts/interfaces/IERC2981.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/solmate/src/utils/ReentrancyGuard.sol",
+    "original_lines": 19,
+    "ported_lines": 19,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/utility-contracts/src/ConstructorInitializable.sol",
+    "original_lines": 19,
+    "ported_lines": 19,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/lib/utility-contracts/src/TwoStepOwnable.sol",
+    "original_lines": 104,
+    "ported_lines": 104,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/ERC721ContractMetadata.sol",
+    "original_lines": 373,
+    "ported_lines": 373,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/ERC721SeaDrop.sol",
+    "original_lines": 646,
+    "ported_lines": 646,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/interfaces/ICreatorToken.sol",
+    "original_lines": 23,
+    "ported_lines": 23,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/interfaces/INonFungibleSeaDropToken.sol",
+    "original_lines": 187,
+    "ported_lines": 187,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/interfaces/ISeaDrop.sol",
+    "original_lines": 347,
+    "ported_lines": 347,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/interfaces/ISeaDropTokenContractMetadata.sol",
+    "original_lines": 149,
+    "ported_lines": 149,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/interfaces/ITransferValidator.sol",
+    "original_lines": 23,
+    "ported_lines": 23,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/lib/ERC721AConduitPreapproved.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/lib/ERC721SeaDropStructsErrorsAndEvents.sol",
+    "original_lines": 65,
+    "ported_lines": 65,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/lib/ERC721TransferValidator.sol",
+    "original_lines": 33,
+    "ported_lines": 33,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/lib/SeaDropErrorsAndEvents.sol",
+    "original_lines": 322,
+    "ported_lines": 322,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/seadrop/src/lib/SeaDropStructs.sol",
+    "original_lines": 144,
+    "ported_lines": 144,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/Blupets.sol",
+    "original_lines": 178,
+    "ported_lines": 178,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/IBlupetsCore.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/IBlupetsRenderer.sol",
+    "original_lines": 6,
+    "ported_lines": 6,
+    "added": [],
+    "removed": []
+  }
+]

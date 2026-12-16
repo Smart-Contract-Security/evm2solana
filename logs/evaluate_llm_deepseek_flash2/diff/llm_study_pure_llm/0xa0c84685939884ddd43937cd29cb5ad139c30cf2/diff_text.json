@@ -1,0 +1,24 @@
+[
+  {
+    "file": "DogeCoin2.sol",
+    "original_lines": 583,
+    "ported_lines": 580,
+    "added": [
+      "// SPDX-License-Identifier: Unlicensed",
+      "contract DogeCoin2 is Context, IERC20, Ownable {",
+      "    mapping(address => bool) public bots;",
+      "    mapping(address => uint256) public _buyMap;",
+      "        IUniswapV2Router02 _uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);"
+    ],
+    "removed": [
+      "/**",
+      "Telegram: https://t.me/doge2meme",
+      "*/",
+      "",
+      "// SPDX-License-Identifier: Unlicensed ",
+      "contract DogeCoin2  is Context, IERC20, Ownable {",
+      "    mapping(address => bool) public bots; mapping (address => uint256) public _buyMap;",
+      "        IUniswapV2Router02 _uniswapV2Router = IUniswapV2Router02(0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D);//"
+    ]
+  }
+]

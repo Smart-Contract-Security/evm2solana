@@ -1,0 +1,208 @@
+[
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "original_lines": 90,
+    "ported_lines": 90,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+    "original_lines": 118,
+    "ported_lines": 118,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Address.sol",
+    "original_lines": 159,
+    "ported_lines": 159,
+    "added": [
+      "     * @dev The SOL balance of the account is not enough to perform the operation.",
+      "     * @dev Replacement for Solidity's `transfer`: sends `amount` lamports to",
+      "     * but also transferring `value` lamports to `target`.",
+      "     * - the calling contract must have a SOL balance of at least `value`."
+    ],
+    "removed": [
+      "     * @dev The ETH balance of the account is not enough to perform the operation.",
+      "     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to",
+      "     * but also transferring `value` wei to `target`.",
+      "     * - the calling contract must have an ETH balance of at least `value`."
+    ]
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+    "original_lines": 84,
+    "ported_lines": 84,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+    "original_lines": 95,
+    "ported_lines": 95,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/interfaces/IERC1967Upgradeable.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/interfaces/draft-IERC1822Upgradeable.sol",
+    "original_lines": 20,
+    "ported_lines": 20,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol",
+    "original_lines": 170,
+    "ported_lines": 170,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/beacon/IBeaconUpgradeable.sol",
+    "original_lines": 16,
+    "ported_lines": 16,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+    "original_lines": 166,
+    "ported_lines": 166,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+    "original_lines": 112,
+    "ported_lines": 112,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+    "original_lines": 244,
+    "ported_lines": 244,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol",
+    "original_lines": 41,
+    "ported_lines": 41,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts-upgradeable/utils/StorageSlotUpgradeable.sol",
+    "original_lines": 138,
+    "ported_lines": 128,
+    "added": [
+      "        r.value = address(0);",
+      "        // Store the slot in a way that can be accessed via storage pointer",
+      "        // Solang does not support inline assembly, so we use a workaround",
+      "        // by storing the slot in a temporary variable and using it as a key",
+      "        // This is a simplified approach; actual usage would require a different pattern",
+      "        // For Solana, storage is account-based, so this function is a no-op placeholder",
+      "        // The caller must handle storage mapping manually",
+      "        return r;",
+      "        r.value = false;",
+      "        return r;",
+      "        r.value = bytes32(0);",
+      "        return r;",
+      "        r.value = 0;",
+      "        return r;",
+      "        r.value = \"\";",
+      "        return r;",
+      "        r.value = store;",
+      "        return r;",
+      "        r.value = \"\";",
+      "        return r;",
+      "        r.value = store;",
+      "        return r;"
+    ],
+    "removed": [
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := store.slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := slot",
+      "        }",
+      "        /// @solidity memory-safe-assembly",
+      "        assembly {",
+      "            r.slot := store.slot",
+      "        }"
+    ]
+  },
+  {
+    "file": "contracts/Escrow.sol",
+    "original_lines": 585,
+    "ported_lines": 585,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/EscrowFactory.sol",
+    "original_lines": 196,
+    "ported_lines": 196,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IEscrow.sol",
+    "original_lines": 58,
+    "ported_lines": 58,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/interfaces/IStaking.sol",
+    "original_lines": 39,
+    "ported_lines": 39,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "contracts/libs/Stakes.sol",
+    "original_lines": 106,
+    "ported_lines": 106,
+    "added": [],
+    "removed": []
+  }
+]

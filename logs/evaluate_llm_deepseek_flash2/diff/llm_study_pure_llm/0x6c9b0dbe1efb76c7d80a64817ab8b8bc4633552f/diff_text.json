@@ -1,0 +1,19 @@
+[
+  {
+    "file": "QUBY.sol",
+    "original_lines": 305,
+    "ported_lines": 296,
+    "added": [],
+    "removed": [
+      "/**",
+      "",
+      "Website:  https://quby.live",
+      "Twitter:  https://x.com/qubyeth",
+      "Telegram: https://t.me/qubyethportal",
+      "",
+      "*/",
+      "",
+      ""
+    ]
+  }
+]

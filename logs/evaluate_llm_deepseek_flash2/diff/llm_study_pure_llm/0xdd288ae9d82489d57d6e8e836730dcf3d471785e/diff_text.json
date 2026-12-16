@@ -1,0 +1,176 @@
+[
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 161,
+    "ported_lines": 161,
+    "added": [
+      "     * @dev Indicates a failure with the `spender`'s `allowance`. Used in transfers.",
+      "     * @dev Indicates a failure with the `operator`'s approval. Used in transfers.",
+      "     * @dev Indicates a failure with the `operator`'s approval. Used in transfers."
+    ],
+    "removed": [
+      "     * @dev Indicates a failure with the `spender`’s `allowance`. Used in transfers.",
+      "     * @dev Indicates a failure with the `operator`’s approval. Used in transfers.",
+      "     * @dev Indicates a failure with the `operator`’s approval. Used in transfers."
+    ]
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 305,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/abis/balancer_v3_vault.sol",
+    "original_lines": 141,
+    "ported_lines": 119,
+    "added": [],
+    "removed": [
+      "    /// @notice The user tried to swap zero tokens.",
+      "",
+      "    /// @notice The user attempted to swap a token for itself.",
+      "",
+      "    /**",
+      "     * @notice The user attempted to operate with a token that is not in the pool.",
+      "     * @param token The unregistered token",
+      "     */",
+      "",
+      "    /**",
+      "     * @notice An amount in or out has exceeded the limit specified in the swap request.",
+      "     * @param amount The total amount in or out",
+      "     * @param limit The amount of the limit that has been exceeded",
+      "     */",
+      "",
+      "    /**",
+      "     * @notice A hook adjusted amount in or out has exceeded the limit specified in the swap request.",
+      "     * @param amount The total amount in or out",
+      "     * @param limit The amount of the limit that has been exceeded",
+      "     */",
+      "",
+      "    /// @notice The amount given or calculated for an operation is below the minimum limit."
+    ]
+  },
+  {
+    "file": "src/abis/curve_crypto_pool.sol",
+    "original_lines": 51,
+    "ported_lines": 51,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/abis/curve_meta_registry.sol",
+    "original_lines": 57,
+    "ported_lines": 57,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/abis/curve_stable_factory.sol",
+    "original_lines": 14,
+    "ported_lines": 13,
+    "added": [],
+    "removed": [
+      ""
+    ]
+  },
+  {
+    "file": "src/abis/curve_stable_pool.sol",
+    "original_lines": 25,
+    "ported_lines": 24,
+    "added": [],
+    "removed": [
+      ""
+    ]
+  },
+  {
+    "file": "src/common/CurveStableReader.sol",
+    "original_lines": 43,
+    "ported_lines": 43,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/common/ICurveStableReader.sol",
+    "original_lines": 18,
+    "ported_lines": 17,
+    "added": [
+      "",
+      "import {CurveFilterResponseV2, CurveStableResponseV3, CurveCryptoResponseV2, CurveBaseInfoResponse} from \"../types/response.sol\";",
+      "    function curveBaseInfo(CurveFactoryRequest calldata params) external view returns (CurveBaseInfoResponse memory response);",
+      "    //判断pool是否属于curve协议，并返回对应的factory地址",
+      "    function curveFactory(CurveFactoryRequest calldata params) external view returns (address);",
+      "    //curve stable需要过滤的条件较多，合并一起，不仅返回factory还返回了其他判断条件",
+      "    function curveStableFactoryV2(CurveFactoryRequest calldata params) external view returns (CurveFilterResponseV2 memory response);",
+      "    //稳定币池子信息",
+      "    function curveStablePoolInfoV3(CurveFactoryRequest calldata params) external view returns (CurveStableResponseV3 memory response);",
+      "    //非稳定币池子信息",
+      "    function curveCryptoPoolInfoV2(CurveFactoryRequest calldata params) external view returns (CurveCryptoResponseV2 memory response);"
+    ],
+    "removed": [
+      " ",
+      "import {CurveFilterResponseV2,CurveStableResponseV3,CurveCryptoResponseV2,CurveBaseInfoResponse} from \"../types/response.sol\";",
+      "",
+      "   function curveBaseInfo(CurveFactoryRequest calldata params) external view returns (CurveBaseInfoResponse memory response);",
+      "   //判断pool是否属于curve协议，并返回对应的factory地址",
+      "   function curveFactory(CurveFactoryRequest calldata params) external view returns (address);",
+      "   //curve stable需要过滤的条件较多，合并一起，不仅返回factory还返回了其他判断条件",
+      "   function curveStableFactoryV2(CurveFactoryRequest calldata params) external view returns (CurveFilterResponseV2 memory response);",
+      "   //稳定币池子信息",
+      "   function curveStablePoolInfoV3(CurveFactoryRequest calldata params) external view returns (CurveStableResponseV3 memory response);",
+      "   //非稳定币池子信息",
+      "   function curveCryptoPoolInfoV2(CurveFactoryRequest calldata params) external view returns (CurveCryptoResponseV2 memory response);"
+    ]
+  },
+  {
+    "file": "src/common/libs/CurveFactoryLib.sol",
+    "original_lines": 476,
+    "ported_lines": 476,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/common/libs/CurvePoolLib.sol",
+    "original_lines": 150,
+    "ported_lines": 150,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/types/request.sol",
+    "original_lines": 376,
+    "ported_lines": 377,
+    "added": [
+      "// SPDX-License-Identifier: MIT"
+    ],
+    "removed": []
+  },
+  {
+    "file": "src/types/response.sol",
+    "original_lines": 1679,
+    "ported_lines": 1679,
+    "added": [],
+    "removed": []
+  }
+]

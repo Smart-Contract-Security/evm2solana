@@ -1,0 +1,98 @@
+[
+  {
+    "file": "lib/solady/src/auth/Ownable.sol",
+    "original_lines": 278,
+    "ported_lines": 278,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/solady/src/utils/SafeTransferLib.sol",
+    "original_lines": 683,
+    "ported_lines": 683,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "lib/solady/src/utils/g/EnumerableSetLib.sol",
+    "original_lines": 926,
+    "ported_lines": 926,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/common/ZuCityTypes.sol",
+    "original_lines": 264,
+    "ported_lines": 264,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "src/interfaces/IReceiptValidator.sol",
+    "original_lines": 9,
+    "ported_lines": 11,
+    "added": [
+      "// SPDX-License-Identifier: MIT",
+      ""
+    ],
+    "removed": []
+  },
+  {
+    "file": "src/receiptValidators/ReceiptValidator.sol",
+    "original_lines": 289,
+    "ported_lines": 306,
+    "added": [
+      "    address[] private communityTokensList;",
+      "    mapping(address => bool) private communityTokensSet;",
+      "        uint256 len = communityTokensList.length;",
+      "            address token = communityTokensList[i];",
+      "        uint256 len = communityTokensList.length;",
+      "            address token = communityTokensList[i];",
+      "            if (communityTokensSet[criteria.tokenAddress]) {",
+      "                _removeCommunity(criteria.tokenAddress);",
+      "        if (!communityTokensSet[token] && communityTokensList.length >= MAX_COMMUNITY_TOKENS) {",
+      "        if (!communityTokensSet[token]) {",
+      "            communityTokensList.push(token);",
+      "            communityTokensSet[token] = true;",
+      "        }",
+      "    }",
+      "",
+      "    /// @notice Internal function to remove a community",
+      "    function _removeCommunity(address token) internal {",
+      "        uint256 len = communityTokensList.length;",
+      "        for (uint256 i = 0; i < len;) {",
+      "            if (communityTokensList[i] == token) {",
+      "                communityTokensList[i] = communityTokensList[len - 1];",
+      "                communityTokensList.pop();",
+      "                break;",
+      "            }",
+      "            unchecked {",
+      "                ++i;",
+      "            }",
+      "        }",
+      "        communityTokensSet[token] = false;",
+      "        delete communityMinBalance[token];",
+      "        return communityTokensList.length;",
+      "        uint256 len = communityTokensList.length;",
+      "            address token = communityTokensList[i];"
+    ],
+    "removed": [
+      "import {EnumerableSetLib, AddressSet} from \"solady/utils/g/EnumerableSetLib.sol\";",
+      "    using EnumerableSetLib for AddressSet;",
+      "    AddressSet private communityTokens;",
+      "        uint256 len = communityTokens.length();",
+      "            address token = communityTokens.at(i);",
+      "        uint256 len = communityTokens.length();",
+      "            address token = communityTokens.at(i);",
+      "",
+      "            if (communityTokens.contains(criteria.tokenAddress)) {",
+      "                communityTokens.remove(criteria.tokenAddress);",
+      "                delete communityMinBalance[criteria.tokenAddress];",
+      "        if (!communityTokens.contains(token) && communityTokens.length() >= MAX_COMMUNITY_TOKENS) {",
+      "        communityTokens.add(token); // No-op if already exists",
+      "        return communityTokens.length();",
+      "        uint256 len = communityTokens.length();",
+      "            address token = communityTokens.at(i);"
+    ]
+  }
+]

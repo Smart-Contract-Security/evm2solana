@@ -1,0 +1,39 @@
+[
+  {
+    "file": "unisdev/UnisHookForge.sol",
+    "original_lines": 69,
+    "ported_lines": 67,
+    "added": [
+      "",
+      "import \"solana\";",
+      "        uint64 maxIterations",
+      "        bytes32 codeHash = sha256(creationCodeWithArgs);",
+      "        for (uint64 i = 0; i < maxIterations; ) {",
+      "            bytes32 candidate = sha256(abi.encode(seed, i));",
+      "        revert(\"MineFailed\");",
+      "        return address(uint160(uint256(sha256(abi.encodePacked(",
+      "        // On Solana, we cannot use CREATE2. Instead, we simulate the address",
+      "        // derivation and emit the event. The actual deployment must be done",
+      "        // via a separate program invocation.",
+      "        hook = _predict(salt, sha256(creationCodeWithArgs));",
+      "        if (hook == address(0)) revert(\"CreateFailed\");"
+    ],
+    "removed": [
+      "    error MineFailed();",
+      "    error CreateFailed();",
+      "",
+      "        uint256 maxIterations",
+      "        bytes32 codeHash = keccak256(creationCodeWithArgs);",
+      "        for (uint256 i = 0; i < maxIterations; ) {",
+      "            bytes32 candidate = keccak256(abi.encode(seed, i));",
+      "        revert MineFailed();",
+      "        return address(uint160(uint256(keccak256(abi.encodePacked(",
+      "        assembly {",
+      "            let p := mload(0x40)",
+      "            calldatacopy(p, creationCodeWithArgs.offset, creationCodeWithArgs.length)",
+      "            hook := create2(0, p, creationCodeWithArgs.length, salt)",
+      "        }",
+      "        if (hook == address(0)) revert CreateFailed();"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/access/Ownable2Step.sol",
+    "original_lines": 67,
+    "ported_lines": 67,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/security/ReentrancyGuard.sol",
+    "original_lines": 77,
+    "ported_lines": 77,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+    "original_lines": 135,
+    "ported_lines": 135,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+    "original_lines": 25,
+    "ported_lines": 25,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "staking.sol",
+    "original_lines": 250,
+    "ported_lines": 250,
+    "added": [],
+    "removed": []
+  }
+]

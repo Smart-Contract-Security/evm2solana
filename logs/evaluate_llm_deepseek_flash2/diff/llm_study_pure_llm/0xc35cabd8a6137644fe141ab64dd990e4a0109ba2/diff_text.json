@@ -1,0 +1,62 @@
+[
+  {
+    "file": "@openzeppelin/contracts/access/Ownable.sol",
+    "original_lines": 100,
+    "ported_lines": 100,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "original_lines": 162,
+    "ported_lines": 162,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "original_lines": 305,
+    "ported_lines": 305,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+    "original_lines": 79,
+    "ported_lines": 79,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+    "original_lines": 26,
+    "ported_lines": 26,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "@openzeppelin/contracts/utils/Context.sol",
+    "original_lines": 28,
+    "ported_lines": 28,
+    "added": [],
+    "removed": []
+  },
+  {
+    "file": "MetaVision.sol",
+    "original_lines": 36,
+    "ported_lines": 26,
+    "added": [],
+    "removed": [
+      "// Importuojame atviro kodo bibliotekas, kurios atlieka 90% nuobodaus darbo",
+      "    // 🔴 ŠTAI ČIA YRA TAI, KAS ATMUŠĖ TAVO BOTĄ:",
+      "    // Iš pat pradžių prekyba yra užblokuota (false) visiems, išskyrus tave.",
+      "    // Konstruktorius (paleidžiamas tik 1 kartą - sukūrimo momentu)",
+      "        // Nukaldiname 1 Milijardą žetonų ir padedame juos į tavo piniginę",
+      "    // 🟢 ŠI FUNKCIJA - TAVO GAIDUKAS:",
+      "    // Kai tu įdedi likvidumą į keityklą ir paspaudi šį mygtuką, pasileidžia pragaras (botai pradeda pirkti).",
+      "    // Modifikuojame standartinę pervedimo funkciją, kad veiktų mūsų apsauga",
+      "        // Jei prekyba dar uždaryta, judinti žetonus gali TIK kūrėjas (tu)",
+      "        // Jei prekyba atvira arba siuntėjas esi tu - leidžiame transakciją"
+    ]
+  }
+]

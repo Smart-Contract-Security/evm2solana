@@ -1,0 +1,45 @@
+[
+  {
+    "file": "unisdev/UnisToken.sol",
+    "original_lines": 120,
+    "ported_lines": 112,
+    "added": [
+      "    modifier onlyAdmin() { ",
+      "        require(msg.sender == admin, \"not admin\"); ",
+      "        _; ",
+      "    }",
+      "            require(a >= value, \"insufficient allowance\");",
+      "        require(to != address(0), \"zero address\");",
+      "        require(balanceOf[from] >= value, \"insufficient balance\");",
+      "        require(live || from == admin || to == admin, \"not live\");",
+      "        require(balanceOf[msg.sender] >= value, \"insufficient balance\");",
+      "        require(t != address(0), \"zero address\");",
+      "        require(!live, \"already live\");",
+      "        require(to != address(0), \"zero address\");",
+      "        require(next != address(0), \"zero address\");"
+    ],
+    "removed": [
+      "    error InsufficientBalance();",
+      "    error InsufficientAllowance();",
+      "    error ZeroAddress();",
+      "    error NotAdmin();",
+      "    error NotLive();",
+      "    error AlreadyLive();",
+      "",
+      "    modifier onlyAdmin() { if (msg.sender != admin) revert NotAdmin(); _; }",
+      "",
+      "    receive() external payable {}",
+      "            if (a < value) revert InsufficientAllowance();",
+      "        if (to == address(0)) revert ZeroAddress();",
+      "        if (balanceOf[from] < value) revert InsufficientBalance();",
+      "        if (!live && from != admin && to != admin) revert NotLive();",
+      "        if (balanceOf[msg.sender] < value) revert InsufficientBalance();",
+      "        if (t == address(0)) revert ZeroAddress();",
+      "        if (live) revert AlreadyLive();",
+      "        if (to == address(0)) revert ZeroAddress();",
+      "        (bool ok,) = to.call{value: amount}(\"\");",
+      "        require(ok, \"eth sweep failed\");",
+      "        if (next == address(0)) revert ZeroAddress();"
+    ]
+  }
+]
