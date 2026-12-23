@@ -15,7 +15,7 @@ from llm_study import config
 # OUTPUT = Path("logs/evaluate_llm/interface_diff")
 OUTPUT = config.EVAL_DIR / "interface_diff"
 BUILD_DIR = OUTPUT / "build"
-SCALAR_MAP = {"address": "publicKey", "bool": "bool", "string": "string", "bytes": {"vec": "u8"}}
+SCALAR_MAP = {"address": "publicKey", "bool": "bool", "string": "string", "bytes": "bytes"}
 OUTPUT_FILE = OUTPUT / "interface_diff.json"
 
 def iter_cs_projects() -> list[dict]:

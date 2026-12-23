@@ -1,0 +1,180 @@
+{
+  "cases": {
+    "dataset": {
+      "overall": {
+        "total": 100,
+        "success": 0,
+        "infra_failed": 2,
+        "failed": 98,
+        "total_errors": 31822,
+        "unique_errors": 1015
+      },
+      "per_tier": {
+        "L1": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 2,
+          "failed": 23,
+          "total_errors": 265,
+          "unique_errors": 24
+        },
+        "L2": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 570,
+          "unique_errors": 71
+        },
+        "L3": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 3074,
+          "unique_errors": 252
+        },
+        "L4": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 27913,
+          "unique_errors": 843
+        }
+      }
+    },
+    "llm_study_pure_llm": {
+      "overall": {
+        "total": 100,
+        "success": 0,
+        "infra_failed": 2,
+        "failed": 98,
+        "total_errors": 31103,
+        "unique_errors": 1072
+      },
+      "per_tier": {
+        "L1": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 2,
+          "failed": 23,
+          "total_errors": 277,
+          "unique_errors": 26
+        },
+        "L2": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 649,
+          "unique_errors": 78
+        },
+        "L3": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 3238,
+          "unique_errors": 275
+        },
+        "L4": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 26939,
+          "unique_errors": 877
+        }
+      }
+    },
+    "llm_study_feedback": {
+      "overall": {
+        "total": 100,
+        "success": 1,
+        "infra_failed": 2,
+        "failed": 97,
+        "total_errors": 7326,
+        "unique_errors": 860
+      },
+      "per_tier": {
+        "L1": {
+          "total": 25,
+          "success": 1,
+          "infra_failed": 2,
+          "failed": 22,
+          "total_errors": 122,
+          "unique_errors": 22
+        },
+        "L2": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 207,
+          "unique_errors": 38
+        },
+        "L3": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 1086,
+          "unique_errors": 158
+        },
+        "L4": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 5911,
+          "unique_errors": 751
+        }
+      }
+    },
+    "llm_study_knowledge_feedback": {
+      "overall": {
+        "total": 100,
+        "success": 3,
+        "infra_failed": 7,
+        "failed": 90,
+        "total_errors": 2980,
+        "unique_errors": 599
+      },
+      "per_tier": {
+        "L1": {
+          "total": 25,
+          "success": 3,
+          "infra_failed": 3,
+          "failed": 19,
+          "total_errors": 87,
+          "unique_errors": 36
+        },
+        "L2": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 1,
+          "failed": 24,
+          "total_errors": 217,
+          "unique_errors": 33
+        },
+        "L3": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 0,
+          "failed": 25,
+          "total_errors": 527,
+          "unique_errors": 92
+        },
+        "L4": {
+          "total": 25,
+          "success": 0,
+          "infra_failed": 3,
+          "failed": 22,
+          "total_errors": 2149,
+          "unique_errors": 500
+        }
+      }
+    }
+  }
+}

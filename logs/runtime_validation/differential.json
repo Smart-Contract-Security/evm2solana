@@ -1,0 +1,53 @@
+{
+  "seed": 4193598114,
+  "instances": 15,
+  "functions": 98,
+  "match": 30,
+  "diff": 60,
+  "missing": 5,
+  "reverted": 3,
+  "untested": 0,
+  "readonly_retry": 14,
+  "by_run": {
+    "V4-Pro": {
+      "instances": 5,
+      "functions": 47,
+      "match": 15,
+      "diff": 25,
+      "missing": 5,
+      "reverted": 2,
+      "untested": 0,
+      "readonly_retry": 7
+    },
+    "Qwen3.8": {
+      "instances": 3,
+      "functions": 16,
+      "match": 5,
+      "diff": 11,
+      "missing": 0,
+      "reverted": 0,
+      "untested": 0,
+      "readonly_retry": 2
+    },
+    "V4-Flash 1": {
+      "instances": 3,
+      "functions": 16,
+      "match": 5,
+      "diff": 11,
+      "missing": 0,
+      "reverted": 0,
+      "untested": 0,
+      "readonly_retry": 2
+    },
+    "V4-Flash 2": {
+      "instances": 4,
+      "functions": 19,
+      "match": 5,
+      "diff": 13,
+      "missing": 0,
+      "reverted": 1,
+      "untested": 0,
+      "readonly_retry": 3
+    }
+  }
+}

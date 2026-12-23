@@ -6,13 +6,11 @@
   "divergences_by_kind": {
     "NO SIGNER": 21,
     "TYPE_NARROWED": 14,
-    "TYPE_OTHER": 2,
     "Constructor Arity": 1
   },
   "projects_by_kind": {
     "NO SIGNER": 4,
     "TYPE_NARROWED": 4,
-    "TYPE_OTHER": 1,
     "Constructor Arity": 1
   },
   "per_project": [
@@ -320,29 +318,14 @@
       "solana_instructions": 7,
       "divergent": true,
       "divergence_counts": {
-        "TYPE_OTHER": 2,
         "NO SIGNER": 2,
         "TYPE_NARROWED": 1
       },
       "divergences": [
         {
-          "kind": "TYPE_OTHER",
-          "function": "castWithSalt(bytes32,bytes)",
-          "position": 1,
-          "evm": "bytes",
-          "solana": "bytes"
-        },
-        {
           "kind": "NO SIGNER",
           "function": "castWithSalt(bytes32,bytes)",
           "accounts": []
-        },
-        {
-          "kind": "TYPE_OTHER",
-          "function": "mineCast(bytes,bytes32,uint256)",
-          "position": 0,
-          "evm": "bytes",
-          "solana": "bytes"
         },
         {
           "kind": "TYPE_NARROWED",

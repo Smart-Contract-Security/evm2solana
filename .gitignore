@@ -16,3 +16,6 @@ logs/solang_artifacts/
 .git.bak/
 .git.oldevm/
 .git-backup-*/
+
+runtime_validation/.tools/
+runtime_validation/.work/
