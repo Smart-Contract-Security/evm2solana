@@ -1,0 +1,1305 @@
+{
+  "total_projects": 1521,
+  "source_lines_quartiles": {
+    "Q1": 351.0,
+    "Q2": 827.0,
+    "Q3": 2730.5
+  },
+  "combinations": {
+    "none": 381,
+    "ERC-20": 341,
+    "ERC-173": 239,
+    "ERC-20 + ERC-173": 226,
+    "ERC-721 + ERC-173": 98,
+    "AccessControl": 52,
+    "Proxy": 37,
+    "ERC-173 + ERC-1822": 30,
+    "ERC-1822": 21,
+    "AccessControl + ERC-1822": 19,
+    "ERC-721": 12,
+    "ERC-20 + AccessControl": 12,
+    "ERC-20 + AccessControl + ERC-1822": 12,
+    "ERC-20 + ERC-173 + ERC-1822": 6,
+    "ERC-20 + ERC-173 + AccessControl": 4,
+    "ERC-20 + ERC-4626 + ERC-173": 4,
+    "ERC-20 + ERC-4626 + AccessControl": 4,
+    "ERC-721 + ERC-173 + ERC-1822": 4,
+    "ERC-1155 + ERC-173 + ERC-1822": 2,
+    "ERC-173 + AccessControl": 2,
+    "ERC-721 + AccessControl": 2,
+    "ERC-20 + ERC-1822": 2,
+    "ERC-1155 + ERC-173": 2,
+    "ERC-20 + ERC-4626 + AccessControl + ERC-1822": 1,
+    "ERC-721 + ERC-173 + AccessControl": 1,
+    "ERC-20 + ERC-173 + AccessControl + ERC-1822": 1,
+    "ERC-20 + ERC-4626 + ERC-1822": 1,
+    "ERC-20 + Proxy": 1,
+    "ERC-1155 + AccessControl + ERC-1822": 1,
+    "ERC-173 + AccessControl + ERC-1822": 1,
+    "AccessControl + ERC-1822 + Proxy": 1,
+    "ERC-4626 + AccessControl + ERC-1822": 1
+  },
+  "rq2": {
+    "all": {
+      "projects": 1521,
+      "success": 29,
+      "failed": 1434,
+      "infra_failed": 58,
+      "median_errors": 12.0,
+      "median_normalized_errors": 8.0,
+      "share_pct": 100.0,
+      "median_source_lines": 827,
+      "by_size": {
+        "Q1": {
+          "projects": 383,
+          "success": 26,
+          "failed": 350,
+          "infra_failed": 7,
+          "median_errors": 5.0,
+          "median_normalized_errors": 5.0
+        },
+        "Q2": {
+          "projects": 378,
+          "success": 3,
+          "failed": 365,
+          "infra_failed": 10,
+          "median_errors": 8,
+          "median_normalized_errors": 7
+        },
+        "Q3": {
+          "projects": 380,
+          "success": 0,
+          "failed": 366,
+          "infra_failed": 14,
+          "median_errors": 24.0,
+          "median_normalized_errors": 11.0
+        },
+        "Q4": {
+          "projects": 380,
+          "success": 0,
+          "failed": 353,
+          "infra_failed": 27,
+          "median_errors": 64,
+          "median_normalized_errors": 16
+        }
+      }
+    },
+    "ERC-173": {
+      "projects": 620,
+      "success": 0,
+      "failed": 603,
+      "infra_failed": 17,
+      "median_errors": 19,
+      "median_normalized_errors": 10,
+      "share_pct": 40.8,
+      "median_source_lines": 1205.0,
+      "by_size": {
+        "Q1": {
+          "projects": 77,
+          "success": 0,
+          "failed": 77,
+          "infra_failed": 0,
+          "median_errors": 6,
+          "median_normalized_errors": 5
+        },
+        "Q2": {
+          "projects": 142,
+          "success": 0,
+          "failed": 138,
+          "infra_failed": 4,
+          "median_errors": 8.0,
+          "median_normalized_errors": 7.0
+        },
+        "Q3": {
+          "projects": 210,
+          "success": 0,
+          "failed": 208,
+          "infra_failed": 2,
+          "median_errors": 22.0,
+          "median_normalized_errors": 11.0
+        },
+        "Q4": {
+          "projects": 191,
+          "success": 0,
+          "failed": 180,
+          "infra_failed": 11,
+          "median_errors": 56.5,
+          "median_normalized_errors": 17.0
+        }
+      }
+    },
+    "ERC-20": {
+      "projects": 615,
+      "success": 0,
+      "failed": 609,
+      "infra_failed": 6,
+      "median_errors": 7,
+      "median_normalized_errors": 7,
+      "share_pct": 40.4,
+      "median_source_lines": 577,
+      "by_size": {
+        "Q1": {
+          "projects": 184,
+          "success": 0,
+          "failed": 184,
+          "infra_failed": 0,
+          "median_errors": 6.0,
+          "median_normalized_errors": 6.0
+        },
+        "Q2": {
+          "projects": 257,
+          "success": 0,
+          "failed": 255,
+          "infra_failed": 2,
+          "median_errors": 7,
+          "median_normalized_errors": 6
+        },
+        "Q3": {
+          "projects": 103,
+          "success": 0,
+          "failed": 102,
+          "infra_failed": 1,
+          "median_errors": 10.0,
+          "median_normalized_errors": 9.0
+        },
+        "Q4": {
+          "projects": 71,
+          "success": 0,
+          "failed": 68,
+          "infra_failed": 3,
+          "median_errors": 77.0,
+          "median_normalized_errors": 16.0
+        }
+      }
+    },
+    "none": {
+      "projects": 381,
+      "success": 29,
+      "failed": 315,
+      "infra_failed": 37,
+      "median_errors": 9,
+      "median_normalized_errors": 6,
+      "share_pct": 25.0,
+      "median_source_lines": 605,
+      "by_size": {
+        "Q1": {
+          "projects": 153,
+          "success": 26,
+          "failed": 120,
+          "infra_failed": 7,
+          "median_errors": 3.0,
+          "median_normalized_errors": 3.0
+        },
+        "Q2": {
+          "projects": 51,
+          "success": 3,
+          "failed": 44,
+          "infra_failed": 4,
+          "median_errors": 6.0,
+          "median_normalized_errors": 5.0
+        },
+        "Q3": {
+          "projects": 85,
+          "success": 0,
+          "failed": 74,
+          "infra_failed": 11,
+          "median_errors": 17.5,
+          "median_normalized_errors": 8.0
+        },
+        "Q4": {
+          "projects": 92,
+          "success": 0,
+          "failed": 77,
+          "infra_failed": 15,
+          "median_errors": 49,
+          "median_normalized_errors": 15
+        }
+      }
+    },
+    "ERC-721": {
+      "projects": 117,
+      "success": 0,
+      "failed": 115,
+      "infra_failed": 2,
+      "median_errors": 47,
+      "median_normalized_errors": 17,
+      "share_pct": 7.7,
+      "median_source_lines": 4044,
+      "by_size": {
+        "Q1": {
+          "projects": 6,
+          "success": 0,
+          "failed": 6,
+          "infra_failed": 0,
+          "median_errors": 8.0,
+          "median_normalized_errors": 7.0
+        },
+        "Q2": {
+          "projects": 5,
+          "success": 0,
+          "failed": 3,
+          "infra_failed": 2,
+          "median_errors": 8,
+          "median_normalized_errors": 8
+        },
+        "Q3": {
+          "projects": 18,
+          "success": 0,
+          "failed": 18,
+          "infra_failed": 0,
+          "median_errors": 47.0,
+          "median_normalized_errors": 15.0
+        },
+        "Q4": {
+          "projects": 88,
+          "success": 0,
+          "failed": 88,
+          "infra_failed": 0,
+          "median_errors": 48.0,
+          "median_normalized_errors": 17.0
+        }
+      }
+    },
+    "AccessControl": {
+      "projects": 114,
+      "success": 0,
+      "failed": 114,
+      "infra_failed": 0,
+      "median_errors": 58.0,
+      "median_normalized_errors": 17.0,
+      "share_pct": 7.5,
+      "median_source_lines": 3664.5,
+      "by_size": {
+        "Q2": {
+          "projects": 2,
+          "success": 0,
+          "failed": 2,
+          "infra_failed": 0,
+          "median_errors": 19.0,
+          "median_normalized_errors": 9.5
+        },
+        "Q3": {
+          "projects": 43,
+          "success": 0,
+          "failed": 43,
+          "infra_failed": 0,
+          "median_errors": 34,
+          "median_normalized_errors": 13
+        },
+        "Q4": {
+          "projects": 69,
+          "success": 0,
+          "failed": 69,
+          "infra_failed": 0,
+          "median_errors": 84,
+          "median_normalized_errors": 18
+        }
+      }
+    },
+    "ERC-1822": {
+      "projects": 103,
+      "success": 0,
+      "failed": 103,
+      "infra_failed": 0,
+      "median_errors": 63,
+      "median_normalized_errors": 17,
+      "share_pct": 6.8,
+      "median_source_lines": 3604,
+      "by_size": {
+        "Q3": {
+          "projects": 43,
+          "success": 0,
+          "failed": 43,
+          "infra_failed": 0,
+          "median_errors": 36,
+          "median_normalized_errors": 14
+        },
+        "Q4": {
+          "projects": 60,
+          "success": 0,
+          "failed": 60,
+          "infra_failed": 0,
+          "median_errors": 87.5,
+          "median_normalized_errors": 18.0
+        }
+      }
+    },
+    "Proxy": {
+      "projects": 39,
+      "success": 0,
+      "failed": 39,
+      "infra_failed": 0,
+      "median_errors": 20,
+      "median_normalized_errors": 9,
+      "share_pct": 2.6,
+      "median_source_lines": 819,
+      "by_size": {
+        "Q1": {
+          "projects": 3,
+          "success": 0,
+          "failed": 3,
+          "infra_failed": 0,
+          "median_errors": 7,
+          "median_normalized_errors": 6
+        },
+        "Q2": {
+          "projects": 19,
+          "success": 0,
+          "failed": 19,
+          "infra_failed": 0,
+          "median_errors": 19,
+          "median_normalized_errors": 9
+        },
+        "Q3": {
+          "projects": 13,
+          "success": 0,
+          "failed": 13,
+          "infra_failed": 0,
+          "median_errors": 31,
+          "median_normalized_errors": 14
+        },
+        "Q4": {
+          "projects": 4,
+          "success": 0,
+          "failed": 4,
+          "infra_failed": 0,
+          "median_errors": 32.0,
+          "median_normalized_errors": 9.0
+        }
+      }
+    },
+    "ERC-4626": {
+      "projects": 11,
+      "success": 0,
+      "failed": 11,
+      "infra_failed": 0,
+      "median_errors": 107,
+      "median_normalized_errors": 19,
+      "share_pct": 0.7,
+      "median_source_lines": 8054,
+      "by_size": {
+        "Q4": {
+          "projects": 11,
+          "success": 0,
+          "failed": 11,
+          "infra_failed": 0,
+          "median_errors": 107,
+          "median_normalized_errors": 19
+        }
+      }
+    },
+    "ERC-1155": {
+      "projects": 5,
+      "success": 0,
+      "failed": 5,
+      "infra_failed": 0,
+      "median_errors": 100,
+      "median_normalized_errors": 17,
+      "share_pct": 0.3,
+      "median_source_lines": 6636,
+      "by_size": {
+        "Q1": {
+          "projects": 1,
+          "success": 0,
+          "failed": 1,
+          "infra_failed": 0,
+          "median_errors": 4,
+          "median_normalized_errors": 4
+        },
+        "Q4": {
+          "projects": 4,
+          "success": 0,
+          "failed": 4,
+          "infra_failed": 0,
+          "median_errors": 100.0,
+          "median_normalized_errors": 21.0
+        }
+      }
+    }
+  },
+  "rq4": {
+    "all": {
+      "projects": 100,
+      "tiers": {
+        "L1": 25,
+        "L2": 25,
+        "L3": 25,
+        "L4": 25
+      },
+      "median_source_lines": 1049.5,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 91,
+            "median_errors": 13
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 91,
+            "median_errors": 12
+          },
+          "llm_study_feedback": {
+            "success": 1,
+            "no_crash_projects": 91,
+            "median_errors": 7
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 8,
+            "no_crash_projects": 91,
+            "median_errors": 4
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 69,
+            "median_errors": 8
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 69,
+            "median_errors": 8
+          },
+          "llm_study_feedback": {
+            "success": 9,
+            "no_crash_projects": 69,
+            "median_errors": 3
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 6,
+            "no_crash_projects": 69,
+            "median_errors": 3
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 93,
+            "median_errors": 13
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 93,
+            "median_errors": 14
+          },
+          "llm_study_feedback": {
+            "success": 1,
+            "no_crash_projects": 93,
+            "median_errors": 6
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 3,
+            "no_crash_projects": 93,
+            "median_errors": 4
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 91,
+            "median_errors": 13
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 91,
+            "median_errors": 13
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 91,
+            "median_errors": 6
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 4,
+            "no_crash_projects": 91,
+            "median_errors": 4
+          }
+        }
+      }
+    },
+    "ERC-173": {
+      "projects": 46,
+      "tiers": {
+        "L1": 10,
+        "L2": 10,
+        "L3": 12,
+        "L4": 14
+      },
+      "median_source_lines": 1345.5,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 41,
+            "median_errors": 17
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 41,
+            "median_errors": 14
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 41,
+            "median_errors": 8
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 3,
+            "no_crash_projects": 41,
+            "median_errors": 4
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 31,
+            "median_errors": 12
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 31,
+            "median_errors": 8
+          },
+          "llm_study_feedback": {
+            "success": 2,
+            "no_crash_projects": 31,
+            "median_errors": 4
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 1,
+            "no_crash_projects": 31,
+            "median_errors": 3
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 43,
+            "median_errors": 17
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 43,
+            "median_errors": 17
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 43,
+            "median_errors": 8
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 43,
+            "median_errors": 5
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 42,
+            "median_errors": 17.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 42,
+            "median_errors": 17.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 42,
+            "median_errors": 9.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 42,
+            "median_errors": 7.0
+          }
+        }
+      }
+    },
+    "ERC-20": {
+      "projects": 38,
+      "tiers": {
+        "L1": 9,
+        "L2": 15,
+        "L3": 5,
+        "L4": 9
+      },
+      "median_source_lines": 508.5,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 8.0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 8.0
+          },
+          "llm_study_feedback": {
+            "success": 1,
+            "no_crash_projects": 34,
+            "median_errors": 5.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 4,
+            "no_crash_projects": 34,
+            "median_errors": 3.0
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 25,
+            "median_errors": 7
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 25,
+            "median_errors": 6
+          },
+          "llm_study_feedback": {
+            "success": 7,
+            "no_crash_projects": 25,
+            "median_errors": 2
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 1,
+            "no_crash_projects": 25,
+            "median_errors": 3
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 8.0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 8.0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 3.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 34,
+            "median_errors": 3.0
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 33,
+            "median_errors": 8
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 33,
+            "median_errors": 8
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 33,
+            "median_errors": 3
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 33,
+            "median_errors": 2
+          }
+        }
+      }
+    },
+    "none": {
+      "projects": 20,
+      "tiers": {
+        "L1": 9,
+        "L2": 4,
+        "L3": 5,
+        "L4": 2
+      },
+      "median_source_lines": 330.0,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 5.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 2,
+            "no_crash_projects": 20,
+            "median_errors": 1.5
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 15,
+            "median_errors": 5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 15,
+            "median_errors": 5
+          },
+          "llm_study_feedback": {
+            "success": 1,
+            "no_crash_projects": 15,
+            "median_errors": 2
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 4,
+            "no_crash_projects": 15,
+            "median_errors": 2
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_feedback": {
+            "success": 1,
+            "no_crash_projects": 20,
+            "median_errors": 4.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 3,
+            "no_crash_projects": 20,
+            "median_errors": 3.0
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 7.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 20,
+            "median_errors": 4.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 4,
+            "no_crash_projects": 20,
+            "median_errors": 2.5
+          }
+        }
+      }
+    },
+    "ERC-721": {
+      "projects": 8,
+      "tiers": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 5
+      },
+      "median_source_lines": 3971.0,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 53
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 47
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 23
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 11
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 51.0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 25.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 5.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 6.5
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 46.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 47.0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 25.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 17.0
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 46.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 47.0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 24.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 6,
+            "median_errors": 12.0
+          }
+        }
+      }
+    },
+    "AccessControl": {
+      "projects": 9,
+      "tiers": {
+        "L3": 1,
+        "L4": 8
+      },
+      "median_source_lines": 4509,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 9,
+            "median_errors": 79
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 9,
+            "median_errors": 72
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 9,
+            "median_errors": 23
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 9,
+            "median_errors": 10
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 73.0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 33.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 7.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 4,
+            "median_errors": 5.5
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 8,
+            "median_errors": 75.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 8,
+            "median_errors": 77.0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 8,
+            "median_errors": 52.5
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 8,
+            "median_errors": 17.5
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 79
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 82
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 25
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 7,
+            "median_errors": 10
+          }
+        }
+      }
+    },
+    "ERC-1822": {
+      "projects": 11,
+      "tiers": {
+        "L2": 1,
+        "L3": 5,
+        "L4": 5
+      },
+      "median_source_lines": 1740,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 34
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 36
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 13
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 10
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 10,
+            "median_errors": 37.5
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 10,
+            "median_errors": 19.5
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 10,
+            "median_errors": 7.0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 10,
+            "median_errors": 2.5
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 34
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 41
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 20
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 9
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 34
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 39
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 22
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 11,
+            "median_errors": 10
+          }
+        }
+      }
+    },
+    "Proxy": {
+      "projects": 1,
+      "tiers": {
+        "L2": 1
+      },
+      "median_source_lines": 620,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 3
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 1
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 3
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 1,
+            "no_crash_projects": 1,
+            "median_errors": 0
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 9
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 2
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 1
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 10
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 9
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 4
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 1
+          }
+        }
+      }
+    },
+    "ERC-4626": {
+      "projects": 1,
+      "tiers": {
+        "L4": 1
+      },
+      "median_source_lines": 14202,
+      "runs": {
+        "evaluate_llm": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 0
+          }
+        },
+        "evaluate_llm_qwen1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 0
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 0
+          }
+        },
+        "evaluate_llm_deepseek_flash1": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 261
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 259
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 186
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 108
+          }
+        },
+        "evaluate_llm_deepseek_flash2": {
+          "dataset": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 261
+          },
+          "llm_study_pure_llm": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 262
+          },
+          "llm_study_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 175
+          },
+          "llm_study_knowledge_feedback": {
+            "success": 0,
+            "no_crash_projects": 1,
+            "median_errors": 113
+          }
+        }
+      }
+    }
+  }
+}
