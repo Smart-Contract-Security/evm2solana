@@ -1,64 +1,46 @@
 {
   "total_scanned": 1521,
-  "ast_failed": 17,
-  "ast_succeeded": 1504,
-  "ast_failed_addresses": [
-    "0x1a6bb2c6ab8b325fcb920e5f49a70a12106e38d0",
-    "0x2a4ab0d244c66e55d5a0f9c34bdd0df7d953c769",
-    "0x3dd0054d6236fa34cc4d7c5179457ed3d98b6f65",
-    "0x41b5d92a4e7a3bf8e99c9f2329061e3b6352dd14",
-    "0x420be24df40f3cfb1e1d774504ef1b4ee9bcb3d5",
-    "0x5a67526f16686509f144e9e02f2fb9a7662e7ec3",
-    "0x6e9ff34481c9aeadd5d55a8a2abb3351fbb01c37",
-    "0x785447535fbdcbacfbda31a2417462820e015b44",
-    "0x7ed51ac6b8ca64f98df2c4cbe0fb5730ed3fb513",
-    "0x951b7ae1bb26d12db37f01748e8fb62fef45a8b5",
-    "0x9e021261ba1450211310db5d784b27e8fee266d1",
-    "0xb0fec03c84f216bf7e7ee8f58a57c887c6620262",
-    "0xbd2785e7c780ea57df7fbedd8dbf1831fb71f6fd",
-    "0xbe488f971ada9e1ca096604f9c07e5d5be8c00e8",
-    "0xdaa9ec45a4da6f7313fd13bc6a460bd619d650ae",
-    "0xe0939d1ff874a6d9d59f5fdebcf5962ca50eb69d",
-    "0xff9c75934f8c3ce9ec5d26317ab763213f55bc79"
-  ],
-  "projects_with_interface": 1326,
-  "projects_with_not_implemented": 1121,
-  "projects_with_implemented": 1022,
-  "projects_with_declaration_only": 389,
+  "ast_failed": 0,
+  "ast_succeeded": 1521,
+  "ast_failed_addresses": [],
+  "projects_with_interface": 1341,
+  "projects_with_not_implemented": 1135,
+  "projects_with_implemented": 1037,
+  "projects_with_declaration_only": 398,
   "projects_per_used_interface": {
-    "IERC20": 915,
-    "IERC165": 403,
-    "IERC20Metadata": 393,
+    "IERC20": 917,
+    "IERC165": 414,
+    "IERC20Metadata": 394,
     "IUniswapV2Factory": 251,
     "IUniswapV2Router02": 247,
-    "IERC20Errors": 196,
-    "IERC1363": 183,
-    "IBeacon": 146,
-    "IERC20Permit": 142,
-    "IERC721": 126,
-    "IAccessControl": 118,
-    "IERC1822Proxiable": 115,
-    "IERC721Receiver": 111,
-    "IERC721Metadata": 82,
-    "IERC2981": 68,
-    "IERC5267": 66,
-    "IERC721Errors": 58,
+    "IERC20Errors": 197,
+    "IERC1363": 185,
+    "IBeacon": 148,
+    "IERC20Permit": 143,
+    "IERC721": 134,
+    "IAccessControl": 120,
+    "IERC721Receiver": 119,
+    "IERC1822Proxiable": 117,
+    "IERC721Metadata": 90,
+    "IERC2981": 71,
+    "IERC5267": 71,
+    "IERC721Errors": 66,
     "IUniswapV2Pair": 45,
     "IERC20Minimal": 40,
     "IERC4626": 39,
     "IHooks": 37,
+    "ICreatorToken": 35,
     "AggregatorV3Interface": 35,
-    "ICreatorToken": 34,
     "IPoolManager": 33,
+    "ERC721A__IERC721Receiver": 31,
+    "IERC721A": 31,
     "ITermEventEmitter": 29,
-    "ERC721A__IERC721Receiver": 28,
-    "IERC721A": 28,
     "IERC6909Claims": 26,
     "IExtsload": 26,
     "IExttload": 26,
     "IProtocolFees": 26,
+    "ITransferValidator": 24,
     "IEIP712": 24,
-    "ITransferValidator": 23,
     "IERC1155Receiver": 23,
     "IDexFactory": 23,
     "IDexRouter": 23,
@@ -70,12 +52,13 @@
     "IOwnable": 19,
     "IUnlockCallback": 18,
     "ICreatorTokenLegacy": 18,
+    "IERC20Upgradeable": 18,
     "ITransferValidatorSetTokenType": 17,
     "IBeaconUpgradeable": 17,
     "IERC1822ProxiableUpgradeable": 17,
     "ITransparentUpgradeableProxy": 17,
+    "IERC4906": 17,
     "IERC721Enumerable": 17,
-    "IERC20Upgradeable": 17,
     "IAccessControlEnumerable": 16,
     "IDiamondCut": 16,
     "IERC1967Upgradeable": 16,
@@ -86,15 +69,14 @@
     "ITermRepoServicer": 16,
     "ITermRepoToken": 16,
     "IVault": 15,
-    "IERC4906": 15,
+    "IERC20MetadataUpgradeable": 15,
     "IVaultAuthority": 15,
+    "IPool": 15,
     "IFactory": 14,
+    "IERC1967": 14,
     "ILayerZeroEndpointV2": 14,
-    "IERC20MetadataUpgradeable": 14,
-    "IPool": 14,
     "IDAIPermit": 13,
     "ISwapRouter": 13,
-    "IERC1967": 13,
     "IMessageLibManager": 13,
     "IMessagingChannel": 13,
     "IMessagingComposer": 13,
@@ -109,6 +91,7 @@
     "ILivoGraduator": 12,
     "ILivoLaunchpad": 12,
     "ILivoToken": 12,
+    "IERC1271": 12,
     "IInterchainSecurityModule": 12,
     "ISpecifiesInterchainSecurityModule": 12,
     "IERC165Upgradeable": 11,
@@ -120,12 +103,12 @@
     "ILivoClaims": 11,
     "ILivoMasterFeeHandler": 11,
     "IUniswapV2Router": 11,
-    "IERC1271": 11,
     "ILayerZeroReceiver": 11,
     "EIP20NonStandardInterface": 10,
     "ISeaDrop": 10,
     "IDiamondInit": 10,
     "IDiamondPause": 10,
+    "IPoolAddressesProvider": 10,
     "IERC7575": 10,
     "IMessageLib": 10,
     "IOAppMsgInspector": 10,
@@ -143,17 +126,19 @@
     "INonFungibleSeaDropToken": 9,
     "ISeaDropTokenContractMetadata": 9,
     "ITermAuction": 9,
+    "IERC20PermitUpgradeable": 9,
     "ILivoTaxableToken": 9,
     "ILivoTaxableTokenSniperProtected": 9,
-    "IPoolAddressesProvider": 9,
     "IPositionManager": 9,
+    "IVotes": 9,
     "ILSDAdapter": 8,
     "ITermAuctionOfferLocker": 8,
     "IERC5313": 8,
-    "IERC20PermitUpgradeable": 8,
     "ITermAuctionBidLocker": 8,
     "IProtocolRegistry": 8,
     "IRateProvider": 8,
+    "IERC5805": 8,
+    "IERC6372": 8,
     "IMessageRecipient": 8,
     "IAccessController": 7,
     "IWETH9": 7,
@@ -161,6 +146,7 @@
     "IBlocklist": 7,
     "IERC7575Share": 7,
     "IPermit2": 7,
+    "IBridge": 7,
     "IPPrincipalToken": 7,
     "IPYieldToken": 7,
     "IStandardizedYield": 7,
@@ -172,14 +158,13 @@
     "IMorpho": 6,
     "IFeeDistributor": 6,
     "IDEXRouter": 6,
+    "IUniswapV3SwapCallback": 6,
     "IAccessControlDefaultAdminRules": 6,
     "IInitializable": 6,
     "ISemver": 6,
     "IPancakeFactory": 6,
     "ITypeAndVersion": 6,
     "Authority": 6,
-    "IBridge": 6,
-    "IVotes": 6,
     "IEIP712_v4": 6,
     "IERC721Permit_v4": 6,
     "IMulticall_v4": 6,
@@ -194,11 +179,11 @@
     "ITalismanRenderer": 5,
     "IACLManager": 5,
     "IDelegateRegistry": 5,
-    "IUniswapV3SwapCallback": 5,
     "IAbridgedMintVector": 5,
     "IMechanic": 5,
     "IPriceFeed": 5,
     "IUniswapV3PoolState": 5,
+    "IAddressManager": 5,
     "IDisputeGame": 5,
     "IDisputeGameFactory": 5,
     "IDELDataStore": 5,
@@ -211,8 +196,6 @@
     "ITransferHook": 5,
     "IAaveV3Pool": 5,
     "IPayable": 5,
-    "IERC5805": 5,
-    "IERC6372": 5,
     "AggregatorInterface": 5,
     "AggregatorV2V3Interface": 5,
     "Vm": 5,
@@ -237,7 +220,6 @@
     "ITermAuctionLockerErrors": 4,
     "IPyth": 4,
     "IExternalAssetsProvider": 4,
-    "IAddressManager": 4,
     "IProxyAdmin": 4,
     "IProxyAdminOwnedBase": 4,
     "IReinitializableBase": 4,
@@ -271,6 +253,7 @@
     "IPMarket": 4,
     "IRewardManager": 4,
     "IChainlinkAggregator": 4,
+    "IERC5267Upgradeable": 4,
     "IDistributor": 4,
     "ITermIntent": 4,
     "IPendleMarket": 4,
@@ -303,6 +286,7 @@
     "IReverseRegistrar": 3,
     "ITermAuctionOfferLockerErrors": 3,
     "IUniversalRouter": 3,
+    "IRenderer": 3,
     "IDELHTMLRenderer": 3,
     "IDELSVGRenderer": 3,
     "IBeaconChainOracle": 3,
@@ -316,9 +300,13 @@
     "IDefaultInterestRateStrategy": 3,
     "IReserveInterestRateStrategy": 3,
     "IWstETH": 3,
+    "IUniswapV3Factory": 3,
     "IBlupetsRenderer": 3,
     "IVRFMigratableConsumerV2Plus": 3,
+    "ICreatorTokenTransferValidator": 3,
+    "IEOARegistry": 3,
     "IERC721AQueryable": 3,
+    "ITransferSecurityRegistry": 3,
     "IReceiptValidator": 3,
     "IECTPairFactory": 3,
     "IAaveMarketRateTransformer": 3,
@@ -382,7 +370,6 @@
     "IStakedUSDe": 3,
     "LegacyAMM": 3,
     "SiloIncentivesControllerGaugeLike": 3,
-    "IERC5267Upgradeable": 3,
     "IMorphoBlue": 3,
     "IPendleOracle": 3,
     "ISYWithSupplyCap": 3,
@@ -466,6 +453,7 @@
     "IGate": 2,
     "IHatToken": 2,
     "IPawnTreasury": 2,
+    "IWETH9Minimal": 2,
     "IEntropy": 2,
     "IPackSale": 2,
     "ISymbiontNFT": 2,
@@ -476,7 +464,6 @@
     "IERC20Min": 2,
     "IRWALike": 2,
     "ISwapRouter02": 2,
-    "IUniswapV3Factory": 2,
     "IOCCV2TraitRegistry": 2,
     "IOCCV2TraitSeeder": 2,
     "IBlupetsArtStorage": 2,
@@ -491,14 +478,10 @@
     "IFlooringEvent": 2,
     "IFragmentToken": 2,
     "VRFCoordinatorV2Interface": 2,
-    "ICreatorTokenTransferValidator": 2,
-    "IEOARegistry": 2,
-    "ITransferSecurityRegistry": 2,
     "IComplianceRegistry": 2,
     "IECTPair": 2,
     "IDelegation": 2,
     "IWithdrawalQueue": 2,
-    "IRenderer": 2,
     "ISpriteData": 2,
     "ISpriteDataHeadwear": 2,
     "ISpriteDataIcons": 2,
@@ -539,6 +522,9 @@
     "IAscentHook": 2,
     "ICreditVault": 2,
     "IGetCCIPAdmin": 2,
+    "IERC5805Upgradeable": 2,
+    "IERC6372Upgradeable": 2,
+    "IVotesUpgradeable": 2,
     "IOndoSanityCheckOracle": 2,
     "ICompliance": 2,
     "IPoolV1": 2,
@@ -683,6 +669,7 @@
     "IMetadataService": 1,
     "INameWrapperUpgrade": 1,
     "ICustomStrategy": 1,
+    "IMandaliaStorage": 1,
     "IVerifier": 1,
     "IDriftHtml": 1,
     "ISVG": 1,
@@ -707,6 +694,7 @@
     "IVedaBoringQueue": 1,
     "IWithdrawalQueueERC721": 1,
     "IDiscountRateAdapter": 1,
+    "IBalancerVaultV2": 1,
     "IDepositor": 1,
     "IVaultSupervisor": 1,
     "IDaemonHookFeeRecipient": 1,
@@ -888,6 +876,11 @@
     "IERC20V2": 1,
     "NFTAllocation": 1,
     "IRebasingAdapter": 1,
+    "IAddressResolver": 1,
+    "IMessageInvocable": 1,
+    "IQuotaManager": 1,
+    "IRecallableSender": 1,
+    "ISignalService": 1,
     "IIssuanceHours": 1,
     "IOndoIDRegistry": 1,
     "IOndoTokenRouter": 1,
@@ -946,10 +939,7 @@
     "IOAppComputerMap": 1,
     "IOAppComputerReduce": 1,
     "ICIRC": 1,
-    "IERC5805Upgradeable": 1,
-    "IERC6372Upgradeable": 1,
     "IMultiRewardDistributor": 1,
-    "IVotesUpgradeable": 1,
     "SafetyModuleInterfaceV1": 1,
     "TokenSaleDistributorInterfaceV1": 1,
     "UniswapV2PairInterface": 1,
@@ -1464,7 +1454,6 @@
     "IEVM2AnyOnRampClient": 1,
     "ILinkAvailable": 1,
     "IBootstrapHook": 1,
-    "IWETH9Minimal": 1,
     "IBroker": 1,
     "IBrokerBase": 1,
     "IMoolah": 1,
@@ -1516,29 +1505,29 @@
     "IMarginlyRouter": 1
   },
   "projects_per_not_implemented_interface": {
-    "IERC20": 361,
+    "IERC20": 362,
     "IUniswapV2Factory": 251,
     "IUniswapV2Router02": 247,
-    "IERC1363": 182,
-    "IERC165": 165,
-    "IBeacon": 137,
+    "IERC1363": 184,
+    "IERC165": 167,
+    "IBeacon": 139,
     "IERC20Permit": 99,
     "IERC20Metadata": 84,
-    "IERC721Receiver": 74,
+    "IERC721Receiver": 82,
     "IERC721": 46,
     "IUniswapV2Pair": 45,
     "IERC20Minimal": 40,
     "IPoolManager": 31,
+    "ERC721A__IERC721Receiver": 31,
     "AggregatorV3Interface": 29,
     "ITermEventEmitter": 28,
     "IERC4626": 28,
-    "ERC721A__IERC721Receiver": 28,
     "IHooks": 27,
     "IERC6909Claims": 24,
     "IExtsload": 24,
     "IExttload": 24,
     "IProtocolFees": 24,
-    "ITransferValidator": 23,
+    "ITransferValidator": 24,
     "IEIP712": 23,
     "IDexFactory": 23,
     "IDexRouter": 23,
@@ -1552,11 +1541,11 @@
     "IBeaconUpgradeable": 17,
     "ITransparentUpgradeableProxy": 17,
     "IRouter": 15,
+    "IPool": 15,
     "IDiamondCut": 14,
     "IERC1155": 14,
     "ILayerZeroEndpointV2": 14,
     "IVaultAuthority": 14,
-    "IPool": 14,
     "IDAIPermit": 13,
     "IFactory": 13,
     "ISwapRouter": 13,
@@ -1582,6 +1571,7 @@
     "IVault": 10,
     "EIP20NonStandardInterface": 10,
     "ISeaDrop": 10,
+    "IPoolAddressesProvider": 10,
     "IMessageLib": 10,
     "IOAppMsgInspector": 10,
     "ISendLib": 10,
@@ -1592,7 +1582,6 @@
     "IDiamondPause": 9,
     "ITermAuction": 9,
     "ILivoFactory": 9,
-    "IPoolAddressesProvider": 9,
     "IPreCrime": 9,
     "IPositionManager": 9,
     "IInterchainSecurityModule": 9,
@@ -1615,6 +1604,7 @@
     "IAccessController": 6,
     "ILivoTaxableTokenSniperProtected": 6,
     "IPancakeFactory": 6,
+    "IERC20PermitUpgradeable": 6,
     "Authority": 6,
     "IEIP712_v4": 6,
     "IERC721Permit_v4": 6,
@@ -1633,11 +1623,11 @@
     "IUniswapV3SwapCallback": 5,
     "IOFT": 5,
     "IUniswapV3PoolState": 5,
+    "IAddressManager": 5,
     "IDELDataStore": 5,
     "IAccessControl": 5,
     "IStrategyManager": 5,
     "IBlocklist": 5,
-    "IERC20PermitUpgradeable": 5,
     "ITermAuctionBidLocker": 5,
     "ITermAuctionOfferLocker": 5,
     "ITransferHook": 5,
@@ -1645,6 +1635,7 @@
     "IPayable": 5,
     "IBridge": 5,
     "IImmutableState": 5,
+    "IERC1271": 5,
     "Vm": 5,
     "IERC721Enumerable": 5,
     "IERC7540Deposit": 5,
@@ -1661,7 +1652,6 @@
     "IMintFeeOracle": 4,
     "IOAppCore": 4,
     "IPyth": 4,
-    "IAddressManager": 4,
     "IDisputeGame": 4,
     "IDisputeGameFactory": 4,
     "IInitializable": 4,
@@ -1701,7 +1691,6 @@
     "IBalancerVault": 4,
     "IShareToken": 4,
     "IR3": 4,
-    "IERC1271": 4,
     "ISwapper": 3,
     "IDepositContract": 3,
     "IIrm": 3,
@@ -1722,7 +1711,11 @@
     "IARM": 3,
     "IPriceRegistry": 3,
     "IWstETH": 3,
+    "IUniswapV3Factory": 3,
     "IHatCard": 3,
+    "ICreatorTokenTransferValidator": 3,
+    "IEOARegistry": 3,
+    "ITransferSecurityRegistry": 3,
     "IAaveMarketRateTransformer": 3,
     "IBalancerV1Reader": 3,
     "IBalancerV3Reader": 3,
@@ -1825,6 +1818,7 @@
     "IRouterV2Like": 2,
     "IEnvelopWNFTFactory": 2,
     "IUniswapV4PositionManager": 2,
+    "IWETH9Minimal": 2,
     "ISymbiontNFT": 2,
     "IV3NonfungiblePositionManager": 2,
     "IV3Pool": 2,
@@ -1833,7 +1827,6 @@
     "IERC20Min": 2,
     "IRWALike": 2,
     "ISwapRouter02": 2,
-    "IUniswapV3Factory": 2,
     "IOCCV2TraitRegistry": 2,
     "IArenaControllerRegistry": 2,
     "ITrancheBudgetController": 2,
@@ -1844,9 +1837,6 @@
     "IController": 2,
     "IFragmentToken": 2,
     "VRFCoordinatorV2Interface": 2,
-    "ICreatorTokenTransferValidator": 2,
-    "IEOARegistry": 2,
-    "ITransferSecurityRegistry": 2,
     "IRushBurn": 2,
     "IDelegation": 2,
     "IRewardsDistributor": 2,
@@ -2010,6 +2000,8 @@
     "IMetadataService": 1,
     "INameWrapperUpgrade": 1,
     "IExternalAssetsProvider": 1,
+    "IMandaliaStorage": 1,
+    "IRenderer": 1,
     "IVerifier": 1,
     "IMLRTWallet": 1,
     "IBlupetsRandomness": 1,
@@ -2035,6 +2027,7 @@
     "IWithdrawalQueueERC721": 1,
     "IGate": 1,
     "IDiscountRateAdapter": 1,
+    "IBalancerVaultV2": 1,
     "IVaultSupervisor": 1,
     "ISeason": 1,
     "IEntropy": 1,
@@ -2185,6 +2178,14 @@
     "IBeefyV2": 1,
     "IERC20V2": 1,
     "NFTAllocation": 1,
+    "IERC5267Upgradeable": 1,
+    "IERC5805Upgradeable": 1,
+    "IERC6372Upgradeable": 1,
+    "IMessageInvocable": 1,
+    "IQuotaManager": 1,
+    "IRecallableSender": 1,
+    "ISignalService": 1,
+    "IVotesUpgradeable": 1,
     "IIssuanceHours": 1,
     "IOndoIDRegistry": 1,
     "IOndoRateLimiter": 1,
@@ -2650,7 +2651,6 @@
     "IWithdrawDAO": 1,
     "IBootstrapHook": 1,
     "IBurnableToken": 1,
-    "IWETH9Minimal": 1,
     "IBroker": 1,
     "IBrokerBase": 1,
     "IMoolah": 1,
@@ -2691,30 +2691,30 @@
     "IMarginlyRouter": 1
   },
   "projects_per_implemented_interface": {
-    "IERC20": 554,
-    "IERC20Metadata": 309,
-    "IERC165": 238,
-    "IERC20Errors": 196,
-    "IAccessControl": 113,
-    "IERC1822Proxiable": 96,
-    "IERC721": 80,
-    "IERC721Metadata": 79,
-    "IERC2981": 63,
-    "IERC5267": 63,
-    "IERC721Errors": 58,
-    "IERC20Permit": 43,
+    "IERC20": 555,
+    "IERC20Metadata": 310,
+    "IERC165": 247,
+    "IERC20Errors": 197,
+    "IAccessControl": 115,
+    "IERC1822Proxiable": 98,
+    "IERC721": 88,
+    "IERC721Metadata": 87,
+    "IERC5267": 68,
+    "IERC2981": 66,
+    "IERC721Errors": 66,
+    "IERC20Permit": 44,
     "IERC721Receiver": 37,
-    "ICreatorToken": 34,
-    "IERC721A": 28,
+    "ICreatorToken": 35,
+    "IERC721A": 31,
     "IUnlockCallback": 18,
     "IERC1822ProxiableUpgradeable": 17,
     "IAccessControlEnumerable": 16,
     "IERC1967Upgradeable": 16,
+    "IERC4906": 15,
+    "IERC20MetadataUpgradeable": 15,
+    "IERC20Upgradeable": 15,
     "IERC1155Receiver": 14,
-    "IERC20MetadataUpgradeable": 14,
-    "IERC20Upgradeable": 14,
-    "IERC1967": 13,
-    "IERC4906": 13,
+    "IERC1967": 14,
     "IERC721Enumerable": 12,
     "IDiamondLoupe": 11,
     "IERC4626": 11,
@@ -2737,6 +2737,9 @@
     "IOFT": 8,
     "IERC5313": 7,
     "IERC1271": 7,
+    "IERC5805": 7,
+    "IERC6372": 7,
+    "IVotes": 7,
     "AggregatorV3Interface": 6,
     "IAccessControlDefaultAdminRules": 6,
     "ISemver": 6,
@@ -2758,9 +2761,6 @@
     "ILayerZeroComposer": 4,
     "ITermAuctionLockerErrors": 4,
     "MultiRewardDistributorCommon": 4,
-    "IERC5805": 4,
-    "IERC6372": 4,
-    "IVotes": 4,
     "ITermIntent": 4,
     "ITermPriceOracle": 4,
     "ITermPriceOracleErrors": 4,
@@ -2839,6 +2839,7 @@
     "ICreditVault": 2,
     "IBurnMintERC20": 2,
     "IGetCCIPAdmin": 2,
+    "IBridge": 2,
     "IPoolV1": 2,
     "IExtendedResolver": 2,
     "IERC6909Claims": 2,
@@ -2891,6 +2892,7 @@
     "ILidoAdapter": 1,
     "IHatToken": 1,
     "IPawnTreasury": 1,
+    "IUniswapV3SwapCallback": 1,
     "IDepositor": 1,
     "IPackSale": 1,
     "IDmn": 1,
@@ -2965,6 +2967,7 @@
     "IMorphoOracle": 1,
     "IAccessController": 1,
     "IRebasingAdapter": 1,
+    "IAddressResolver": 1,
     "IPortfolioTokenManager": 1,
     "IPortfolioTokenManagerErrors": 1,
     "IPortfolioTokenManagerEvents": 1,
@@ -3120,7 +3123,6 @@
     "IOffchainQuoter": 1,
     "IBlupetsRandomness": 1,
     "IBotBridge": 1,
-    "IBridge": 1,
     "IVote": 1,
     "IBondingCurve": 1,
     "IPTBridge": 1,
@@ -3212,10 +3214,10 @@
     "IMarginlyAdapter": 1
   },
   "projects_per_declaration_only_interface": {
-    "IERC1155Errors": 268,
-    "IERC721Errors": 214,
-    "IERC1967": 94,
-    "IERC20Errors": 81,
+    "IERC1155Errors": 277,
+    "IERC721Errors": 215,
+    "IERC1967": 95,
+    "IERC20Errors": 89,
     "ITermAuctionBidLockerEvents": 28,
     "ITermAuctionEvents": 28,
     "ITermAuctionOfferLockerEvents": 28,
@@ -4648,6 +4650,25 @@
       ],
       "declaration_only": []
     },
+    "0xbd2785e7c780ea57df7fbedd8dbf1831fb71f6fd": {
+      "not_implemented": [
+        "IERC721Receiver",
+        "IMandaliaStorage",
+        "IRenderer"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC2981",
+        "IERC4906",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
+    },
     "0x327dde84c9173dd799a4f74b04a69d9d385d31a4": {
       "not_implemented": [
         "IAddressManager",
@@ -4818,6 +4839,27 @@
         "IERC721Errors"
       ]
     },
+    "0x785447535fbdcbacfbda31a2417462820e015b44": {
+      "not_implemented": [
+        "IBeacon",
+        "IERC1363"
+      ],
+      "implemented": [
+        "IAccessControl",
+        "IERC165",
+        "IERC1822Proxiable",
+        "IERC20",
+        "IERC20Errors",
+        "IERC20Metadata",
+        "IERC20Permit",
+        "IERC5267"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC1967",
+        "IERC721Errors"
+      ]
+    },
     "0xa3665255dd3b92c6507349245e4a8e291816c5e9": {
       "not_implemented": [
         "IBeacon",
@@ -4971,6 +5013,22 @@
       ],
       "declaration_only": [
         "IERC1967"
+      ]
+    },
+    "0x2a4ab0d244c66e55d5a0f9c34bdd0df7d953c769": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IAccessControl",
+        "IERC165",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
       ]
     },
     "0xc08f4bc72fb4ab293ffd0ff2cb839c0be6ff04f0": {
@@ -5397,6 +5455,13 @@
       "implemented": [],
       "declaration_only": []
     },
+    "0xff9c75934f8c3ce9ec5d26317ab763213f55bc79": {
+      "not_implemented": [],
+      "implemented": [
+        "IERC5267"
+      ],
+      "declaration_only": []
+    },
     "0x76264869a3ebf51a59fca5aba84ee2867c7f190e": {
       "not_implemented": [
         "IARM",
@@ -5531,6 +5596,15 @@
       ],
       "implemented": [
         "IERC1967"
+      ],
+      "declaration_only": []
+    },
+    "0x7ed51ac6b8ca64f98df2c4cbe0fb5730ed3fb513": {
+      "not_implemented": [
+        "ERC721A__IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC721A"
       ],
       "declaration_only": []
     },
@@ -5703,6 +5777,22 @@
       ],
       "implemented": [
         "IERC20"
+      ],
+      "declaration_only": []
+    },
+    "0xe0939d1ff874a6d9d59f5fdebcf5962ca50eb69d": {
+      "not_implemented": [
+        "IBalancerVaultV2",
+        "IERC1363",
+        "IERC165",
+        "IERC20",
+        "IPool",
+        "IPoolAddressesProvider",
+        "IUniswapV3Factory",
+        "IWETH9Minimal"
+      ],
+      "implemented": [
+        "IUniswapV3SwapCallback"
       ],
       "declaration_only": []
     },
@@ -7611,6 +7701,15 @@
         "IERC721Errors"
       ]
     },
+    "0x41b5d92a4e7a3bf8e99c9f2329061e3b6352dd14": {
+      "not_implemented": [
+        "ERC721A__IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC721A"
+      ],
+      "declaration_only": []
+    },
     "0xdcbc8d7d4ecb559036d09547b7bd091601e50a63": {
       "not_implemented": [
         "IUniswapV2Factory",
@@ -7799,6 +7898,27 @@
         "ITempleGoldAdmin"
       ],
       "declaration_only": []
+    },
+    "0x1a6bb2c6ab8b325fcb920e5f49a70a12106e38d0": {
+      "not_implemented": [
+        "ICreatorTokenTransferValidator",
+        "IEOARegistry",
+        "IERC721Receiver",
+        "ITransferSecurityRegistry",
+        "ITransferValidator"
+      ],
+      "implemented": [
+        "ICreatorToken",
+        "IERC165",
+        "IERC2981",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
     },
     "0xdb37691c9cf1b4ebe97d0ccff09f185b7f24e20d": {
       "not_implemented": [
@@ -10014,6 +10134,32 @@
       ],
       "implemented": [
         "IERC20"
+      ],
+      "declaration_only": []
+    },
+    "0x951b7ae1bb26d12db37f01748e8fb62fef45a8b5": {
+      "not_implemented": [
+        "IAddressManager",
+        "IBeacon",
+        "IERC1271",
+        "IERC165",
+        "IERC20PermitUpgradeable",
+        "IERC5267Upgradeable",
+        "IERC5805Upgradeable",
+        "IERC6372Upgradeable",
+        "IMessageInvocable",
+        "IQuotaManager",
+        "IRecallableSender",
+        "ISignalService",
+        "IVotesUpgradeable"
+      ],
+      "implemented": [
+        "IAddressResolver",
+        "IBridge",
+        "IERC1822Proxiable",
+        "IERC1967",
+        "IERC20MetadataUpgradeable",
+        "IERC20Upgradeable"
       ],
       "declaration_only": []
     },
@@ -13764,6 +13910,23 @@
       "implemented": [],
       "declaration_only": []
     },
+    "0x6e9ff34481c9aeadd5d55a8a2abb3351fbb01c37": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC2981",
+        "IERC4906",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
+    },
     "0x38585ed7a204c2957bc0704a7898f96e6f5b5667": {
       "not_implemented": [
         "ERC721A__IERC721Receiver"
@@ -15296,6 +15459,25 @@
       "implemented": [],
       "declaration_only": []
     },
+    "0x5a67526f16686509f144e9e02f2fb9a7662e7ec3": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC5267",
+        "IERC5805",
+        "IERC6372",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata",
+        "IVotes"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
+    },
     "0x18f3c078f0d0907c1c9dd304d2d665ef721207e1": {
       "not_implemented": [
         "IERC1363",
@@ -15945,6 +16127,15 @@
       "implemented": [
         "IERC20",
         "IERC20Metadata"
+      ],
+      "declaration_only": []
+    },
+    "0xb0fec03c84f216bf7e7ee8f58a57c887c6620262": {
+      "not_implemented": [
+        "ERC721A__IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC721A"
       ],
       "declaration_only": []
     },
@@ -17300,6 +17491,25 @@
         "IERC20"
       ],
       "declaration_only": []
+    },
+    "0x9e021261ba1450211310db5d784b27e8fee266d1": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC5267",
+        "IERC5805",
+        "IERC6372",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata",
+        "IVotes"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
     },
     "0x620257daa976ba9224f3f50bf8afb0eceaee42e8": {
       "not_implemented": [
@@ -18794,6 +19004,25 @@
       "implemented": [],
       "declaration_only": []
     },
+    "0xbe488f971ada9e1ca096604f9c07e5d5be8c00e8": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC5267",
+        "IERC5805",
+        "IERC6372",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata",
+        "IVotes"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
+    },
     "0x930c30350d3e6a6369f234e2c6f96db03687e457": {
       "not_implemented": [
         "IAggregatorV3",
@@ -19622,6 +19851,21 @@
         "IERC20"
       ],
       "declaration_only": []
+    },
+    "0x3dd0054d6236fa34cc4d7c5179457ed3d98b6f65": {
+      "not_implemented": [
+        "IERC721Receiver"
+      ],
+      "implemented": [
+        "IERC165",
+        "IERC721",
+        "IERC721Errors",
+        "IERC721Metadata"
+      ],
+      "declaration_only": [
+        "IERC1155Errors",
+        "IERC20Errors"
+      ]
     },
     "0xcf73f991a85ca75dcb9cb00b50e4b3210f495cf4": {
       "not_implemented": [
