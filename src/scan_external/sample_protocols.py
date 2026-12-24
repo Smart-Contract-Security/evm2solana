@@ -7,7 +7,7 @@ from classify_protocols import NO_SUPPORT, PROTOCOLS_FILE
 
 DATASET_DIR = Path("empirical/dataset")
 SAMPLE_LOG = Path("logs/empirical/external/protocol_sample.json")
-LABEL_SHEET = Path("results/protocol_precision/label_sheet.json")
+LABEL_FILE = Path("results/protocol_precision/labels.json")
 SAMPLE_SIZE = 30
 
 
@@ -58,7 +58,6 @@ if __name__ == "__main__":
                 "interfaces": interfaces,
                 "locations": find_locations(address, interfaces),
                 "correct": None,
-                "note": "",
             })
 
     sample_result = {
@@ -73,6 +72,6 @@ if __name__ == "__main__":
     with open(SAMPLE_LOG, "w", encoding="utf-8") as f:
         json.dump(sample_result, f, ensure_ascii=False, indent=2)
 
-    LABEL_SHEET.parent.mkdir(parents=True, exist_ok=True)
-    with open(LABEL_SHEET, "w", encoding="utf-8") as f:
+    LABEL_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(LABEL_FILE, "w", encoding="utf-8") as f:
         json.dump(label_list, f, ensure_ascii=False, indent=2)

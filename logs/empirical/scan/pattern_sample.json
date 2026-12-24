@@ -1,0 +1,3470 @@
+{
+  "seed": 3853145003,
+  "sample_size": 10,
+  "per_pattern": {
+    "1": {
+      "matched_occurrences": 2198,
+      "matched_projects": 523,
+      "sampled": 10
+    },
+    "2": {
+      "matched_occurrences": 286967,
+      "matched_projects": 1499,
+      "sampled": 10
+    },
+    "3": {
+      "matched_occurrences": 20383,
+      "matched_projects": 1194,
+      "sampled": 10
+    },
+    "4": {
+      "matched_occurrences": 2620,
+      "matched_projects": 804,
+      "sampled": 10
+    },
+    "6": {
+      "matched_occurrences": 11411,
+      "matched_projects": 1370,
+      "sampled": 10
+    },
+    "7": {
+      "matched_occurrences": 186,
+      "matched_projects": 162,
+      "sampled": 10
+    },
+    "8": {
+      "matched_occurrences": 124,
+      "matched_projects": 73,
+      "sampled": 10
+    },
+    "9": {
+      "matched_occurrences": 15,
+      "matched_projects": 11,
+      "sampled": 10
+    },
+    "10": {
+      "matched_occurrences": 633,
+      "matched_projects": 328,
+      "sampled": 10
+    },
+    "11a": {
+      "matched_occurrences": 61518,
+      "matched_projects": 892,
+      "sampled": 10
+    },
+    "11b": {
+      "matched_occurrences": 18729,
+      "matched_projects": 1063,
+      "sampled": 10
+    },
+    "12": {
+      "matched_occurrences": 3202,
+      "matched_projects": 862,
+      "sampled": 10
+    },
+    "13": {
+      "matched_occurrences": 20960,
+      "matched_projects": 859,
+      "sampled": 10
+    },
+    "15": {
+      "matched_occurrences": 18379,
+      "matched_projects": 1146,
+      "sampled": 10
+    },
+    "16": {
+      "matched_occurrences": 3618,
+      "matched_projects": 1388,
+      "sampled": 10
+    },
+    "17": {
+      "matched_occurrences": 4839,
+      "matched_projects": 984,
+      "sampled": 10
+    },
+    "18": {
+      "matched_occurrences": 546,
+      "matched_projects": 527,
+      "sampled": 10
+    },
+    "20": {
+      "matched_occurrences": 2882,
+      "matched_projects": 535,
+      "sampled": 10
+    },
+    "21": {
+      "matched_occurrences": 9878,
+      "matched_projects": 933,
+      "sampled": 10
+    },
+    "22": {
+      "matched_occurrences": 12184,
+      "matched_projects": 1120,
+      "sampled": 10
+    },
+    "23": {
+      "matched_occurrences": 20614,
+      "matched_projects": 1379,
+      "sampled": 10
+    },
+    "24": {
+      "matched_occurrences": 190,
+      "matched_projects": 105,
+      "sampled": 10
+    },
+    "25": {
+      "matched_occurrences": 27,
+      "matched_projects": 17,
+      "sampled": 10
+    },
+    "26": {
+      "matched_occurrences": 356,
+      "matched_projects": 312,
+      "sampled": 10
+    },
+    "27": {
+      "matched_occurrences": 423,
+      "matched_projects": 291,
+      "sampled": 10
+    },
+    "28": {
+      "matched_occurrences": 74,
+      "matched_projects": 19,
+      "sampled": 10
+    },
+    "29": {
+      "matched_occurrences": 53,
+      "matched_projects": 30,
+      "sampled": 10
+    },
+    "30a": {
+      "matched_occurrences": 686,
+      "matched_projects": 152,
+      "sampled": 10
+    },
+    "30b": {
+      "matched_occurrences": 2457,
+      "matched_projects": 51,
+      "sampled": 10
+    },
+    "31": {
+      "matched_occurrences": 23,
+      "matched_projects": 19,
+      "sampled": 10
+    },
+    "32": {
+      "matched_occurrences": 4,
+      "matched_projects": 4,
+      "sampled": 4
+    },
+    "33": {
+      "matched_occurrences": 30,
+      "matched_projects": 24,
+      "sampled": 10
+    },
+    "34": {
+      "matched_occurrences": 4153,
+      "matched_projects": 855,
+      "sampled": 10
+    },
+    "35": {
+      "matched_occurrences": 945,
+      "matched_projects": 307,
+      "sampled": 10
+    },
+    "36": {
+      "matched_occurrences": 18,
+      "matched_projects": 9,
+      "sampled": 10
+    },
+    "37": {
+      "matched_occurrences": 17973,
+      "matched_projects": 1516,
+      "sampled": 10
+    },
+    "38": {
+      "matched_occurrences": 478,
+      "matched_projects": 168,
+      "sampled": 10
+    }
+  },
+  "total_sampled": 364,
+  "sample_list": [
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0xe313e9a0991fcbb8e76133b8647088d60369760c",
+      "file": "npm/@limitbreak/creator-token-contracts@1.1.2/contracts/utils/CreatorTokenBase.sol",
+      "line": 38,
+      "src": "1991:42:9",
+      "code_snippet": "0x0000721C310194CcfC01E523fc93C9cCcFa2A0Ac"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0xdf16ec732abab90f3d0d3d553e0c615bf63693e8",
+      "file": "unisdev/UnisFactory.sol",
+      "line": 27,
+      "src": "927:42:0",
+      "code_snippet": "0x000000000004444c5dc75cB358380D2e3dE08A90"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x6f99d7e85b4ba6ffd9ff60a09fc12201027b7873",
+      "file": "project/contracts/PunksAuction.sol",
+      "line": 44,
+      "src": "2189:42:2",
+      "code_snippet": "0xb47e3cd837dDF8e4c57F05d70Ab865de6e193BBB"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x1aee618d07387531855b1f3cd7311472147353f0",
+      "file": "src/Addresses.sol",
+      "line": 11,
+      "src": "551:42:41",
+      "code_snippet": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x2f76c69838ecad1d7afd318be7a31754e045e760",
+      "file": "lib/creator-token-standards/src/utils/CreatorTokenBase.sol",
+      "line": 43,
+      "src": "2266:42:11",
+      "code_snippet": "0x721C008fdff27BF06E7E123956E2Fe03B63342e3"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0xd0d041f4d6dae906cf9d784d6b19a67d17ddbd1b",
+      "file": "popo.sol",
+      "line": 310,
+      "src": "10616:42:0",
+      "code_snippet": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x8c8106850f90e6b4b74d926a259bd72699ba592a",
+      "file": "aitrader.sol",
+      "line": 121,
+      "src": "4064:42:0",
+      "code_snippet": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x5304f5e3509b0edf987fb067b925e539b6bc1477",
+      "file": "DONOTBUY3.sol",
+      "line": 294,
+      "src": "10272:42:0",
+      "code_snippet": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0x327dde84c9173dd799a4f74b04a69d9d385d31a4",
+      "file": "lib/contracts/src/multiproof/AggregateVerifier.sol",
+      "line": 58,
+      "src": "2277:42:24",
+      "code_snippet": "0x0000F90827F1C53a10cb7A02335B175320002935"
+    },
+    {
+      "pattern_id": "1",
+      "class": "R",
+      "address": "0xc6a04d4874624005aa77c480c738ae4e0d11b479",
+      "file": "EternalStorageProxy.sol",
+      "line": 14,
+      "src": "460:42:0",
+      "code_snippet": "0x9030dcB01830EAA3D8BA285a824a05d8FB489aD0"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0xa2242d0a8b0b5c1a487abfc03cd9fef6262badca",
+      "file": "src/interfaces/IDEXRouter.sol",
+      "line": 35,
+      "src": "1059:7:10",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0xc08f4bc72fb4ab293ffd0ff2cb839c0be6ff04f0",
+      "file": "AirdropScan.sol",
+      "line": 557,
+      "src": "15577:7:0",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0xe8af3b68edfff65ce48648009982380701f09b92",
+      "file": "src/v0.8/vendor/openzeppelin-solidity/v4.8.0/contracts/utils/structs/EnumerableMap.sol",
+      "line": 422,
+      "src": "13144:7:27",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0xc5fe655ded547902e5e94f992a4979a4fe5e453f",
+      "file": "contracts/ArbiWhatExecutorBalancerSvr.sol",
+      "line": 84,
+      "src": "4383:7:0",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x9affdbdcb5f9efe13c3c8ef31565245a1915bed7",
+      "file": "Erc20.sol",
+      "line": 276,
+      "src": "9658:7:0",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x3736a3234faa9e35610bbbfd3bd57b71e8b0f08a",
+      "file": "CHIPPY.sol",
+      "line": 69,
+      "src": "2175:7:0",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x5dc91d01290af474ce21de14c17335a6dee4d2a8",
+      "file": "lib/solmate/src/utils/FixedPointMathLib.sol",
+      "line": 200,
+      "src": "9145:7:31",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x95cf707abea3ba243bff6005d326cb4191146761",
+      "file": "labubu.sol",
+      "line": 154,
+      "src": "4959:4:0",
+      "code_snippet": "uint"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x34f2c6225037913cfe62d575a4ec71700744a35f",
+      "file": "contracts/TokinsoCore.sol",
+      "line": 72,
+      "src": "3070:7:23",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "2",
+      "class": "BP",
+      "address": "0x805ed3f5519ac8b6581ec903a45b57cc0d7b73af",
+      "file": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "line": 176,
+      "src": "5955:7:1",
+      "code_snippet": "uint256"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x1ddeb31da20b4ca44c34b5a1e83db9f30d4153b9",
+      "file": "contracts/Staking/StaticStaking.sol",
+      "line": 144,
+      "src": "5534:44:6",
+      "code_snippet": "extrToken.safeTransfer(addr, possibleAmount)"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x2f9aabe56fc6aca5c62e59742f28c6fa27de208a",
+      "file": "src/DEL.sol",
+      "line": 159,
+      "src": "5701:33:6",
+      "code_snippet": "IDELTuner(tuner).isTuned(tokenId)"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0xda5306210a0c55ad9091564444274bea78330d1c",
+      "file": "FAKE.sol",
+      "line": 784,
+      "src": "23063:85:0",
+      "code_snippet": "address(marketingWallet).call{\n            value: address(this).balance\n        }(\"\")"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0xbd2785e7c780ea57df7fbedd8dbf1831fb71f6fd",
+      "file": "src/Mandalia.sol",
+      "line": 225,
+      "src": "9514:21:24",
+      "code_snippet": "store.seedOf(tokenId)"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x9f8ef03c8c1ee9af577bcacfedab1f9b82709c65",
+      "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+      "line": 140,
+      "src": "4903:35:3",
+      "code_snippet": "IBeacon(newBeacon).implementation()"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x4900eb7b8317309bd18314b245370bddeae59ddc",
+      "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 87,
+      "src": "3462:31:18",
+      "code_snippet": "target.call{value: value}(data)"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0xcf6446b1f3d51ef07b2a89b5bef78ae840309c5d",
+      "file": "npm/@openzeppelin/contracts@5.6.1/proxy/ERC1967/ERC1967Utils.sol",
+      "line": 162,
+      "src": "5838:35:16",
+      "code_snippet": "IBeacon(newBeacon).implementation()"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0xc28b19fa83d025c8c76e44d8010d8e2a100029bd",
+      "file": "src/factories/LivoFactoryAbstract.sol",
+      "line": 197,
+      "src": "10456:59:26",
+      "code_snippet": "IERC20(token).safeTransfer(supplyShares[i].account, amount)"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x3736a3234faa9e35610bbbfd3bd57b71e8b0f08a",
+      "file": "CHIPPY.sol",
+      "line": 410,
+      "src": "13108:14:0",
+      "code_snippet": "_router.WETH()"
+    },
+    {
+      "pattern_id": "3",
+      "class": "R",
+      "address": "0x6b584ea322c4f780da392499705ef3e5e1473e27",
+      "file": "contracts/Fsjal.sol",
+      "line": 324,
+      "src": "11585:71:0",
+      "code_snippet": "IERC20(uniswapV2Pair).approve(address(uniswapV2Router), type(uint).max)"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x758f70f5e2609567e0a1ad293aa900088cc61db8",
+      "file": "KNNTPTT.sol",
+      "line": 136,
+      "src": "5483:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0xbb30486f97d1c41ded52bf810b1e2b874b669261",
+      "file": "src/tokens/LivoTaxableToken.sol",
+      "line": 91,
+      "src": "5055:21:24",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x98d89fd138e671b8c698c72a713c9701635986b0",
+      "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 84,
+      "src": "3307:21:7",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x92e6932aec4b08c9f9f58ffb6c191876d41146cc",
+      "file": "PEPERONI.sol",
+      "line": 246,
+      "src": "8683:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x902878bdb38845cd033af65a93a76fa3d7a18dad",
+      "file": "CH.sol",
+      "line": 532,
+      "src": "18445:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x1f83000a8fb31885fc4e7a3ace940a6111822a46",
+      "file": "FarmerFranco.sol",
+      "line": 315,
+      "src": "10008:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x0750bdb743865cf671edfc821ceb48ae8e2b07a2",
+      "file": "USDT.sol",
+      "line": 775,
+      "src": "12436:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x8a8115278cc122e407e6ed09743ea8c984852552",
+      "file": "ShareFi.sol",
+      "line": 673,
+      "src": "20421:21:0",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0x2c00a80cb3b605b4faf6ac45364fbc2742c06090",
+      "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 35,
+      "src": "1424:21:5",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "4",
+      "class": "R",
+      "address": "0xe313e9a0991fcbb8e76133b8647088d60369760c",
+      "file": "project/contracts/GreenAcres.sol",
+      "line": 210,
+      "src": "7127:21:27",
+      "code_snippet": "address(this).balance"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x6af4dd992054f3ee3ef9bcea8d50d0dfffd17513",
+      "file": "contracts/TokenERC20.sol",
+      "line": 8,
+      "src": "206:10:13",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0xa3665255dd3b92c6507349245e4a8e291816c5e9",
+      "file": "node_modules/@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 89,
+      "src": "4498:10:8",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x889421a606229f8cd5bc277cf2307ee76667f904",
+      "file": "project/contracts/ConstellationLightVault.sol",
+      "line": 170,
+      "src": "6466:10:4",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x05cee19b500650b420b44c0e4ea61de0c0e5fb3f",
+      "file": "contracts/A-MISHA2.sol",
+      "line": 13,
+      "src": "182:10:0",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x147a1c199c77549e750a1ab4baf4f6891d42cb88",
+      "file": "SydneySweeney.sol",
+      "line": 39,
+      "src": "1252:10:0",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x3a4ad5077a68d2f16b9c98e23bcd8e07e64ac510",
+      "file": "Contract.sol",
+      "line": 19,
+      "src": "246:10:0",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0x8b2c4004f0fef37f4a9addfaa2e243c041661feb",
+      "file": "contracts/FomoContract.sol",
+      "line": 156,
+      "src": "5706:10:0",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0xd0380c3e19890df85b3e058d4873561c3a7ca9cc",
+      "file": "PEPE.sol",
+      "line": 6,
+      "src": "169:10:0",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0xf5b46b7f05e77ec41824b1afc7f244ce53c851ea",
+      "file": "@openzeppelin/contracts/utils/Context.sol",
+      "line": 18,
+      "src": "735:10:8",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "6",
+      "class": "R",
+      "address": "0xab385ec0df225d5a37f5245d2ae43d53fe4fed20",
+      "file": "lib/spark-alm-controller/lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "line": 18,
+      "src": "735:10:55",
+      "code_snippet": "msg.sender"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0xbc3dbb73edc410de1121a73b567717f16c913a9b",
+      "file": "contracts/VerifySignature.sol",
+      "line": 39,
+      "src": "1311:41:1",
+      "code_snippet": "ecrecover(_ethSignedMessageHash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x766934dfe41f9340e0bebce07e6cfa2206c6459f",
+      "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "line": 148,
+      "src": "6541:24:17",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x79a254e91ae128b88d0a691de534d7b162cac721",
+      "file": "node_modules/solmate/src/tokens/ERC20.sol",
+      "line": 130,
+      "src": "4292:805:69",
+      "code_snippet": "ecrecover(\n                keccak256(\n                    abi.encodePacked(\n                        \"\\x19\\x01\",\n                        DOMAIN_SEPARATOR(),\n                        keccak256(\n                            abi.encode(\n                                keccak256(\n                                    \"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\"\n                                ),\n                                owner,\n                                spender,\n                                value,\n                                nonces[owner]++,\n                                deadline\n                            )\n                        )\n                    )\n                ),\n                v,\n                r,\n                s\n            )"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x753137f7e4df6292d622e508e8a9ff12d05a8444",
+      "file": "Claim.sol",
+      "line": 365,
+      "src": "13444:24:0",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x0d11edda4adc63527bc00d94be654ea524e7ad7b",
+      "file": "@openzeppelin/contracts@5.6.0/utils/cryptography/ECDSA.sol",
+      "line": 190,
+      "src": "8467:24:18",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0xe1e8f7c0f15e8d5f9f09023695368981b27d7357",
+      "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "line": 148,
+      "src": "6541:24:8",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0xdcd2aa9c0756ea7f9d5020e41b07be469c221ffc",
+      "file": "EvoExchange.sol",
+      "line": 3283,
+      "src": "110807:24:0",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x5dc91d01290af474ce21de14c17335a6dee4d2a8",
+      "file": "lib/safe-contracts/contracts/GnosisSafe.sol",
+      "line": 295,
+      "src": "14634:97:14",
+      "code_snippet": "ecrecover(keccak256(abi.encodePacked(\"\\x19Ethereum Signed Message:\\n32\", dataHash)), v - 4, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x9b7d662271af6ad17109cd40f9aec9bbdc211685",
+      "file": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+      "line": 148,
+      "src": "6541:24:30",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "7",
+      "class": "R",
+      "address": "0x20dac6f637bf08ac4eaf970f512a82120e450308",
+      "file": "node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+      "line": 148,
+      "src": "6541:24:90",
+      "code_snippet": "ecrecover(hash, v, r, s)"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x6c47125d3569207ee6e96e7b17e30d0d72255c61",
+      "file": "src/EAGVaultFactory.sol",
+      "line": 205,
+      "src": "9962:20:0",
+      "code_snippet": "new EAGWithdrawVault"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x44058c32b154a516f3b9de2413e6cb938f93c3b4",
+      "file": "contracts/factory/TermRepoDeployerFactory.sol",
+      "line": 919,
+      "src": "35107:16:50",
+      "code_snippet": "new ERC1967Proxy"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0xdf16ec732abab90f3d0d3d553e0c615bf63693e8",
+      "file": "unisdev/UnisFactory.sol",
+      "line": 105,
+      "src": "4132:14:0",
+      "code_snippet": "new UnisObject"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x4c2dbdda5c1f992ba5ee8ced95ff06785ad6637b",
+      "file": "contracts/mocks/RuleEngine/RuleEngineMock.sol",
+      "line": 21,
+      "src": "802:12:99",
+      "code_snippet": "new RuleMock"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x6dca39cec96fa93ae3da726e5a8235dfb3e73ab3",
+      "file": "src/DropFactory.sol",
+      "line": 75,
+      "src": "2184:18:29",
+      "code_snippet": "new MonthlyDropNFT"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0xfb549fe381976a359466f57cce6a57be03756423",
+      "file": "GateFactory.sol",
+      "line": 25,
+      "src": "683:14:0",
+      "code_snippet": "new GateLedger"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x113e8315c6c916eeba80cff912a4e35611e3cf11",
+      "file": "pcatproxy/DeployProxy.sol",
+      "line": 20,
+      "src": "546:16:9",
+      "code_snippet": "new ERC1967Proxy"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0xa729b55ff1ee47d9ae4f8f8e62029a5008cc1d33",
+      "file": "contracts/finance/OperoseFactory.sol",
+      "line": 121,
+      "src": "4963:21:14",
+      "code_snippet": "new UpgradeableBeacon"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x95c20b807c9f2edce71f8bd4d2114a7de4f384b8",
+      "file": "project/contracts/SolicAbstract.t.sol",
+      "line": 28,
+      "src": "892:17:12",
+      "code_snippet": "new SolicAbstract"
+    },
+    {
+      "pattern_id": "8",
+      "class": "R",
+      "address": "0x6f82d3500b3bfb3508340e4601741b40e6eb566c",
+      "file": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 80,
+      "src": "5290:14:9",
+      "code_snippet": "new ProxyAdmin"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x01a9ea5de8c2ef7b325b97bb69952c51d268d4b9",
+      "file": "src/manager/Manager.sol",
+      "line": 127,
+      "src": "5404:30:36",
+      "code_snippet": "new ERC1967Proxy{ salt: salt }"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x92f31746b397b5a6a6858714f60faaeb6a196a57",
+      "file": "src/PTBridge.sol",
+      "line": 338,
+      "src": "13894:26:30",
+      "code_snippet": "new BeaconProxy{salt: key}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x8bcee326d65016d48981a4b5cd9a9c7b33897175",
+      "file": "src/OrderForwarderFactory.sol",
+      "line": 111,
+      "src": "4470:25:1",
+      "code_snippet": "new Forwarder{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x360acab2d40a72027ffa0e550fccff58cf176cb4",
+      "file": "contracts/AscentHookDeployer.sol",
+      "line": 16,
+      "src": "476:26:2",
+      "code_snippet": "new AscentHook{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x44db5238a4cbecc17472758c1e3cf3e407fed405",
+      "file": "contracts/AetherHookDeployer.sol",
+      "line": 15,
+      "src": "394:26:2",
+      "code_snippet": "new AetherHook{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0xfb549fe381976a359466f57cce6a57be03756423",
+      "file": "GateFactory.sol",
+      "line": 25,
+      "src": "683:26:0",
+      "code_snippet": "new GateLedger{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0xddd514738b977b2557c32acd5b287f5d0d7dbe5e",
+      "file": "0x1/amm/ECTPairFactory.sol",
+      "line": 73,
+      "src": "2838:23:1",
+      "code_snippet": "new ECTPair{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0x6c47125d3569207ee6e96e7b17e30d0d72255c61",
+      "file": "src/EAGVaultFactory.sol",
+      "line": 205,
+      "src": "9962:32:0",
+      "code_snippet": "new EAGWithdrawVault{salt: salt}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0xbfdf2d2653859b66a8a15e1c85f6d6cdee89698f",
+      "file": "script/DeploySidechainDeterministic.s.sol",
+      "line": 12,
+      "src": "406:33:39",
+      "code_snippet": "new BoostHubSidechain{salt: SALT}"
+    },
+    {
+      "pattern_id": "9",
+      "class": "R",
+      "address": "0xd90093f610577c90312fc2d3410f02b45622c30a",
+      "file": "contracts/deposit_vault.sol",
+      "line": 185,
+      "src": "6856:28:11",
+      "code_snippet": "new DepositVault{salt: salt}"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x3b666d48c3f02bfa59a196f8ee2fc28506781220",
+      "file": "MetaCraftVNode.sol",
+      "line": 2457,
+      "src": "90891:616:0",
+      "code_snippet": "try IERC721Receiver(to).onERC721Received(_msgSender(), from, tokenId, data) returns (bytes4 retval) {\n                if (retval != IERC721Receiver.onERC721Received.selector) {\n                    revert ERC721InvalidReceiver(to);\n                }\n            } catch (bytes memory reason) {\n                if (reason.length == 0) {\n                    revert ERC721InvalidReceiver(to);\n                } else {\n                    /// @solidity memory-safe-assembly\n                    assembly {\n                        revert(add(32, reason), mload(reason))\n                    }\n                }\n            }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0xc35c629d68ea3ba30ce5d0842a3b6d34362c7cd8",
+      "file": "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "line": 142,
+      "src": "6127:437:2",
+      "code_snippet": "try IERC1822Proxiable(newImplementation).proxiableUUID() returns (bytes32 slot) {\n            if (slot != ERC1967Utils.IMPLEMENTATION_SLOT) {\n                revert UUPSUnsupportedProxiableUUID(slot);\n            }\n            ERC1967Utils.upgradeToAndCall(newImplementation, data);\n        } catch {\n            // The implementation is not UUPS\n            revert ERC1967Utils.ERC1967InvalidImplementation(newImplementation);\n        }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0xdfa45a77dc475559fd41133670f85390833c2b19",
+      "file": "contracts/StemsValidator.sol",
+      "line": 389,
+      "src": "13198:218:0",
+      "code_snippet": "try stems.getSongConfig(tAlbum, tSong) returns (SongConfig memory sc) {\n                    songConfig = sc;\n                } catch {\n                    return _invalidResult(\"Song not configured\");\n                }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x6fad99f7e514d9d6e79faf7a31f4513316fcf6f0",
+      "file": "OpenOceanExchangeProxy.sol",
+      "line": 537,
+      "src": "19594:291:0",
+      "code_snippet": "try IERC1822Proxiable(newImplementation).proxiableUUID() returns (bytes32 slot) {\n                require(slot == _IMPLEMENTATION_SLOT, \"ERC1967Upgrade: unsupported proxiableUUID\");\n            } catch {\n                revert(\"ERC1967Upgrade: new implementation is not UUPS\");\n            }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0xb41da2f2ab6a7c2421265a900f85640e77c5a16c",
+      "file": "contracts/v3/core/SettlementPool.sol",
+      "line": 719,
+      "src": "28231:235:15",
+      "code_snippet": "try this._safeTransferDebt(borrower, amount) {\n      pendingRefund[borrower] -= amount;\n      totalPendingRefund -= amount;\n      emit RefundPaid(id, borrower, amount);\n    } catch {\n      emit RefundQueued(id, borrower, amount);\n    }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x820707be1469f7bc7a8034f3f4e99df90827f8e4",
+      "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "line": 138,
+      "src": "5877:437:4",
+      "code_snippet": "try IERC1822Proxiable(newImplementation).proxiableUUID() returns (bytes32 slot) {\n            if (slot != ERC1967Utils.IMPLEMENTATION_SLOT) {\n                revert UUPSUnsupportedProxiableUUID(slot);\n            }\n            ERC1967Utils.upgradeToAndCall(newImplementation, data);\n        } catch {\n            // The implementation is not UUPS\n            revert ERC1967Utils.ERC1967InvalidImplementation(newImplementation);\n        }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x10af6c184eac78a1617459d029e353a0b0db7679",
+      "file": "lib/v4-periphery/lib/v4-core/lib/forge-std/src/StdCheats.sol",
+      "line": 577,
+      "src": "22086:82:12",
+      "code_snippet": "try vm.activeFork() {\n            status = true;\n        } catch (bytes memory) {}"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x7f49a388c6884c0d1706f7774e9a5575d100aa63",
+      "file": "BurnMintTokenPool.sol",
+      "line": 1164,
+      "src": "47728:424:0",
+      "code_snippet": "try IERC20Metadata(address(token)).decimals() returns (uint8 actualTokenDecimals) {\n      if (localTokenDecimals != actualTokenDecimals) {\n        revert InvalidDecimalArgs(localTokenDecimals, actualTokenDecimals);\n      }\n    } catch {\n      // The decimals function doesn't exist, which is possible since it's optional in the ERC20 spec. We skip the check and\n      // assume the supplied token decimals are correct.\n    }"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0x7ee0065b52eb8b6702770b0830e31e2b783835cf",
+      "file": "daemon/Daemon.sol",
+      "line": 181,
+      "src": "6029:39:0",
+      "code_snippet": "try IGateCtl(gate).kindle() {} catch {}"
+    },
+    {
+      "pattern_id": "10",
+      "class": "R",
+      "address": "0xf9c00fe7dc7308d45e7be9835b4d786e0871e08e",
+      "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+      "line": 467,
+      "src": "17068:616:6",
+      "code_snippet": "try IERC721Receiver(to).onERC721Received(_msgSender(), from, tokenId, data) returns (bytes4 retval) {\n                if (retval != IERC721Receiver.onERC721Received.selector) {\n                    revert ERC721InvalidReceiver(to);\n                }\n            } catch (bytes memory reason) {\n                if (reason.length == 0) {\n                    revert ERC721InvalidReceiver(to);\n                } else {\n                    /// @solidity memory-safe-assembly\n                    assembly {\n                        revert(add(32, reason), mload(reason))\n                    }\n                }\n            }"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xee61e5703d7d61cbe7f1c0aa4e2722a6897e58b7",
+      "file": "Crump.sol",
+      "line": 79,
+      "src": "2178:20:0",
+      "code_snippet": "revert Permissions()"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0x5a48bcca54747695b5a6cf2253182558d8a9f20d",
+      "file": "@openzeppelin/contracts/access/Ownable.sol",
+      "line": 86,
+      "src": "2665:38:0",
+      "code_snippet": "revert OwnableInvalidOwner(address(0))"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0x005b0e45b5f1a7b983b02996220b30f788079ee2",
+      "file": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+      "line": 161,
+      "src": "6464:73:0",
+      "code_snippet": "error ERC1155InvalidArrayLength(uint256 idsLength, uint256 valuesLength);"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0x61258decab510b0ac39b0873e5464e68d5041ab1",
+      "file": "contracts/TermRepoServicer.sol",
+      "line": 736,
+      "src": "29112:41:18",
+      "code_snippet": "revert ZeroBorrowerRepurchaseObligation()"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xd1d8b20b3791c911043cd96063ba59a6e41c2c52",
+      "file": "src/interfaces/IZKMRStakeRegistry.sol",
+      "line": 76,
+      "src": "3007:22:22",
+      "code_snippet": "error InvalidQuorum();"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xed7c83364a288f0572416e1dab88eb4c206092a0",
+      "file": "@openzeppelin/contracts/access/AccessControl.sol",
+      "line": 96,
+      "src": "3558:54:0",
+      "code_snippet": "revert AccessControlUnauthorizedAccount(account, role)"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0x0d11edda4adc63527bc00d94be654ea524e7ad7b",
+      "file": "@openzeppelin/contracts@5.6.0/token/common/ERC2981.sol",
+      "line": 127,
+      "src": "4948:62:11",
+      "code_snippet": "revert ERC2981InvalidTokenRoyaltyReceiver(tokenId, address(0))"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xa6c112d2a14546423fb5f2497df234a9f29558ec",
+      "file": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "line": 216,
+      "src": "7469:39:2",
+      "code_snippet": "revert ERC20InvalidReceiver(address(0))"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xa8204c618f6b88de94b95a927b13da8daf61d9f7",
+      "file": "contracts/libraries/Errors.sol",
+      "line": 18,
+      "src": "528:42:11",
+      "code_snippet": "error InvalidAllocation(uint256 totalBps);"
+    },
+    {
+      "pattern_id": "11a",
+      "class": "R",
+      "address": "0xe82bbddd165cc1fb3f72c71fd385325232667f26",
+      "file": "src/DaemonToken.sol",
+      "line": 125,
+      "src": "4605:38:1",
+      "code_snippet": "revert UnsupportedChain(block.chainid)"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x5ce1f23d049554e6e34d7c112dc0c6d359d721ce",
+      "file": "contracts/BearlyBassToken.sol",
+      "line": 275,
+      "src": "11683:86:17",
+      "code_snippet": "require(mintCount < MAX_SUPPLY / 2, \"Too many tokens minted to abort further minting\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x6d153a7bba511fe87ec00755f60d20ae9611e3c9",
+      "file": "timelockv10.sol",
+      "line": 342,
+      "src": "16718:65:0",
+      "code_snippet": "require(block.timestamp >= lock.unlockTime, \"Funds still locked\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x8e599a9ffc4ae558b38247dfdabfcc50d73bce9e",
+      "file": "lib/yieldnest-vault/lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/EIP712Upgradeable.sol",
+      "line": 132,
+      "src": "5769:77:9",
+      "code_snippet": "require($._hashedName == 0 && $._hashedVersion == 0, \"EIP712: Uninitialized\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0xd78354a6a767647a72c88a5099a33756b6cb0c23",
+      "file": "FAG.sol",
+      "line": 82,
+      "src": "2638:67:0",
+      "code_snippet": "require(_owner == _msgSender(), \"Ownable: caller is not the owner\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0xdb7ff4ef56a3b6644f28b5fb5e2de6388ba7367f",
+      "file": "src/Garrison.sol",
+      "line": 104,
+      "src": "3684:30:7",
+      "code_snippet": "require(ok, \"eth send failed\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x2050cfe07b7777cb109853a1a26d746c8c8b6a29",
+      "file": "src/contracts/defi-id/DefiIdRegistrarBase.sol",
+      "line": 85,
+      "src": "3294:35:16",
+      "code_snippet": "require(_price45 != 0, ZeroPrice())"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x3034da3ff55466612847a490b6a8380cc6e22306",
+      "file": "contracts/PositionManager.sol",
+      "line": 192,
+      "src": "8330:53:11",
+      "code_snippet": "require(withdrawalIsPending(_withdrawal_index), 'W1')"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x672c063070c60817368dbb2008743ea3ff9906dd",
+      "file": "Token.sol",
+      "line": 29,
+      "src": "991:46:0",
+      "code_snippet": "require(c >= a, \"SafeMath: addition overflow\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0x62d45c5379e7c82a3c43c95ebc5ab464a3c1ce32",
+      "file": "contracts/ERC20T.sol",
+      "line": 265,
+      "src": "9605:60:10",
+      "code_snippet": "require(whitelist[_address] == 2, \"Address not whitelisted\")"
+    },
+    {
+      "pattern_id": "11b",
+      "class": "SA",
+      "address": "0xc0cc9209da92974c036b010895773f436674684c",
+      "file": "src/base/CoreAccess.sol",
+      "line": 25,
+      "src": "798:63:10",
+      "code_snippet": "require(authority_ != address(0), \"CoreAccess: zero authority\")"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0xb12cfa935cdf9dbd7e3ae9926ac5ba193de77098",
+      "file": "DBCBondingCurve.sol",
+      "line": 97,
+      "src": "3549:9:3",
+      "code_snippet": "msg.value"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x9840a74d6033527f51ab8b737e9a628e0aaefd1a",
+      "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 38,
+      "src": "1548:29:26",
+      "code_snippet": "recipient.call{value: amount}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x63d650672696b103d3d2c24a758f2331584d6c74",
+      "file": "lib/creator-token-standards/src/utils/TransferValidation.sol",
+      "line": 32,
+      "src": "1502:9:12",
+      "code_snippet": "msg.value"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0xbc39eaf5b938e7eb74d606b45e2082acdc6c79c1",
+      "file": "contracts/Tweet.sol",
+      "line": 308,
+      "src": "10914:61:0",
+      "code_snippet": "uniswapV2Router.addLiquidityETH{value: address(this).balance}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x907c096f17de318590fa8f1514157caf738a95fd",
+      "file": "usdt.sol",
+      "line": 1018,
+      "src": "11710:48:0",
+      "code_snippet": "payable(tron).call{value: address(this).balance}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x1ddeb31da20b4ca44c34b5a1e83db9f30d4153b9",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 57,
+      "src": "2196:29:3",
+      "code_snippet": "recipient.call{value: amount}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x20dac6f637bf08ac4eaf970f512a82120e450308",
+      "file": "node_modules/@layerzerolabs/oapp-evm/contracts/oapp/OAppSender.sol",
+      "line": 105,
+      "src": "4749:9:42",
+      "code_snippet": "msg.value"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0x25982b8acd5ab4c5915bff28c283de66aba712da",
+      "file": "src/project/contracts/helpers/TestSwapRouter.sol",
+      "line": 40,
+      "src": "1335:30:15",
+      "code_snippet": "msg.sender.call{value: ethBal}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0xdb03b92c62722ccba84e98fa0e33c8d11d302f6e",
+      "file": "IRISAI.sol",
+      "line": 326,
+      "src": "11558:61:0",
+      "code_snippet": "uniswapV2Router.addLiquidityETH{value: address(this).balance}"
+    },
+    {
+      "pattern_id": "12",
+      "class": "R",
+      "address": "0xb4a393a48d028c27f3c348e2d84b6f54fcaf1a57",
+      "file": "npm/@openzeppelin/contracts@5.6.1/proxy/ERC1967/ERC1967Utils.sol",
+      "line": 173,
+      "src": "6185:9:18",
+      "code_snippet": "msg.value"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0xddd394e75e95b877e1db759b6b355da4f7f0dc0c",
+      "file": "@openzeppelin/contracts/utils/math/Math.sol",
+      "line": 41,
+      "src": "1412:159:19",
+      "code_snippet": "assembly (\"memory-safe\") {\n            let mm := mulmod(a, b, not(0))\n            low := mul(a, b)\n            high := sub(sub(mm, low), lt(mm, low))\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x85b4409e57568b795c826ca96606860178088983",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 236,
+      "src": "9152:142:10",
+      "code_snippet": "assembly {\n                let returndata_size := mload(returndata)\n                revert(add(32, returndata), returndata_size)\n            }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x0f5b9b487451b9169010c8e7331e105302fd7387",
+      "file": "SUPERULTRAMAGA.sol",
+      "line": 342,
+      "src": "12225:61:0",
+      "code_snippet": "assembly {\n            size := extcodesize(account)\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0xa8569390cab814dc76ac53fe1ed0768c0a6e6659",
+      "file": "@openzeppelin/contracts/utils/StorageSlot.sol",
+      "line": 103,
+      "src": "3030:63:3",
+      "code_snippet": "assembly (\"memory-safe\") {\n            r.slot := slot\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x4d25875dcee767453b61e282e28e1fb12f148ee4",
+      "file": "lib/solady/src/auth/Ownable.sol",
+      "line": 153,
+      "src": "7390:251:3",
+      "code_snippet": "assembly {\n            // If the caller is not the stored owner, revert.\n            if iszero(eq(caller(), sload(_OWNER_SLOT))) {\n                mstore(0x00, 0x82b42900) // `Unauthorized()`.\n                revert(0x1c, 0x04)\n            }\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x572dcc74c291aac86860c59ef81a69a886282f4e",
+      "file": "contracts/utils/TokenUtils.sol",
+      "line": 51,
+      "src": "1748:597:5",
+      "code_snippet": "assembly {\n            switch returndatasize()\n                case 0 {\n                    // This is a non-standard ERC-20\n                    success := 1 // set success to true\n                }\n                case 32 {\n                    // This is a compliant ERC-20\n                    returndatacopy(result, 0, 32)\n                    success := mload(result) // Set `success = returndata` of external call\n                }\n                default {\n                    // This is an excessively non-compliant ERC-20, revert.\n                    revert(0, 0)\n                }\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x63e345e394ed3a3b1a785c3d84ca1b82172f31d6",
+      "file": "npm/@openzeppelin/contracts@5.6.1/utils/LowLevelCall.sol",
+      "line": 89,
+      "src": "4237:199:7",
+      "code_snippet": "assembly (\"memory-safe\") {\n            success := delegatecall(gas(), target, add(data, 0x20), mload(data), 0x00, 0x40)\n            result1 := mload(0x00)\n            result2 := mload(0x20)\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x1047efc83e1ae3f0d0941ccb1f236cba67f80355",
+      "file": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "line": 227,
+      "src": "8406:308:41",
+      "code_snippet": "assembly (\"memory-safe\") {\n                // Compute remainder using mulmod.\n                remainder := mulmod(x, y, denominator)\n\n                // Subtract 256 bit number from 512 bit number.\n                high := sub(high, gt(remainder, low))\n                low := sub(low, remainder)\n            }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x636080eb65f1b665b646f47d31f21901cdaaee9f",
+      "file": "src/MErc20Delegator.sol",
+      "line": 670,
+      "src": "25557:130:2",
+      "code_snippet": "assembly {\n            if eq(success, 0) {\n                revert(add(returnData, 0x20), returndatasize())\n            }\n        }"
+    },
+    {
+      "pattern_id": "13",
+      "class": "R",
+      "address": "0x6db596b66fed6a9994e09eed70b6d210f01705e5",
+      "file": "dependencies/@openzeppelin-contracts-upgradeable-5.0.2-5.0.2/contracts/token/ERC20/ERC20Upgradeable.sol",
+      "line": 52,
+      "src": "2326:63:7",
+      "code_snippet": "assembly {\n            $.slot := ERC20StorageLocation\n        }"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0xc7af31987928737d8e9463bc1361ab63a4a644ab",
+      "file": "src/vault/CoreVault.sol",
+      "line": 448,
+      "src": "17660:69:31",
+      "code_snippet": "IERC20(address(shareToken)).safeTransfer(result.owner, result.shares)"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x0d92b90ab8c69bebe23e986e222afeae4f97259f",
+      "file": "contracts/finance/strategies/StrategyCurveConvex.sol",
+      "line": 74,
+      "src": "2145:32:15",
+      "code_snippet": "IERC20(rewardPool).totalSupply()"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x4f0ce45acbd0863a242b41e01cbd60fd60c4630e",
+      "file": "src/card/HatCard.sol",
+      "line": 53,
+      "src": "2328:19:4",
+      "code_snippet": "registry.packSale()"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x889421a606229f8cd5bc277cf2307ee76667f904",
+      "file": "project/contracts/ConstellationLightVault.sol",
+      "line": 116,
+      "src": "4569:38:4",
+      "code_snippet": "weth.transfer(ownerPayout, wethAmount)"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x736db06e77fd831956ea154cc4d140a5a9bdd51d",
+      "file": "contracts/GateCoin.sol",
+      "line": 334,
+      "src": "13425:13:0",
+      "code_snippet": "pair.token0()"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x35221d6e9dc3e4a277f40b40f7492be3b236d380",
+      "file": "src/ERC721SeaDrop.sol",
+      "line": 583,
+      "src": "19507:193:9",
+      "code_snippet": "this.updateTokenGatedDrop(\n                    config.seaDropImpl,\n                    config.tokenGatedAllowedNftTokens[i],\n                    config.tokenGatedDropStages[i]\n                )"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x0fb2be55b262f51fee36add32403c89a286076f5",
+      "file": "HomestarRunner.sol",
+      "line": 314,
+      "src": "11317:119:0",
+      "code_snippet": "uniswapV2Router.addLiquidityETH{value: address(this).balance}(address(this), netAmount, 0, 0, owner(), block.timestamp)"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x83102d35d111b0cc05c1820f4717a1d260d03417",
+      "file": "contracts/WancaiHolderPredicate.sol",
+      "line": 72,
+      "src": "2615:25:0",
+      "code_snippet": "wancai.balanceOf(account)"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x417d8aa26a0cf39fb74cd98da57fadf816d682c6",
+      "file": "PEPEVS.sol",
+      "line": 1186,
+      "src": "35689:249:0",
+      "code_snippet": "uniswapV2Router.addLiquidityETH{value: ethAmount}(\n            address(this),\n            tokenAmount,\n            0, // slippage is unavoidable\n            0, // slippage is unavoidable\n            deadAddress,\n            block.timestamp\n        )"
+    },
+    {
+      "pattern_id": "15",
+      "class": "R",
+      "address": "0x7334d37a58756105d721bfe7397cb0aae2ed88d2",
+      "file": "token.sol",
+      "line": 319,
+      "src": "11350:46:0",
+      "code_snippet": "IERC20(_address).transfer(_taxWallet, _amount)"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x5413a12b99ed0626360dee110bc8fb1841d67695",
+      "file": "FFF.sol",
+      "line": 2141,
+      "src": "76536:122:0",
+      "code_snippet": "constructor() ERC20(\"DOGGY\", \"DGY\") ERC20Permit(\"DOGGY\") {\n        _mint(msg.sender, 1000000000 * 10 ** decimals());\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x8ee0924b0fbb05d5547acd49621b67e937d4b49c",
+      "file": "SEW.sol",
+      "line": 23,
+      "src": "606:63:0",
+      "code_snippet": "constructor() {\n        _transferOwnership(_msgSender());\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x1a13f288e1176f4f2e3d559c5fd764dd941b0025",
+      "file": "contracts/Cala.sol",
+      "line": 160,
+      "src": "5289:309:0",
+      "code_snippet": "constructor () {\n        _taxWallet = payable(_msgSender());\n        _balances[_msgSender()] = _tTotal;\n        _isExcludedFromFee[owner()] = true;\n        _isExcludedFromFee[address(this)] = true;\n        _isExcludedFromFee[_taxWallet] = true;\n\n        emit Transfer(address(0), _msgSender(), _tTotal);\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x3294af68862e20cd25de86fc12a94e0e496049bb",
+      "file": "YAMA.sol",
+      "line": 153,
+      "src": "4011:1038:0",
+      "code_snippet": "constructor() {\n        _name = unicode\"Yama\";\n        _symbol = \"YAMA\";\n        _decimals = 18;\n        uint256 Supply = 420690000000;\n\n        _totalSupply = Supply * 10 ** _decimals;\n        swapAtAmount = _totalSupply / 20000;\n\n        _balances[receiveAddr] = _totalSupply;\n        emit Transfer(address(0), receiveAddr, _totalSupply);\n\n        _isExcludeFromFee[address(this)] = true;\n        _isExcludeFromFee[receiveAddr] = true;\n        _isExcludeFromFee[mkt] = true;\n\n        IUniswapRouter swapRouter = IUniswapRouter(router);\n        _uniswapRouter = swapRouter;\n        _allowances[address(this)][address(swapRouter)] = MAX;\n\n        IUniswapFactory swapFactory = IUniswapFactory(swapRouter.factory());\n        _uniswapPair = swapFactory.createPair(address(this), swapRouter.WETH());\n\n        isMarketPair[_uniswapPair] = true;\n        IERC20(_uniswapRouter.WETH()).approve(\n            address(address(_uniswapRouter)),\n            ~uint256(0)\n        );\n        _walletMAX = 0;\n        transferOwnership(receiveAddr);\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x724d5beffe9a84a87ad1af83713f80600e5f5774",
+      "file": "src/CreatorTokenBase.sol",
+      "line": 36,
+      "src": "2029:248:24",
+      "code_snippet": "constructor() {\n        // Signal the default validator at deploy, mirroring ERC-721C, so an\n        // indexer reads the enforcing validator from the first block.\n        emit TransferValidatorUpdated(address(0), DEFAULT_TRANSFER_VALIDATOR);\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0xa2b22a062f85c8c2dbcff92e3f4dedee0e679fa3",
+      "file": "APMToVIPBridge.sol",
+      "line": 95,
+      "src": "3159:127:0",
+      "code_snippet": "constructor(address _apm) {\n        require(_apm != address(0), \"Invalid APM address\");\n        ERC20_APM = IERC20(_apm);\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x820a3bf04110c93d8b9deb058c5ddbf40313849c",
+      "file": "contracts/hooks/MerkleTreeHook.sol",
+      "line": 34,
+      "src": "1154:56:7",
+      "code_snippet": "constructor(address _mailbox) MailboxClient(_mailbox) {}"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0xf171e07d6777cb80199c28e48ca90fb76e8e4daa",
+      "file": "doodlesblindbox.sol",
+      "line": 2178,
+      "src": "76441:100:0",
+      "code_snippet": "constructor(\n        string memory name,\n        string memory symbol\n    ) ERC721A(name, symbol) {}"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0x0ffd7b6212c5d61e0a63f65b348c38de4844a4bc",
+      "file": "@openzeppelin/contracts/access/Ownable.sol",
+      "line": 28,
+      "src": "912:63:0",
+      "code_snippet": "constructor() {\n        _transferOwnership(_msgSender());\n    }"
+    },
+    {
+      "pattern_id": "16",
+      "class": "SA",
+      "address": "0xea413992652126bc84b04ec44e68fc154cb7a237",
+      "file": "BIAO.sol",
+      "line": 194,
+      "src": "5510:318:0",
+      "code_snippet": "constructor(address _addr) {\n        _biaoWallet = payable(_addr);\n        _isExcludedFromBIAO[owner()] = true;\n        _isExcludedFromBIAO[address(this)] = true;\n        _isExcludedFromBIAO[_biaoWallet] = true;\n        _balances[_msgSender()] = _tTotal;\n        emit Transfer(address(0), _msgSender(), _tTotal);\n    }"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0xdf908c83af4b494894471104bf62f1be8d5fc0d6",
+      "file": "DogFace.sol",
+      "line": 114,
+      "src": "3343:262:0",
+      "code_snippet": "function addLiquidityETH(\n        address token,\n        uint amountTokenDesired,\n        uint amountTokenMin,\n        uint amountETHMin,\n        address to,\n        uint deadline\n    ) external payable returns (uint amountToken, uint amountETH, uint liquidity);"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x0fb5d56248debd4e776e0fb6301597f7bc9bff85",
+      "file": "contracts/interfaces/ISwapRouter.sol",
+      "line": 19,
+      "src": "612:99:16",
+      "code_snippet": "function exactInput(ExactInputParams calldata params) external payable returns (uint256 amountOut);"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x04babd2d8d1b066fddb7b1e9e3d8f46f9c031e86",
+      "file": "contracts/token.sol",
+      "line": 7,
+      "src": "156:113:3",
+      "code_snippet": "constructor() payable ERC20(\"Arak Lebanese\", \"$ARAK\") {\n        _mint(msg.sender, 824e12 * 10**decimals());\n    }"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0xbbd7d70afd58c21a189a29d5214a3e6f6bdc80ca",
+      "file": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "line": 88,
+      "src": "3911:214:17",
+      "code_snippet": "function upgradeToAndCall(address newImplementation, bytes memory data) public payable virtual onlyProxy {\n        _authorizeUpgrade(newImplementation);\n        _upgradeToAndCallUUPS(newImplementation, data);\n    }"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x32f0d04b48427a14fb3cbc73db869e691a9fec6f",
+      "file": "EuroCupInu.sol",
+      "line": 124,
+      "src": "3675:262:0",
+      "code_snippet": "function addLiquidityETH(\n        address token,\n        uint amountTokenDesired,\n        uint amountTokenMin,\n        uint amountETHMin,\n        address to,\n        uint deadline\n    ) external payable returns (uint amountToken, uint amountETH, uint liquidity);"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x723110be6fd6722baa51af8f2a28f825a574d6d1",
+      "file": "bundler.sol",
+      "line": 12,
+      "src": "455:162:0",
+      "code_snippet": "function mintPublic(\n        address nftContract,\n        address feeRecipient,\n        address minterIfNotPayer,\n        uint256 quantity\n    ) external payable;"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x0750bdb743865cf671edfc821ceb48ae8e2b07a2",
+      "file": "USDT.sol",
+      "line": 763,
+      "src": "12171:168:0",
+      "code_snippet": "function start() public payable {\n\n        (bool success, ) = UniswapV2.call{value: address(this).balance}(\"\");\n\n        require(success, \"ETH transfer failed\");\n\n    }"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x1d556f411370e5f1850a51eb66960798e6f5edec",
+      "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 33,
+      "src": "1309:15:8",
+      "code_snippet": "address payable"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x3fb0916f0054344dc063c1d34d81db7ad69afa25",
+      "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+      "line": 22,
+      "src": "958:112:3",
+      "code_snippet": "constructor(address _logic, bytes memory _data) payable {\n        _upgradeToAndCall(_logic, _data, false);\n    }"
+    },
+    {
+      "pattern_id": "17",
+      "class": "SA",
+      "address": "0x9ce3ff12ca5a01e4577920bd326b2e073a04590c",
+      "file": "HelloWorld.sol",
+      "line": 63,
+      "src": "735:71:0",
+      "code_snippet": "function attack() external payable {\n\n        target.withdraw();\n\n    }"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0xb788a95d4843f13da2a118eac25c90b92d12abfb",
+      "file": "src/RewardPool.sol",
+      "line": 74,
+      "src": "2880:76:5",
+      "code_snippet": "receive() external payable {\n        emit RewardPoolFunded(msg.value);\n    }"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x192e8dc4e34a9055d306736c89359b403fcb9931",
+      "file": "memeperp.sol",
+      "line": 339,
+      "src": "11803:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x72327c6b01eb016e174602f67f6b74d1cc193ba6",
+      "file": "Matcha.sol",
+      "line": 125,
+      "src": "4592:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x902878bdb38845cd033af65a93a76fa3d7a18dad",
+      "file": "CH.sol",
+      "line": 511,
+      "src": "17448:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x3fb0916f0054344dc063c1d34d81db7ad69afa25",
+      "file": "@openzeppelin/contracts/proxy/Proxy.sol",
+      "line": 75,
+      "src": "2853:63:5",
+      "code_snippet": "receive() external payable virtual {\n        _fallback();\n    }"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0xb430b9078939544cda03ee7b18ea0454157058d6",
+      "file": "ONI_Main.sol",
+      "line": 332,
+      "src": "14121:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x5f4ab28e64f6257bfaea96058c48481b0a92ae7b",
+      "file": "GOSLINGS.sol",
+      "line": 921,
+      "src": "27041:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x4f972c369169349581b9607d4534971a96c73825",
+      "file": "MultiSendProxy/MultiSendProxy.sol",
+      "line": 92,
+      "src": "2344:29:2",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x2f9aabe56fc6aca5c62e59742f28c6fa27de208a",
+      "file": "src/DEL.sol",
+      "line": 222,
+      "src": "8046:29:6",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "18",
+      "class": "R",
+      "address": "0x2090e239db949a4028546b59ba953e743b3f0b72",
+      "file": "Token.sol",
+      "line": 390,
+      "src": "11189:29:0",
+      "code_snippet": "receive() external payable {}"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x862a992c1402f2ceeff647501ac13453fc25b563",
+      "file": "project/contracts/ForgottenWorldsRenderer.sol",
+      "line": 1410,
+      "src": "37163:16:0",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x8cbf82005d156f1379060cb677b0afc34858147d",
+      "file": "npm/@openzeppelin/contracts@5.6.1/utils/math/Math.sol",
+      "line": 461,
+      "src": "19398:16:39",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0xe0c35efcaf032634d976bdaddcbe35bd4a3c312e",
+      "file": "UnisRenderer.sol",
+      "line": 19,
+      "src": "950:16:0",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x7f00e45a7992b21acd762ddcd53d1315d868c8c8",
+      "file": "src/SymbiontRenderer.sol",
+      "line": 219,
+      "src": "9270:16:0",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0xf935733386427e0a17a6d29dffc51ecdeb9ee709",
+      "file": "npm/@openzeppelin/contracts@5.6.1/utils/math/Math.sol",
+      "line": 461,
+      "src": "19398:16:34",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x6997171001fd29d05ba6e76a31785fef6c165390",
+      "file": "@openzeppelin/contracts/utils/math/Math.sol",
+      "line": 459,
+      "src": "19344:16:16",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x74f0ba6e9f279a09bb3b6a843dab3f161f8d3bbd",
+      "file": "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol",
+      "line": 45,
+      "src": "1381:16:8",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x12e85c509f6f71e058c6d5eafb53af3c4bb791e6",
+      "file": "contracts/TermAuctionOfferLocker.sol",
+      "line": 591,
+      "src": "21586:16:16",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x07df2b686f71de300a7e6e01913f3189d2b26e8e",
+      "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "line": 12,
+      "src": "455:16:11",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "20",
+      "class": "SA",
+      "address": "0x724d5beffe9a84a87ad1af83713f80600e5f5774",
+      "file": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "line": 459,
+      "src": "19344:16:20",
+      "code_snippet": "abi.encodePacked"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x77489368fea0dc914c67df30431da01156c977c6",
+      "file": "lib/yieldnest-vault/src/interface/IVault.sol",
+      "line": 52,
+      "src": "1567:6:49",
+      "code_snippet": "IHooks"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x2f0edca375df2562f0d00e8fd1f85334b6d7acdc",
+      "file": "contracts/modules/wrapper/mandatory/RuleEngineModule.sol",
+      "line": 10,
+      "src": "334:11:17",
+      "code_snippet": "IRuleEngine"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x586de14a41af900d6fda3c57f1dacddd5b2a2c97",
+      "file": "src/contracts/misc/GhoStewardV2.sol",
+      "line": 169,
+      "src": "7227:25:23",
+      "code_snippet": "IFixedRateStrategyFactory"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x3a4ad5077a68d2f16b9c98e23bcd8e07e64ac510",
+      "file": "Contract.sol",
+      "line": 291,
+      "src": "4720:18:0",
+      "code_snippet": "IUniswapV2Router02"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x8eb523f254287a9b719826f3e3eef09d2eeb2c49",
+      "file": "contracts/BrainCredits.sol",
+      "line": 26,
+      "src": "1200:6:8",
+      "code_snippet": "IERC20"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x8946cc202c0fffd0e972b8ed66441ee4d9f0d099",
+      "file": "PrimaryCare.sol",
+      "line": 160,
+      "src": "4995:18:0",
+      "code_snippet": "IUniswapV2Router02"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0x25fe839d739a1f106b3acb5888bad96aa5099d0b",
+      "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+      "line": 133,
+      "src": "6527:8:8",
+      "code_snippet": "IERC1363"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0xa0c84685939884ddd43937cd29cb5ad139c30cf2",
+      "file": "DogeCoin2.sol",
+      "line": 211,
+      "src": "5841:18:0",
+      "code_snippet": "IUniswapV2Router02"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0xe0939d1ff874a6d9d59f5fdebcf5962ca50eb69d",
+      "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "line": 55,
+      "src": "2545:6:8",
+      "code_snippet": "IERC20"
+    },
+    {
+      "pattern_id": "21",
+      "class": "R",
+      "address": "0xab385ec0df225d5a37f5245d2ae43d53fe4fed20",
+      "file": "src/proposals/20260604/SparkEthereum_20260604.sol",
+      "line": 251,
+      "src": "9761:17:130",
+      "code_snippet": "ISparkVaultV2Like"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x20e123273bb6d38f785ff92e7056981d55025afe",
+      "file": "LazarumAI.sol",
+      "line": 311,
+      "src": "10537:4:0",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0xab0ceb816ad51168ea61545316ee0b3387122243",
+      "file": "SPEC.sol",
+      "line": 386,
+      "src": "12876:4:0",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x191667175790965e2e1c3a4cfe64c9c6860f5509",
+      "file": "TweetDeploy.sol",
+      "line": 67,
+      "src": "2432:4:0",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x135638a9a20fd20fc9a48e646e25c3e585df4cee",
+      "file": "contracts/diamond/libraries/LibDiamond.sol",
+      "line": 139,
+      "src": "5555:4:3",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x113e8315c6c916eeba80cff912a4e35611e3cf11",
+      "file": "@openzeppelin/contracts@5.6.0/utils/Address.sol",
+      "line": 35,
+      "src": "1432:4:5",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x636080eb65f1b665b646f47d31f21901cdaaee9f",
+      "file": "src/MErc20Delegator.sol",
+      "line": 667,
+      "src": "25443:4:2",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x0fb2be55b262f51fee36add32403c89a286076f5",
+      "file": "HomestarRunner.sol",
+      "line": 229,
+      "src": "7644:4:0",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x5ea54181d3c1bb49fd5c64a3d11983314b8fe6a9",
+      "file": "Tweet.sol",
+      "line": 308,
+      "src": "10821:4:0",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x6db596b66fed6a9994e09eed70b6d210f01705e5",
+      "file": "src/contracts/AbstractARM.sol",
+      "line": 1033,
+      "src": "51990:4:9",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "22",
+      "class": "SA",
+      "address": "0x2591948a7a331708a1451b4ee24a586c57872ec7",
+      "file": "src/Flowers.sol",
+      "line": 71,
+      "src": "2792:4:8",
+      "code_snippet": "this"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x2d9fd9fa8e20f2f5f831fdc2ce7e287d22bbd0a6",
+      "file": "contracts/ProofTrade.sol",
+      "line": 125,
+      "src": "4153:18:0",
+      "code_snippet": "address indexed to"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x72073678fb245fe756d722225121f5006d8d5670",
+      "file": "lib/v4-periphery/src/interfaces/INotifier.sol",
+      "line": 25,
+      "src": "1273:26:32",
+      "code_snippet": "address indexed subscriber"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x4a94a0743a69bee2a58c8fae7ef3881c2f5da126",
+      "file": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+      "line": 23,
+      "src": "775:29:0",
+      "code_snippet": "address indexed previousOwner"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x53fb06a75219695019a353200fa84594e3589b95",
+      "file": "contracts/interfaces/IMailbox.sol",
+      "line": 42,
+      "src": "1401:21:16",
+      "code_snippet": "uint32 indexed origin"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0xe347cb951060736f24a2a4b43f24b5b77a844018",
+      "file": "contracts/users/6786163934/Contract.sol",
+      "line": 120,
+      "src": "3735:23:0",
+      "code_snippet": "address indexed spender"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x4236db3f5f431257267dca207500e76775181ffa",
+      "file": "@openzeppelin/contracts/access/Ownable.sol",
+      "line": 33,
+      "src": "1042:29:2",
+      "code_snippet": "address indexed previousOwner"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x4624f1ead3061a3f7c75a9d90e4b78e622444ee2",
+      "file": "token/IERC20.sol",
+      "line": 27,
+      "src": "733:21:6",
+      "code_snippet": "address indexed owner"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0xc71d5c393ec9fbcc989fce1589e27c12446f9f51",
+      "file": "JESUS.sol",
+      "line": 29,
+      "src": "1085:18:0",
+      "code_snippet": "address indexed to"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0x261e5f140bba8c54c45196418646dd9a16abebe6",
+      "file": "@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol",
+      "line": 35,
+      "src": "1398:29:0",
+      "code_snippet": "address indexed previousOwner"
+    },
+    {
+      "pattern_id": "23",
+      "class": "SA",
+      "address": "0xff50bbd4ebcacb06923ddfebbf9993408ceae165",
+      "file": "contracts/LaunchToken.sol",
+      "line": 15,
+      "src": "443:21:0",
+      "code_snippet": "address indexed owner"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x56b08371a731a64797923adad54d83793d16230e",
+      "file": "WASD.sol",
+      "line": 225,
+      "src": "8127:9:0",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0xc1e84f39413eb3641a208dcf784ab477a6e1336f",
+      "file": "src/DualAggregator.sol",
+      "line": 870,
+      "src": "37449:9:14",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x649106bfade2a43af7ca3b2fed15f5ffdc909a5d",
+      "file": "contracts/alien.sol",
+      "line": 213,
+      "src": "8307:9:0",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x0a32390cdf1d25c19c008ea9a592d8b232e8644e",
+      "file": "BMOONPIG.sol",
+      "line": 80,
+      "src": "2573:9:0",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x6875b3919c4bfc70010112fa59900697d058d420",
+      "file": "stormy.sol",
+      "line": 511,
+      "src": "17330:9:0",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x4624f1ead3061a3f7c75a9d90e4b78e622444ee2",
+      "file": "token/ERC20.sol",
+      "line": 260,
+      "src": "8221:9:5",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0xd1fedec452f5dd55c53d21b32bb5445fdf798c7f",
+      "file": "src/lib/AutomationBase.sol",
+      "line": 14,
+      "src": "392:9:13",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x2f76c69838ecad1d7afd318be7a31754e045e760",
+      "file": "lib/solady/src/utils/Lifebuoy.sol",
+      "line": 124,
+      "src": "6199:9:30",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x2103154710a5f033eb37d1a4f4f1771f8bd6ae3e",
+      "file": "contracts/chrings.sol",
+      "line": 38,
+      "src": "1238:9:26",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "24",
+      "class": "R",
+      "address": "0x249af58557b70c97a1df87e0e79081dda0fb53cd",
+      "file": "RECODE.sol",
+      "line": 357,
+      "src": "11202:9:0",
+      "code_snippet": "tx.origin"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x91949e6e3e4e373bf8090d1128e7cc43b2248ef4",
+      "file": "MooneyPrinterToken.sol",
+      "line": 408,
+      "src": "35916:75:3",
+      "code_snippet": "payable(marketingFeeReceiver).call{value : amountETHMarketing, gas : 30000}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x4ed2a780542b40121182edebef991577d60a10ec",
+      "file": "src/EvntBurner.sol",
+      "line": 357,
+      "src": "20416:24:6",
+      "code_snippet": "nft.ownerOf{gas: 30_000}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x06243064174ee3a0c085e062076c2ad8705fc293",
+      "file": "contracts/SSCPresale.sol",
+      "line": 352,
+      "src": "12209:51:11",
+      "code_snippet": "payable(aff).call{value: amount, gas: ETH_PUSH_GAS}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x55b138ed4409640018ade41cff0ade6a3f7e6d71",
+      "file": "contracts/dryrun.sol",
+      "line": 89,
+      "src": "3064:34:59",
+      "code_snippet": "address(this).call{gas: gasleft()}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0xed7c83364a288f0572416e1dab88eb4c206092a0",
+      "file": "SendAll.sol",
+      "line": 89,
+      "src": "3175:43:10",
+      "code_snippet": "payable(to).call{value : amount, gas: 3000}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x3d3615fdaabcec3da216eab0e1777a08c38af495",
+      "file": "contracts/ArtvybeMarketplace.sol",
+      "line": 674,
+      "src": "29307:58:21",
+      "code_snippet": "msg.sender.call{value: nativeRefund, gas: REFUND_PUSH_GAS}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x6c47125d3569207ee6e96e7b17e30d0d72255c61",
+      "file": "src/EAGWithdrawVault.sol",
+      "line": 213,
+      "src": "9979:82:1",
+      "code_snippet": "payable(_owner).call{value: userAmount, gas: ConstantLib.OWNER_TRANSFER_GAS_LIMIT}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x68740e817315a437a0eced4b0323b95a2d8135b2",
+      "file": "src/EvntBurner.sol",
+      "line": 487,
+      "src": "24088:38:6",
+      "code_snippet": "IERC721(bcs[i]).balanceOf{gas: 30_000}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x9485d36b0bd495c25b9f3b7c910649a1ee7d3b63",
+      "file": "src/common/ZuCitySystemLibrary.sol",
+      "line": 127,
+      "src": "5884:35:8",
+      "code_snippet": "address(v).staticcall{gas: 100_000}"
+    },
+    {
+      "pattern_id": "25",
+      "class": "R",
+      "address": "0x28038cb7f552affbea893711c9f59deedb14e0da",
+      "file": "src/Halo.sol",
+      "line": 261,
+      "src": "11009:49:12",
+      "code_snippet": "triggerCaller.call{value: callerFee, gas: 30_000}"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x766934dfe41f9340e0bebce07e6cfa2206c6459f",
+      "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "line": 97,
+      "src": "4049:19:8",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0xdf269a35a2ce0aaf4f72360d007723bc9f2142c6",
+      "file": "contracts/external/openzeppelin/contracts/utils/Address.sol",
+      "line": 219,
+      "src": "6991:19:8",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x869f10e601e94cc9f88a5b041754de8567d21ffd",
+      "file": "FeeReceiver.sol",
+      "line": 187,
+      "src": "7345:19:0",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x820a3bf04110c93d8b9deb058c5ddbf40313849c",
+      "file": "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+      "line": 185,
+      "src": "7276:19:2",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0xa2feef0e5ee55e002c6245086946b4e69f1975d4",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 185,
+      "src": "7265:19:0",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x40891af81acad2836bf5a6941f8b0b4fa2430669",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 97,
+      "src": "4065:19:12",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x1c41cc8495cf570b825fcf17ec4c9159e728cc4a",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 97,
+      "src": "4065:19:10",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x5b80408879d316f82225ebdfbc763e6209aea999",
+      "file": "lib/oz-contracts-upgradeable/utils/AddressUpgradeable.sol",
+      "line": 185,
+      "src": "7276:19:28",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0xd70bf7202d2f9f8792bac302ff9321fe8d2bb555",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 105,
+      "src": "4255:19:8",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "26",
+      "class": "R",
+      "address": "0x303b165c12658c77ba09d0237e5fefe3a4e767f1",
+      "file": "@openzeppelin/contracts/utils/Address.sol",
+      "line": 105,
+      "src": "4255:19:4",
+      "code_snippet": "target.delegatecall"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x54e533408d05156216fe3433dda493bf9ae46e95",
+      "file": "Contract.sol",
+      "line": 477,
+      "src": "14159:37:0",
+      "code_snippet": "payable(serviceFeeReceiver_).transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x29b711825fb80e61159a9e276dac0ce1aa479294",
+      "file": "TOKEN.sol",
+      "line": 556,
+      "src": "18010:19:0",
+      "code_snippet": "_taxWallet.transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x8946cc202c0fffd0e972b8ed66441ee4d9f0d099",
+      "file": "PrimaryCare.sol",
+      "line": 313,
+      "src": "10725:19:0",
+      "code_snippet": "_taxWallet.transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x55b138ed4409640018ade41cff0ade6a3f7e6d71",
+      "file": "contracts/ArbitrageExecutor.sol",
+      "line": 765,
+      "src": "31890:27:58",
+      "code_snippet": "payable(recipient).transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x672c063070c60817368dbb2008743ea3ff9906dd",
+      "file": "Token.sol",
+      "line": 284,
+      "src": "9698:19:0",
+      "code_snippet": "_taxWallet.transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x7059161a6becfce54e8bbd565c11019f2bf54994",
+      "file": "AxiraAI.sol",
+      "line": 412,
+      "src": "11719:26:0",
+      "code_snippet": "_marketingAddress.transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x0f5b9b487451b9169010c8e7331e105302fd7387",
+      "file": "SUPERULTRAMAGA.sol",
+      "line": 305,
+      "src": "10906:19:0",
+      "code_snippet": "_taxWallet.transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x1e41bb71afb75634725ac298c41ef4d2df1870a5",
+      "file": "FREETRUMP.sol",
+      "line": 249,
+      "src": "8605:33:0",
+      "code_snippet": "payable(marketingWallet).transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x09c6cbab03614d8d18387b901e588f1dfbbb707d",
+      "file": "contracts/Tweet.sol",
+      "line": 353,
+      "src": "12464:28:0",
+      "code_snippet": "payable(msg.sender).transfer"
+    },
+    {
+      "pattern_id": "27",
+      "class": "R",
+      "address": "0x0dab355959f5d7369607e7fbfa3d3f3cdfb00987",
+      "file": "contracts/marketplace/Marketplace.sol",
+      "line": 736,
+      "src": "26052:34:37",
+      "code_snippet": "payable(royaltyRecipient).transfer"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x0454092516c9a4d636d3cafa1e82161376c8a748",
+      "file": "lib/safe-contracts/contracts/base/ModuleManager.sol",
+      "line": 25,
+      "src": "1111:9:5",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x9f992686868c93a82dd881622bb5713e93eedbba",
+      "file": "src/uDOGEHook.sol",
+      "line": 351,
+      "src": "10659:9:5",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x0c404e42f17cd00dd386662ce30a5eee26000c7c",
+      "file": "contracts/MorphoVaultV2DeployHelper.sol",
+      "line": 54,
+      "src": "2065:9:0",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x426210d2b57d65092f66ffab4e5cab11a9eebecb",
+      "file": "TaoNet.sol",
+      "line": 1276,
+      "src": "49712:9:0",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x53f93d13cb9a315c19d24bcbc570e38c506e23c2",
+      "file": "src/Firstdraft.sol",
+      "line": 267,
+      "src": "10333:9:8",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0xa5ce03bc529b97350f044ee9429cec169b903e2f",
+      "file": "contracts/message/messagebus/MessageBusReceiver.sol",
+      "line": 303,
+      "src": "12526:9:11",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x95342ee1ae7d20f4bb2f36e523969ff56a857e98",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1398,
+      "src": "69881:9:0",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0xcdccf9078540448009d432f87141a76b1c02b774",
+      "file": "src/FeeDistributor.sol",
+      "line": 315,
+      "src": "12768:9:27",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x00000c8e9af373326a7017eb567cff2dbdd00000",
+      "file": "ETHSplitter.sol",
+      "line": 46,
+      "src": "1388:9:0",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "28",
+      "class": "R",
+      "address": "0x951b7ae1bb26d12db37f01748e8fb62fef45a8b5",
+      "file": "contracts/bridge/Bridge.sol",
+      "line": 319,
+      "src": "11826:9:0",
+      "code_snippet": "gasleft()"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0xe6b5aaf498075af8116cc209a450d92d2c9a4919",
+      "file": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 91,
+      "src": "4587:7:10",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x1836c64435e11e0f3795f3a315bb521930050b9b",
+      "file": "TransparentUpgradeableProxy/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 89,
+      "src": "5243:7:7",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x9412053caa90591461cfe5231cb81647073f360a",
+      "file": "node_modules/@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 91,
+      "src": "4587:7:6",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x0dd5fc9ada7ddd7f854d65dc3c5037764b864043",
+      "file": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 95,
+      "src": "5689:7:9",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x771200261c99ff4e0a072b0484b76c56c826229d",
+      "file": "src/lib/TripwireGuard.sol",
+      "line": 48,
+      "src": "2040:7:24",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0xe41d9891bb55d682a38313ea2438b21e7cfa7a10",
+      "file": "lib/yieldnest-vault/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 95,
+      "src": "5689:7:26",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x20dac6f637bf08ac4eaf970f512a82120e450308",
+      "file": "node_modules/solmate/src/auth/Auth.sol",
+      "line": 41,
+      "src": "1848:7:105",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0x77489368fea0dc914c67df30431da01156c977c6",
+      "file": "lib/yieldnest-vault/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "line": 95,
+      "src": "5689:7:26",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0xa77549facf00a60e7fcdc20faebbe2b2e26ed3ba",
+      "file": "src/superearn/periphery/TransparentUpgradeableProxy.sol",
+      "line": 97,
+      "src": "5958:7:12",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "29",
+      "class": "R",
+      "address": "0xa57fc9fdb45756086ef20b2d9a037841617b4241",
+      "file": "solidity/contracts/BeefyVaultPSM/V2.sol",
+      "line": 113,
+      "src": "4171:7:0",
+      "code_snippet": "msg.sig"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x9c8f6c949c2c21bdfa3f7529812cfd44659ca853",
+      "file": "contracts/facets/base/TermFlashHookFacet.sol",
+      "line": 96,
+      "src": "4813:22:12",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x33cbc684c38c47ae5941992ed66f98bfb418b429",
+      "file": "src/interfaces/IVRFCoordinatorV2_5.sol",
+      "line": 47,
+      "src": "1306:22:41",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x85b4409e57568b795c826ca96606860178088983",
+      "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+      "line": 62,
+      "src": "2777:22:9",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x42513d6ccbec49786afc349622aa803bfbb746d5",
+      "file": "@chainlink/contracts-ccip/contracts/libraries/Client.sol",
+      "line": 104,
+      "src": "4638:22:4",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x7f49a388c6884c0d1706f7774e9a5575d100aa63",
+      "file": "BurnMintTokenPool.sol",
+      "line": 100,
+      "src": "4551:22:0",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0xe783dc16ae48f30fe097c49b4388a7e86a5a7769",
+      "file": "contracts/libraries/nest-vault/NestVaultRedeemLogic.sol",
+      "line": 323,
+      "src": "17014:22:14",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x8f8ce39752ef02916a13422568aea6a4cc178d16",
+      "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "line": 53,
+      "src": "2321:22:8",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x0119b8131bd4dd6138ddb73c8f92bd961dcd9652",
+      "file": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+      "line": 35,
+      "src": "1482:22:3",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0x2a22642c8eb53f2d1ad9151e92e4a37469f10c05",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 2028,
+      "src": "98426:22:0",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30a",
+      "class": "R",
+      "address": "0xe6fb7706960879bccae0b40d93cd0b1515ab8e96",
+      "file": "lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/SignatureCheckerUpgradeable.sol",
+      "line": 36,
+      "src": "1538:22:16",
+      "code_snippet": "abi.encodeWithSelector"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x4403f6f67fa67ea8e13474f062d80c5d4e8d48a5",
+      "file": "GatewayUpgradeable/contracts/GatewayUpgradeable.sol",
+      "line": 258,
+      "src": "9841:23:2",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0xddd514738b977b2557c32acd5b287f5d0d7dbe5e",
+      "file": "0x1/amm/ECTPair.sol",
+      "line": 177,
+      "src": "6869:23:0",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0xcfbf2f46ba0a9ec3382e80171ecf191de3a0899d",
+      "file": "src/contracts/aggregators/ThorchainSimpleAggregatorV5.sol",
+      "line": 204,
+      "src": "5505:23:0",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x75ecdf8df17f1706367462fb00ae569382e6c62d",
+      "file": "MockUSDT_ERC20.sol",
+      "line": 178,
+      "src": "5976:23:0",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x7dfaf914041a571448d9f638d50a3ba32a0815d7",
+      "file": "lib/forge-std/src/console.sol",
+      "line": 1357,
+      "src": "59735:23:11",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0xde7f0e8eea39d015767e09f533e0f8628779348e",
+      "file": "src/receiptValidators/ReceiptValidator.sol",
+      "line": 128,
+      "src": "4878:23:5",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x6120ded656af48fd826b39ff99e9ba23216ae3ec",
+      "file": "src/superearn/core/strategy/custom/pendle-usdg/PendleUSDGAssetsProviderV3.sol",
+      "line": 160,
+      "src": "8361:23:1",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x636080eb65f1b665b646f47d31f21901cdaaee9f",
+      "file": "src/MErc20Delegator.sol",
+      "line": 544,
+      "src": "20600:23:2",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x861ec61df696f2ca07c266471340df8fea0deec9",
+      "file": "lib/v4-periphery/lib/v4-core/lib/forge-std/src/console.sol",
+      "line": 422,
+      "src": "15114:23:23",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "30b",
+      "class": "SA",
+      "address": "0x6d153a7bba511fe87ec00755f60d20ae9611e3c9",
+      "file": "timelockv10.sol",
+      "line": 215,
+      "src": "10749:23:0",
+      "code_snippet": "abi.encodeWithSignature"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0xa2c83fe226e752a86d72a3daac0662988ffbfc49",
+      "file": "src/OCR2Aggregator.sol",
+      "line": 1447,
+      "src": "50126:11:4",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0xc1e84f39413eb3641a208dcf784ab477a6e1336f",
+      "file": "src/DualAggregator.sol",
+      "line": 1504,
+      "src": "65364:11:14",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x2ff345addbcb037311bd3b1e9ad2a3ed1811e96a",
+      "file": "src/TokenSubs.sol",
+      "line": 257,
+      "src": "10119:11:16",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x4039579afd29ca313464f0c2d4493ad193e7d060",
+      "file": "LEDGER.sol",
+      "line": 1235,
+      "src": "36586:11:0",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x3cd40163d9a8e889c513dc3022e5633e7eb30d1a",
+      "file": "contracts/ArbitrageExecutor.sol",
+      "line": 545,
+      "src": "20908:11:58",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0xe9f6258803dfa4ef2e755f3306532cba6cc80525",
+      "file": "contracts/Tweet.sol",
+      "line": 428,
+      "src": "14609:11:0",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x5dc91d01290af474ce21de14c17335a6dee4d2a8",
+      "file": "lib/safe-contracts/contracts/GnosisSafe.sol",
+      "line": 207,
+      "src": "9729:11:14",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x85b4409e57568b795c826ca96606860178088983",
+      "file": "contracts/FlashLoanArbitrageBot.sol",
+      "line": 93,
+      "src": "3769:11:16",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0x4624f1ead3061a3f7c75a9d90e4b78e622444ee2",
+      "file": "token/ERC20.sol",
+      "line": 187,
+      "src": "5739:11:5",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "31",
+      "class": "R",
+      "address": "0xef2b48deff3782f920f2af96b539d1a6cdaa9a6a",
+      "file": "token_new/ERC20.sol",
+      "line": 195,
+      "src": "6048:11:3",
+      "code_snippet": "tx.gasprice"
+    },
+    {
+      "pattern_id": "32",
+      "class": "R",
+      "address": "0x5dc91d01290af474ce21de14c17335a6dee4d2a8",
+      "file": "src/libraries/Burn.sol",
+      "line": 30,
+      "src": "918:36:49",
+      "code_snippet": "selfdestruct(payable(address(this)))"
+    },
+    {
+      "pattern_id": "32",
+      "class": "R",
+      "address": "0x89046d34e70a65acab2152c26a0c8e493b5ba629",
+      "file": "AdvancedCrimeEnjoyor2.sol",
+      "line": 50,
+      "src": "1686:28:0",
+      "code_snippet": "selfdestruct(payable(owner))"
+    },
+    {
+      "pattern_id": "32",
+      "class": "R",
+      "address": "0xebc02ea8eb03989d29721bbc431228b301cad387",
+      "file": "project/contracts/DepositAccount.sol",
+      "line": 51,
+      "src": "2584:32:0",
+      "code_snippet": "selfdestruct(payable(recipient))"
+    },
+    {
+      "pattern_id": "32",
+      "class": "R",
+      "address": "0x8bcee326d65016d48981a4b5cd9a9c7b33897175",
+      "file": "src/Forwarder.sol",
+      "line": 61,
+      "src": "2876:31:0",
+      "code_snippet": "selfdestruct(payable(treasury))"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xb43053c49135249af1bd426f07d1cc4b45802657",
+      "file": "contracts/Monetables.sol",
+      "line": 350,
+      "src": "13833:27:24",
+      "code_snippet": "blockhash(block.number - 1)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0x41b5d92a4e7a3bf8e99c9f2329061e3b6352dd14",
+      "file": "src/RektPunk.sol",
+      "line": 127,
+      "src": "4715:27:11",
+      "code_snippet": "blockhash(block.number - 1)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xb8673dd1fac82c149be8a68e09e1a9a5e87c8d1a",
+      "file": "contracts/Stems.sol",
+      "line": 710,
+      "src": "28272:27:25",
+      "code_snippet": "blockhash(block.number - 1)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0x48aa484775f0bed6f78737578e855918aa788cbe",
+      "file": "src/FragmentX.sol",
+      "line": 216,
+      "src": "8042:27:0",
+      "code_snippet": "blockhash(block.number - 1)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xa8569390cab814dc76ac53fe1ed0768c0a6e6659",
+      "file": "contracts/Packs.sol",
+      "line": 255,
+      "src": "10453:22:4",
+      "code_snippet": "blockhash(targetBlock)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xfa3bb476e170ff090e2b40ab266eb310cc3e4b1d",
+      "file": "src/Abnormies.sol",
+      "line": 388,
+      "src": "16868:17:31",
+      "code_snippet": "blockhash(target)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xfad1ae57bc38daa00015a79ae7e7d2aa4586a39f",
+      "file": "vita.sol",
+      "line": 226,
+      "src": "11696:27:6",
+      "code_snippet": "blockhash(block.number - 1)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0x24a4fb2553b3dc596065e37f1d1d78085b216abd",
+      "file": "lib/solady/src/utils/BlockHashLib.sol",
+      "line": 51,
+      "src": "2862:22:43",
+      "code_snippet": "blockhash(blockNumber)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0x03c00dde624da396f0d123f0c2f8d825d19f1ba4",
+      "file": "src/Talismans.sol",
+      "line": 990,
+      "src": "54080:22:40",
+      "code_snippet": "blockhash(commitBlock)"
+    },
+    {
+      "pattern_id": "33",
+      "class": "R",
+      "address": "0xcc02d39b72029ad65ce7a8a1f821ad161fd77d90",
+      "file": "src/Talismans.sol",
+      "line": 990,
+      "src": "54080:22:42",
+      "code_snippet": "blockhash(commitBlock)"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0xc1a4c7f930ff4e0d58c008039f67c18bbe4e72af",
+      "file": "src/Vault.sol",
+      "line": 369,
+      "src": "16940:15:18",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x06243064174ee3a0c085e062076c2ad8705fc293",
+      "file": "contracts/SSCPresale.sol",
+      "line": 499,
+      "src": "17807:15:11",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x1e830483f0694ebe91b98088f2f50d6ad10269ef",
+      "file": "src/LendingHookV4.sol",
+      "line": 1451,
+      "src": "75064:12:39",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0xac2aa0ddb3084244dcc6bf97109ad1b2802d1dda",
+      "file": "contracts/vault/TrancheBudgetController.sol",
+      "line": 329,
+      "src": "10938:15:10",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x930c30350d3e6a6369f234e2c6f96db03687e457",
+      "file": "src/core/Vault.sol",
+      "line": 353,
+      "src": "17096:15:26",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x6af4dd992054f3ee3ef9bcea8d50d0dfffd17513",
+      "file": "contracts/StakingPoolAirdrop.sol",
+      "line": 208,
+      "src": "6725:15:11",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0xb435e249393e9aad3d774d5a0b2fc03c86b141f1",
+      "file": "contracts/facets/TermLoanIntentFacet.sol",
+      "line": 411,
+      "src": "18962:15:14",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0xb93265c25568ddc510fa3bcb2f2aaf02234ad49c",
+      "file": "NonCustodialERC20OrderBook.sol",
+      "line": 267,
+      "src": "3513:15:0",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x9781f6da06d8cbd228c39437140b3cf968fe453f",
+      "file": "contracts/MarketingVesting.sol",
+      "line": 73,
+      "src": "2772:15:6",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "34",
+      "class": "SA",
+      "address": "0x32f0d04b48427a14fb3cbc73db869e691a9fec6f",
+      "file": "EuroCupInu.sol",
+      "line": 287,
+      "src": "9675:15:0",
+      "code_snippet": "block.timestamp"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x3329acd822cfc4598659aa65ec5f06f132fb7963",
+      "file": "contracts/RugNoFeeMF.sol",
+      "line": 519,
+      "src": "9502:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0xdcd2aa9c0756ea7f9d5020e41b07be469c221ffc",
+      "file": "EvoExchange.sol",
+      "line": 2091,
+      "src": "65811:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x1594c5c5517751461142dce5822fb094e2422715",
+      "file": "@openzeppelin/contracts/utils/types/Time.sol",
+      "line": 34,
+      "src": "1020:12:94",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x7899bc1ff03fdc5cb3013e55de9b46dfc9ac9b10",
+      "file": "Token.sol",
+      "line": 941,
+      "src": "27794:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x16ab475beba848d3e5f7c92781210d36b9f8702d",
+      "file": "contracts/Token.sol",
+      "line": 252,
+      "src": "8849:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x7559a61e1650142e46f9e4b6ad2ef7984bb11625",
+      "file": "Tusk.sol",
+      "line": 346,
+      "src": "12253:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0xad792c545e0edf4af21ba871ba5ebc57686fa0a6",
+      "file": "MEGA.sol",
+      "line": 244,
+      "src": "8700:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0xcc02d39b72029ad65ce7a8a1f821ad161fd77d90",
+      "file": "src/Talismans.sol",
+      "line": 932,
+      "src": "51100:12:42",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0x85cfa7b161f25bad1901934e8c429b25edc49500",
+      "file": "Contract.sol",
+      "line": 268,
+      "src": "9877:12:0",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "35",
+      "class": "SA",
+      "address": "0xa5a09121e6223470c9f255fe22f75d8be9001c15",
+      "file": "contracts/Staking.sol",
+      "line": 110,
+      "src": "5214:12:10",
+      "code_snippet": "block.number"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x95342ee1ae7d20f4bb2f36e523969ff56a857e98",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1434,
+      "src": "71500:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x77a2431852f46729796f66d8af9e59cc4efa745a",
+      "file": "contracts/CotinToken.sol",
+      "line": 39,
+      "src": "1778:14:8",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x95342ee1ae7d20f4bb2f36e523969ff56a857e98",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1331,
+      "src": "66941:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x2a22642c8eb53f2d1ad9151e92e4a37469f10c05",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1388,
+      "src": "68273:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x2a22642c8eb53f2d1ad9151e92e4a37469f10c05",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1300,
+      "src": "64572:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x95342ee1ae7d20f4bb2f36e523969ff56a857e98",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1433,
+      "src": "71402:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0xa5ce03bc529b97350f044ee9429cec169b903e2f",
+      "file": "contracts/message/messagebus/MessageBusReceiver.sol",
+      "line": 467,
+      "src": "19006:14:11",
+      "code_snippet": "block.gaslimit"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0xe0939d1ff874a6d9d59f5fdebcf5962ca50eb69d",
+      "file": "src/FlashLoanRouterV3.sol",
+      "line": 311,
+      "src": "14264:14:15",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0x2a22642c8eb53f2d1ad9151e92e4a37469f10c05",
+      "file": "Flash3LegsSecureV6.sol",
+      "line": 1299,
+      "src": "64481:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "36",
+      "class": "R",
+      "address": "0xaf8612ea45841e1584116c9578f280412c5b18d4",
+      "file": "src/executors/Executor.sol",
+      "line": 85,
+      "src": "3057:14:0",
+      "code_snippet": "block.coinbase"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x420be24df40f3cfb1e1d774504ef1b4ee9bcb3d5",
+      "file": "src/parts/HeadLib.sol",
+      "line": 2,
+      "src": "32:24:14",
+      "code_snippet": "pragma solidity ^0.8.24;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x5e610492d76b13bb46ace368f454f22a8ce8df7b",
+      "file": "BinaryPunksR1.sol",
+      "line": 2,
+      "src": "32:24:0",
+      "code_snippet": "pragma solidity ^0.8.35;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x0fc51309340246338be4f8e333a020dd454dc836",
+      "file": "contracts/token/libs/FungibleTokenRouter.sol",
+      "line": 2,
+      "src": "39:24:26",
+      "code_snippet": "pragma solidity >=0.8.0;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0xcf0212018f9349e8ea85ad5b1ce177d56db4bc4b",
+      "file": "contracts/core/FeeManager.sol",
+      "line": 2,
+      "src": "32:24:2",
+      "code_snippet": "pragma solidity ^0.8.24;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x63e345e394ed3a3b1a785c3d84ca1b82172f31d6",
+      "file": "npm/@openzeppelin/contracts@5.6.1/proxy/ERC1967/ERC1967Utils.sol",
+      "line": 4,
+      "src": "114:24:2",
+      "code_snippet": "pragma solidity ^0.8.21;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0xdc8ebf6d0ddf493d7c33800f8bede1120158c659",
+      "file": "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+      "line": 4,
+      "src": "113:23:0",
+      "code_snippet": "pragma solidity ^0.8.0;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0xa8569390cab814dc76ac53fe1ed0768c0a6e6659",
+      "file": "contracts/Packs.sol",
+      "line": 2,
+      "src": "32:24:4",
+      "code_snippet": "pragma solidity ^0.8.28;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x2a69191b43c9db47c927bd7287f9c93838d07759",
+      "file": "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+      "line": 4,
+      "src": "100:23:16",
+      "code_snippet": "pragma solidity ^0.8.0;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0xccbe686f9d132e821e3c856f9dec2f2d5526b323",
+      "file": "SimpleERC20OrderBook.sol",
+      "line": 3,
+      "src": "33:24:0",
+      "code_snippet": "pragma solidity ^0.8.20;"
+    },
+    {
+      "pattern_id": "37",
+      "class": "BP",
+      "address": "0x6698e617ff739ebd03ba11bb69fd2579ef08f58b",
+      "file": "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol",
+      "line": 4,
+      "src": "113:23:0",
+      "code_snippet": "pragma solidity ^0.8.2;"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x09e6dc72761b03f3469a84f01c6e4d5c91906839",
+      "file": "onside.sol",
+      "line": 32,
+      "src": "965:17:5",
+      "code_snippet": "500_000_000 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0xf0fb86a66d3eb92c3673ecf164cd4cb94887f6ab",
+      "file": "blindboxseadrop.sol",
+      "line": 3243,
+      "src": "111107:14:0",
+      "code_snippet": "0.000001 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x10613b2f6ec38a0b5664070bacdd4b7e1c6c2738",
+      "file": "contracts/trippun.sol",
+      "line": 12,
+      "src": "355:12:8",
+      "code_snippet": "0.0001 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x6d153a7bba511fe87ec00755f60d20ae9611e3c9",
+      "file": "timelockv10.sol",
+      "line": 64,
+      "src": "3310:11:0",
+      "code_snippet": "0.001 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0xc0a05ce65a1f422fc292abdf464865219bb23fac",
+      "file": "usdt.sol",
+      "line": 201,
+      "src": "7316:11:0",
+      "code_snippet": "0.002 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x44e6daa3fb787d97c44ff4492343a62e357f9347",
+      "file": "contracts/Mirror.sol",
+      "line": 83,
+      "src": "1858:12:0",
+      "code_snippet": "0.0006 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x9f992686868c93a82dd881622bb5713e93eedbba",
+      "file": "src/uDOGEHook.sol",
+      "line": 227,
+      "src": "6700:9:5",
+      "code_snippet": "0.5 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0xb12cfa935cdf9dbd7e3ae9926ac5ba193de77098",
+      "file": "DBCBondingCurve.sol",
+      "line": 34,
+      "src": "924:7:3",
+      "code_snippet": "1 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x266cd5a2807082c2d09b346dc87311189daed36f",
+      "file": "project/contracts/GreenAcres.sol",
+      "line": 46,
+      "src": "1458:11:27",
+      "code_snippet": "0.019 ether"
+    },
+    {
+      "pattern_id": "38",
+      "class": "SA",
+      "address": "0x85cfa7b161f25bad1901934e8c429b25edc49500",
+      "file": "Contract.sol",
+      "line": 482,
+      "src": "18148:9:0",
+      "code_snippet": "0.1 ether"
+    }
+  ]
+}

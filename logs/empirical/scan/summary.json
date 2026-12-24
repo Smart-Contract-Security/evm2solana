@@ -7,8 +7,8 @@
     "13": 20960,
     "23": 20614,
     "3": 20383,
-    "15": 20383,
     "11b": 18729,
+    "15": 18379,
     "37": 17973,
     "22": 12184,
     "6": 11411,
@@ -94,8 +94,8 @@
       "contract_projects": 859
     },
     "15": {
-      "occurrences": 20383,
-      "contract_projects": 1194
+      "occurrences": 18379,
+      "contract_projects": 1146
     },
     "16": {
       "occurrences": 3618,
@@ -196,11 +196,11 @@
       "contract_projects": 1520
     },
     "R": {
-      "occurrences": 155941,
+      "occurrences": 135545,
       "contract_projects": 1479
     },
     "SA": {
-      "occurrences": 70899,
+      "occurrences": 69721,
       "contract_projects": 1494
     }
   }

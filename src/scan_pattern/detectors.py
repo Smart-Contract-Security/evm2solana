@@ -104,7 +104,7 @@ def match_node(node: dict, parent: dict | None = None) -> list[int]:
                 detect_pattern_list.extend((3, 15))
             # low-level external call: addr.call(...) / addr.staticcall(...)
             if t in ("address", "address payable") and expression.get("memberName") in ("call", "staticcall"):
-                detect_pattern_list.extend((3, 15))
+                detect_pattern_list.append(3)
 
     elif node_type == "FunctionCallOptions":
         names = set(node.get("names") or [])
@@ -215,12 +215,17 @@ def pattern_class(pid: str) -> str:
 
 def hits_summary(address: str, hits: list[ScanHit], ast_failed: bool = False) -> dict:
     by_pattern: dict[str, int] = {}
-    by_class: dict[str, int] = {}
+    class_nodes: dict[str, set[tuple[str, str]]] = {}
     for h in hits:
         key = str(h.pattern_id)
         by_pattern[key] = by_pattern.get(key, 0) + 1
         cls = pattern_class(key)
-        by_class[cls] = by_class.get(cls, 0) + 1
+        if cls not in class_nodes:
+            class_nodes[cls] = set()
+        class_nodes[cls].add((h.file, h.src))
+    by_class: dict[str, int] = {}
+    for cls in sorted(class_nodes):
+        by_class[cls] = len(class_nodes[cls])
     return {
         "address": address,
         "ast_failed": ast_failed,
