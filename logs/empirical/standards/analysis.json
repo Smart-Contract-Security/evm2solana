@@ -818,102 +818,101 @@
         }
       }
     },
-    "ERC-721": {
-      "projects": 8,
+    "ERC-1822": {
+      "projects": 11,
       "tiers": {
-        "L1": 1,
         "L2": 1,
-        "L3": 1,
+        "L3": 5,
         "L4": 5
       },
-      "median_source_lines": 3971.0,
+      "median_source_lines": 1740,
       "runs": {
         "evaluate_llm": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 7,
-            "median_errors": 53
+            "no_crash_projects": 11,
+            "median_errors": 34
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 7,
-            "median_errors": 47
+            "no_crash_projects": 11,
+            "median_errors": 36
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 7,
-            "median_errors": 23
+            "no_crash_projects": 11,
+            "median_errors": 13
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 7,
-            "median_errors": 11
+            "no_crash_projects": 11,
+            "median_errors": 10
           }
         },
         "evaluate_llm_qwen1": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 4,
-            "median_errors": 51.0
+            "no_crash_projects": 10,
+            "median_errors": 37.5
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 4,
-            "median_errors": 25.5
+            "no_crash_projects": 10,
+            "median_errors": 19.5
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 4,
-            "median_errors": 5.5
+            "no_crash_projects": 10,
+            "median_errors": 7.0
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 4,
-            "median_errors": 6.5
+            "no_crash_projects": 10,
+            "median_errors": 2.5
           }
         },
         "evaluate_llm_deepseek_flash1": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 46.5
+            "no_crash_projects": 11,
+            "median_errors": 34
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 47.0
+            "no_crash_projects": 11,
+            "median_errors": 41
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 25.0
+            "no_crash_projects": 11,
+            "median_errors": 20
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 17.0
+            "no_crash_projects": 11,
+            "median_errors": 9
           }
         },
         "evaluate_llm_deepseek_flash2": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 46.5
+            "no_crash_projects": 11,
+            "median_errors": 34
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 47.0
+            "no_crash_projects": 11,
+            "median_errors": 39
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 24.5
+            "no_crash_projects": 11,
+            "median_errors": 22
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 6,
-            "median_errors": 12.0
+            "no_crash_projects": 11,
+            "median_errors": 10
           }
         }
       }
@@ -1016,101 +1015,102 @@
         }
       }
     },
-    "ERC-1822": {
-      "projects": 11,
+    "ERC-721": {
+      "projects": 8,
       "tiers": {
+        "L1": 1,
         "L2": 1,
-        "L3": 5,
+        "L3": 1,
         "L4": 5
       },
-      "median_source_lines": 1740,
+      "median_source_lines": 3971.0,
       "runs": {
         "evaluate_llm": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 34
+            "no_crash_projects": 7,
+            "median_errors": 53
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 36
+            "no_crash_projects": 7,
+            "median_errors": 47
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 13
+            "no_crash_projects": 7,
+            "median_errors": 23
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 10
+            "no_crash_projects": 7,
+            "median_errors": 11
           }
         },
         "evaluate_llm_qwen1": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 10,
-            "median_errors": 37.5
+            "no_crash_projects": 4,
+            "median_errors": 51.0
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 10,
-            "median_errors": 19.5
+            "no_crash_projects": 4,
+            "median_errors": 25.5
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 10,
-            "median_errors": 7.0
+            "no_crash_projects": 4,
+            "median_errors": 5.5
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 10,
-            "median_errors": 2.5
+            "no_crash_projects": 4,
+            "median_errors": 6.5
           }
         },
         "evaluate_llm_deepseek_flash1": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 34
+            "no_crash_projects": 6,
+            "median_errors": 46.5
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 41
+            "no_crash_projects": 6,
+            "median_errors": 47.0
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 20
+            "no_crash_projects": 6,
+            "median_errors": 25.0
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 9
+            "no_crash_projects": 6,
+            "median_errors": 17.0
           }
         },
         "evaluate_llm_deepseek_flash2": {
           "dataset": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 34
+            "no_crash_projects": 6,
+            "median_errors": 46.5
           },
           "llm_study_pure_llm": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 39
+            "no_crash_projects": 6,
+            "median_errors": 47.0
           },
           "llm_study_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 22
+            "no_crash_projects": 6,
+            "median_errors": 24.5
           },
           "llm_study_knowledge_feedback": {
             "success": 0,
-            "no_crash_projects": 11,
-            "median_errors": 10
+            "no_crash_projects": 6,
+            "median_errors": 12.0
           }
         }
       }

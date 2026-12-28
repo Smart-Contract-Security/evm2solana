@@ -2,11 +2,11 @@
   "summary": {
     "total": 1521,
     "success": 29,
-    "failed": 1434,
+    "failed": 1492,
     "infra_failed": 58,
-    "total_error_messages": 390727,
-    "unique_error_messages": 6245,
-    "normalized_error_messages": 112
+    "total_error_messages": 390785,
+    "unique_error_messages": 6248,
+    "normalized_error_messages": 115
   },
   "top_errors_by_occurrence": [
     {
@@ -214,18 +214,18 @@
     "min": 1,
     "Q1": 6.0,
     "Q2": 12.0,
-    "Q3": 37.0,
+    "Q3": 35.75,
     "max": 449,
-    "mean": 27.4,
-    "stdev": 35.6
+    "mean": 26.4,
+    "stdev": 35.3
   },
   "normalized_errors_per_contract": {
     "min": 1,
     "Q1": 5.0,
     "Q2": 8.0,
-    "Q3": 14.0,
+    "Q3": 13.0,
     "max": 34,
-    "mean": 9.6,
-    "stdev": 5.8
+    "mean": 9.3,
+    "stdev": 6.0
   }
 }

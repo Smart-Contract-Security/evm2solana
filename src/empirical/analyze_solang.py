@@ -34,7 +34,7 @@ if __name__ == "__main__":
     total = len(results)
     success_count = sum(1 for r in results if r["success"])
     infra_failed = [r for r in results if r["infra_failed"]]
-    failed = [r for r in results if not r["success"] and not r["infra_failed"]]
+    failed = [r for r in results if not r["success"]]
 
     # Collect all raw error messages across all failed contracts
     all_errors: list[str] = []

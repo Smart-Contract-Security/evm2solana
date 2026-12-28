@@ -135,6 +135,7 @@ if __name__ == "__main__":
             "median_source_lines": median(lines),
             "runs": {},
         }
+    rq4 = dict(sorted(rq4.items(), key=lambda kv: (kv[0] != "all", -kv[1]["projects"])))
 
     for eval_dir in LLM_EVAL_DIRS:
         case_records = {}
