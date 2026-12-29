@@ -1,6 +1,6 @@
 {"file": "01_address_length.sol", "pattern": "1", "visibility": "rejected", "errors": ["ethereum address literal '0x1111111111111111111111111111111111111111' not supported on target Solana"]}
 {"file": "02_64bit_integers.sol", "pattern": "2", "visibility": "silently_accepted", "errors": []}
-{"file": "03_external_call_accounts.sol", "pattern": "3", "visibility": "rejected", "errors": ["unknown function or type 'ICallPa'"]}
+{"file": "03_external_call_accounts.sol", "pattern": "3", "visibility": "rejected", "errors": ["accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external"]}
 {"file": "04_balance_access.sol", "pattern": "4", "visibility": "rejected", "errors": ["balance is not available on Solana. Use tx.accounts.account_name.lamports to fetch the balance."]}
 {"file": "05_compute_unit_model.sol", "pattern": "5", "visibility": "rejected", "errors": ["builtin 'msg.gas' does not exist"]}
 {"file": "06_msg_sender.sol", "pattern": "6", "visibility": "rejected", "errors": ["'msg.sender' is not available on Solana. See https://solang.readthedocs.io/en/latest/targets/solana.html#msg-sender-solana"]}
@@ -10,7 +10,7 @@
 {"file": "10_try_catch.sol", "pattern": "10", "visibility": "rejected", "errors": ["The try-catch statement is not supported on Solana. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information"]}
 {"file": "11a_error_definitions.sol", "pattern": "11a", "visibility": "rejected", "errors": ["revert with custom errors not supported on Solana"]}
 {"file": "11b_error_definitions.sol", "pattern": "11b", "visibility": "silently_accepted", "errors": []}
-{"file": "12_value_transfer.sol", "pattern": "12", "visibility": "rejected", "errors": ["accounts are required for calling a contract. You can either provide the accounts with the {accounts: ...} call argument or change this function's visibility to external", "Solana Cross Program Invocation (CPI) cannot transfer native value. See https://solang.readthedocs.io/en/latest/language/functions.html#value_transfer"]}
+{"file": "12_value_transfer.sol", "pattern": "12", "visibility": "rejected", "errors": ["Solana Cross Program Invocation (CPI) cannot transfer native value. See https://solang.readthedocs.io/en/latest/language/functions.html#value_transfer"]}
 {"file": "13_yul_builtins.sol", "pattern": "13", "visibility": "rejected", "errors": ["builtin 'chainid' is not available for target Solana. Please, open a GitHub issue at https://github.com/hyperledger-solang/solang/issues if there is need to support this function"]}
 {"file": "14_erc20_spl_gap.sol", "pattern": "14", "visibility": "silently_accepted", "errors": []}
 {"file": "15_program_id.sol", "pattern": "15", "visibility": "rejected", "errors": ["unknown function or type 'NCon'"]}

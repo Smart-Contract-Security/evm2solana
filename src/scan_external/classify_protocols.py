@@ -6,12 +6,12 @@ PROTOCOLS_FILE = Path("logs/empirical/external/protocols.json")
 RESULT_FILE = Path("logs/empirical/external/protocol_classification.json")
 
 NO_SUPPORT = {
-    "Uniswap": re.compile(r"Uniswap|^ISwapRouter$|^INonfungiblePositionManager$|^IV3SwapRouter$|^IUniversalRouter$|^IDAIPermit$|^IPoolManager$|^IHooks$|^IExtsload$|^IExttload$|^IProtocolFees$|^IAllowanceTransfer$|^IDexFactory$|^IDexRouter$|^IRouter$|^IFactory$"),
-    "Aave": re.compile(r"Aave|^ILendingPool|^IPoolAddressesProvider$|^IFlashLoan.*Receiver$"),
-    "Balancer": re.compile(r"Balancer|^IVaultAuthority$"),
-    "Curve": re.compile(r"Curve|^IStableSwap$"),
-    "Chainlink": re.compile(r"Aggregator(V3|V2V3)Interface|Chainlink"),
-    "LayerZero": re.compile(r"LayerZero|^ILayerZero|^IMessageLibManager$|^IMessaging"),
+    "Uniswap": re.compile(r"^I?Uniswap|^ISwapRouter$|^INonfungiblePositionManager$|^IV3SwapRouter$|^IUniversalRouter$|^IDAIPermit$|^IPoolManager$|^IHooks$|^IExtsload$|^IExttload$|^IProtocolFees$|^IAllowanceTransfer$|^IDexFactory$|^IDexRouter$"),
+    "Aave": re.compile(r"^I?Aave|^ILendingPool|^IPoolAddressesProvider$|^IFlashLoan.*Receiver$"),
+    "Balancer": re.compile(r"^I?Balancer"),
+    "Curve": re.compile(r"^I?Curve|^IStableSwap$"),
+    "Chainlink": re.compile(r"^Aggregator(V3|V2V3)Interface|^I?Chainlink"),
+    "LayerZero": re.compile(r"^I?LayerZero|^IMessageLibManager$|^IMessaging"),
     "Term Finance": re.compile(r"^ITerm"),
     "Creator Token Standards": re.compile(r"^ITransferValidator|^ICreatorToken"),
 }
